@@ -1,0 +1,293 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "f3184fde2e51f28bb09d2f24b050c24ed91a92b1d328752724b4ec30deb6458b",
+    "lake-manifest.json": "ca5fa60139447fdd51f19ed3f448aed1f16ca8dc601e2a19a3818997b4a6ed97",
+    "lakefile.toml": "6c1a1310420656c0d15b5f3b6ee1946d3d2958c86b9af8802822696951784980",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "20066400bec5b2901ddf8a7a2d51e713d897f3995c4b1a61eda5654f9afbeba6",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "OverICARecoveryThreshold.TendstoZeroInProb",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.corollary1_quadratic_regime",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.corollary1_quadratic_regime",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.corollary2_threshold_orders",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.corollary2_threshold_orders",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.corollary3_separation",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.corollary3_separation",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.dual_certificate_exists",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.dual_rankOne_estimates",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.dual_rankOne_estimates",
+        "details": [
+          "ENNReal.toReal",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.dual_rankOne_projection_fails",
+        "details": [
+          "ENNReal.toReal",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.euclidNorm",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.exAtoms",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.exAtoms",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.exB",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.exU",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.exU",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.example_p5_k6",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.frobProj",
+        "details": [
+          "Exists.choose"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.lambdaMax",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.lawProb",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.part1_unique_recovery",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.part2_failure",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.part2_failure",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.programOpt",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.recConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.recoveryRange",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.sMax",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.symPart",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OverICARecoveryThreshold.unitNormalize",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "OverICARecoveryThreshold.atoms_linearIndependent_ae": "∃ (p : ℕ) (k : ℕ) (_ : 2 ≤ p) (_ : 1 ≤ k) (_ : 2 * k ≤ p * (p + 1)), True",
+      "OverICARecoveryThreshold.boundary_k_eq_p_add_one": "∃ (law : OverICARecoveryThreshold.ObjectiveLaw) (p : ℕ) (_ : 2 ≤ p), True",
+      "OverICARecoveryThreshold.corollary1_quadratic_regime": "∃ (law : OverICARecoveryThreshold.ObjectiveLaw), True",
+      "OverICARecoveryThreshold.corollary2_threshold_orders": "True",
+      "OverICARecoveryThreshold.corollary3_separation": "True",
+      "OverICARecoveryThreshold.dual_certificate_exists": "∃ (law : OverICARecoveryThreshold.ObjectiveLaw) (kseq : ℕ → ℕ) (_ : ∀ᶠ (p : ℕ) in Filter.atTop, kseq p ∈ OverICARecoveryThreshold.recoveryRange law p), True",
+      "OverICARecoveryThreshold.dual_gaussian_gap_ratio": "∃ (kseq : ℕ → ℕ) (_ : ∀ᶠ (p : ℕ) in Filter.atTop, kseq p ∈ OverICARecoveryThreshold.recoveryRange OverICARecoveryThreshold.ObjectiveLaw.gaussian p) (ε : ℝ) (_ : 0 < ε), True",
+      "OverICARecoveryThreshold.dual_rankOne_estimates": "∃ (kseq : ℕ → ℕ) (_ : ∀ᶠ (p : ℕ) in Filter.atTop, kseq p ∈ OverICARecoveryThreshold.recoveryRange OverICARecoveryThreshold.ObjectiveLaw.rankOne p), True",
+      "OverICARecoveryThreshold.dual_rankOne_projection_fails": "∃ (ε : ℝ) (_ : 0 < ε) (kseq : ℕ → ℕ) (_ : ∀ᶠ (p : ℕ) in Filter.atTop, (1 + ε) * ↑p * Real.log ↑p ≤ ↑(kseq p) ∧ kseq p ∈ OverICARecoveryThreshold.recoveryRange OverICARecoveryThreshold.ObjectiveLaw.rankOne p), True",
+      "OverICARecoveryThreshold.example_p5_k6": "True",
+      "OverICARecoveryThreshold.finite_simplex_case": "∃ (p : ℕ) (k : ℕ) (_ : 2 ≤ p) (_ : 1 ≤ k) (_ : k ≤ p), True",
+      "OverICARecoveryThreshold.minNorm_scoreMatch": "∃ (p : ℕ) (k : ℕ) (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ) (_ : G.IsHermitian), True",
+      "OverICARecoveryThreshold.part1_unique_recovery": "∃ (law : OverICARecoveryThreshold.ObjectiveLaw), True",
+      "OverICARecoveryThreshold.part2_failure": "∃ (law : OverICARecoveryThreshold.ObjectiveLaw) (p : ℕ) (k : ℕ) (_ : 2 ^ 64 ≤ p) (_ : OverICARecoveryThreshold.failConst * ↑p * Real.log ↑p ^ law.a ≤ ↑k) (_ : 2 * k ≤ p * (p + 1)), True",
+      "OverICARecoveryThreshold.program13_setting": "∃ (p : ℕ) (k : ℕ) (_ : 1 ≤ k) (D : Fin k → Fin p → ℝ) (_ : ∀ (i : Fin k), D i ∈ OverICARecoveryThreshold.unitSphere p) (G : Matrix (Fin p) (Fin p) ℝ), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "OverICARecoveryThreshold.atoms_linearIndependent_ae": "dbdc007846d7ad7dfb8509f3ddef9734ced2b789978f1f7a08227b476902f3d2",
+      "OverICARecoveryThreshold.boundary_k_eq_p_add_one": "bf10f4a6050299bf14383bad841081ec5021b2c2706ebd666ff638b64776485b",
+      "OverICARecoveryThreshold.corollary1_quadratic_regime": "f9ff76c7fed93d06ee7f2e2968d3244c70b8c1d13bb5be111b108d17278a0a3a",
+      "OverICARecoveryThreshold.corollary2_threshold_orders": "8a680fb6772a355453dd41db05d1e130ea28bd30b7d4c717cca438da261530e6",
+      "OverICARecoveryThreshold.corollary3_separation": "ba4ef01be3a6a7d20bdc68150545ac5dc52b5cc497145854237db54e5574f441",
+      "OverICARecoveryThreshold.dual_certificate_exists": "4fc584ef381dba04f13b8e9a421c3111435450a98ccb0f65fefbe7c8a515a1ea",
+      "OverICARecoveryThreshold.dual_gaussian_gap_ratio": "f6f37e9e37af893f2280eee4e6d442991aafe025ada1f6f5517a817cbf66ccb7",
+      "OverICARecoveryThreshold.dual_rankOne_estimates": "4cd022513505f5e644edfcf5abe8ce9c46392294d0487995e05af3338a9f8d09",
+      "OverICARecoveryThreshold.dual_rankOne_projection_fails": "5bf9a5ef7d961fe7e3dd52441fc985c9da1f64027b8003e21db570e7c62eb716",
+      "OverICARecoveryThreshold.example_p5_k6": "64c387848497cb6c42dfe031ec4fc4ce7a9bd1c5800acb6e59036b6579f26b8e",
+      "OverICARecoveryThreshold.finite_simplex_case": "98a12341a05239db3f406ae6ae4281557c626117b552d239ec7ea1efd8f60bd5",
+      "OverICARecoveryThreshold.minNorm_scoreMatch": "9cda16165ff5e3b892bfedd6da3d314d49a3db94ca87598f658ede2ec80434e9",
+      "OverICARecoveryThreshold.part1_unique_recovery": "a7aa437f05b364ab30f56b7808814d86ee3ea8c16e4b8dff582bd8098dbe9e2c",
+      "OverICARecoveryThreshold.part2_failure": "0f78fe13ad96be0ba81d72f6c34431aceba82b08a7f533865e1994ecd4d97552",
+      "OverICARecoveryThreshold.program13_setting": "2c82c6c327e221fa767690585950b2c0ff20041b8240824caa583d3be7c41b4e"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "OverICARecoveryThreshold"
+}

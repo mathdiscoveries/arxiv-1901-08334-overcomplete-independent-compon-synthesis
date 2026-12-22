@@ -1,0 +1,1079 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import OverICARecoveryThreshold
+
+/-!
+# Axiom and Type Verification (`OverICARecoveryThreshold`)
+
+Checks the types and axiom footprints of the declarations listed below,
+including the 15 compared theorems. Sanity checks run separately.
+-/
+
+-- BulkBridge.lean (22)
+#check @OverICARecoveryThreshold.integral_abs_mul_le_sqrt_mul_sqrt_gen
+#print axioms OverICARecoveryThreshold.integral_abs_mul_le_sqrt_mul_sqrt_gen
+#check @OverICARecoveryThreshold.integrable_mul_of_sq
+#print axioms OverICARecoveryThreshold.integrable_mul_of_sq
+#check @OverICARecoveryThreshold.integrable_sq_of_pow_four
+#print axioms OverICARecoveryThreshold.integrable_sq_of_pow_four
+#check @OverICARecoveryThreshold.integrable_of_sq
+#print axioms OverICARecoveryThreshold.integrable_of_sq
+#check @OverICARecoveryThreshold.integral_abs_mul_three_le_holder442
+#print axioms OverICARecoveryThreshold.integral_abs_mul_three_le_holder442
+#check @OverICARecoveryThreshold.sphereMeasure_mul_integral_cond
+#print axioms OverICARecoveryThreshold.sphereMeasure_mul_integral_cond
+#check @OverICARecoveryThreshold.sphereMeasure_mul_cond_sub_unif
+#print axioms OverICARecoveryThreshold.sphereMeasure_mul_cond_sub_unif
+#check @OverICARecoveryThreshold.integral_indicator_sq_sphere
+#print axioms OverICARecoveryThreshold.integral_indicator_sq_sphere
+#check @OverICARecoveryThreshold.sphereMeasure_compl_toReal
+#print axioms OverICARecoveryThreshold.sphereMeasure_compl_toReal
+#check @OverICARecoveryThreshold.abs_setIntegral_le_integral_abs_indicator
+#print axioms OverICARecoveryThreshold.abs_setIntegral_le_integral_abs_indicator
+#check @OverICARecoveryThreshold.abs_integral_cond_sub_unif_le
+#print axioms OverICARecoveryThreshold.abs_integral_cond_sub_unif_le
+#check @OverICARecoveryThreshold.projUnit_moments
+#print axioms OverICARecoveryThreshold.projUnit_moments
+#check @OverICARecoveryThreshold.projUnit_centered_fourth_moment
+#print axioms OverICARecoveryThreshold.projUnit_centered_fourth_moment
+#check @OverICARecoveryThreshold.projUnit_sq_sub_dot_sq_eq
+#print axioms OverICARecoveryThreshold.projUnit_sq_sub_dot_sq_eq
+#check @OverICARecoveryThreshold.pi_mean_chebyshev
+#print axioms OverICARecoveryThreshold.pi_mean_chebyshev
+#check @OverICARecoveryThreshold.atomsMeasure_filter_card_tail
+#print axioms OverICARecoveryThreshold.atomsMeasure_filter_card_tail
+#check @OverICARecoveryThreshold.atomsMeasure_bad_of_split_slice
+#print axioms OverICARecoveryThreshold.atomsMeasure_bad_of_split_slice
+#check @OverICARecoveryThreshold.posDef_of_hermitian_quadForm_ge
+#print axioms OverICARecoveryThreshold.posDef_of_hermitian_quadForm_ge
+#check @OverICARecoveryThreshold.dualVecsOn_biorth
+#print axioms OverICARecoveryThreshold.dualVecsOn_biorth
+#check @OverICARecoveryThreshold.topSlackOn_quadForm_bounds
+#print axioms OverICARecoveryThreshold.topSlackOn_quadForm_bounds
+#check @OverICARecoveryThreshold.twoStageSlack_from_Rbulk
+#print axioms OverICARecoveryThreshold.twoStageSlack_from_Rbulk
+#check @OverICARecoveryThreshold.twoStageSlack_from_Rbulk_scaled
+#print axioms OverICARecoveryThreshold.twoStageSlack_from_Rbulk_scaled
+
+-- Concentration.lean (17)
+#check @OverICARecoveryThreshold.euclidBall_measurableSet
+#print axioms OverICARecoveryThreshold.euclidBall_measurableSet
+#check @OverICARecoveryThreshold.volume_euclidBall_eq
+#print axioms OverICARecoveryThreshold.volume_euclidBall_eq
+#check @OverICARecoveryThreshold.volume_euclidBall_unit_pos
+#print axioms OverICARecoveryThreshold.volume_euclidBall_unit_pos
+#check @OverICARecoveryThreshold.volume_euclidBall_unit_ne_top
+#print axioms OverICARecoveryThreshold.volume_euclidBall_unit_ne_top
+#check @OverICARecoveryThreshold.separated_finset_card_le
+#print axioms OverICARecoveryThreshold.separated_finset_card_le
+#check @OverICARecoveryThreshold.exists_quarter_net
+#print axioms OverICARecoveryThreshold.exists_quarter_net
+#check @OverICARecoveryThreshold.opNorm_le_two_mul_net
+#print axioms OverICARecoveryThreshold.opNorm_le_two_mul_net
+#check @OverICARecoveryThreshold.nine_pow_le_exp_two_point_two
+#print axioms OverICARecoveryThreshold.nine_pow_le_exp_two_point_two
+#check @OverICARecoveryThreshold.bernstein_mgf_bound
+#print axioms OverICARecoveryThreshold.bernstein_mgf_bound
+#check @OverICARecoveryThreshold.bernstein_1d_tail
+#print axioms OverICARecoveryThreshold.bernstein_1d_tail
+#check @OverICARecoveryThreshold.uniform_opNorm_concentration
+#print axioms OverICARecoveryThreshold.uniform_opNorm_concentration
+#check @OverICARecoveryThreshold.hoeffding_cosh_bound
+#print axioms OverICARecoveryThreshold.hoeffding_cosh_bound
+#check @OverICARecoveryThreshold.hoeffding_bounded_symm
+#print axioms OverICARecoveryThreshold.hoeffding_bounded_symm
+#check @OverICARecoveryThreshold.neg_half_log_one_sub_le
+#print axioms OverICARecoveryThreshold.neg_half_log_one_sub_le
+#check @OverICARecoveryThreshold.spherical_quadForm_tail
+#print axioms OverICARecoveryThreshold.spherical_quadForm_tail
+#check @OverICARecoveryThreshold.atomsMeasure_coord_law
+#print axioms OverICARecoveryThreshold.atomsMeasure_coord_law
+#check @OverICARecoveryThreshold.theorem2_part2_max_atom_upper_bound
+#print axioms OverICARecoveryThreshold.theorem2_part2_max_atom_upper_bound
+
+-- Corollaries.lean (10)
+#check @OverICARecoveryThreshold.lawProb_nonneg
+#print axioms OverICARecoveryThreshold.lawProb_nonneg
+#check @OverICARecoveryThreshold.lawProb_le_one
+#print axioms OverICARecoveryThreshold.lawProb_le_one
+#check @OverICARecoveryThreshold.probU_nonneg
+#print axioms OverICARecoveryThreshold.probU_nonneg
+#check @OverICARecoveryThreshold.probU_le_one
+#print axioms OverICARecoveryThreshold.probU_le_one
+#check @OverICARecoveryThreshold.recoveryRange_nonempty_eventually
+#print axioms OverICARecoveryThreshold.recoveryRange_nonempty_eventually
+#check @OverICARecoveryThreshold.part1_of_uniform_bound
+#print axioms OverICARecoveryThreshold.part1_of_uniform_bound
+#check @OverICARecoveryThreshold.corollary2_ratio_and_limit
+#print axioms OverICARecoveryThreshold.corollary2_ratio_and_limit
+#check @OverICARecoveryThreshold.corollary2_of_parts
+#print axioms OverICARecoveryThreshold.corollary2_of_parts
+#check @OverICARecoveryThreshold.sep_interval_exists_nat
+#print axioms OverICARecoveryThreshold.sep_interval_exists_nat
+#check @OverICARecoveryThreshold.corollary3_of_parts
+#print axioms OverICARecoveryThreshold.corollary3_of_parts
+
+-- DualCertificate.lean (4)
+#check @OverICARecoveryThreshold.frobInner_posSemidef_nonneg
+#print axioms OverICARecoveryThreshold.frobInner_posSemidef_nonneg
+#check @OverICARecoveryThreshold.eq_rankOneMat_of_frobInner_zero
+#print axioms OverICARecoveryThreshold.eq_rankOneMat_of_frobInner_zero
+#check @OverICARecoveryThreshold.unique_recovery_and_dual_cert_of_slack
+#print axioms OverICARecoveryThreshold.unique_recovery_and_dual_cert_of_slack
+#check @OverICARecoveryThreshold.twoStageSlack_props
+#print axioms OverICARecoveryThreshold.twoStageSlack_props
+
+-- Example.lean (1)
+#check @OverICARecoveryThreshold.example_p5_k6
+#print axioms OverICARecoveryThreshold.example_p5_k6
+
+-- FailureBridge.lean (25)
+#check @OverICARecoveryThreshold.fw_continuous_rankOneMat
+#print axioms OverICARecoveryThreshold.fw_continuous_rankOneMat
+#check @OverICARecoveryThreshold.fw_continuous_frobInner_pair
+#print axioms OverICARecoveryThreshold.fw_continuous_frobInner_pair
+#check @OverICARecoveryThreshold.fw_continuous_atomScore
+#print axioms OverICARecoveryThreshold.fw_continuous_atomScore
+#check @OverICARecoveryThreshold.measurable_normRows
+#print axioms OverICARecoveryThreshold.measurable_normRows
+#check @OverICARecoveryThreshold.atomsMeasure_eq_map_raw
+#print axioms OverICARecoveryThreshold.atomsMeasure_eq_map_raw
+#check @OverICARecoveryThreshold.jointGaussMeasure_eq_map_raw
+#print axioms OverICARecoveryThreshold.jointGaussMeasure_eq_map_raw
+#check @OverICARecoveryThreshold.jointRankOneMeasure_eq_map_raw
+#print axioms OverICARecoveryThreshold.jointRankOneMeasure_eq_map_raw
+#check @OverICARecoveryThreshold.rankOneMat_smul'
+#print axioms OverICARecoveryThreshold.rankOneMat_smul'
+#check @OverICARecoveryThreshold.rankOneMat_zero'
+#print axioms OverICARecoveryThreshold.rankOneMat_zero'
+#check @OverICARecoveryThreshold.dot_rankOneMat_mulVec
+#print axioms OverICARecoveryThreshold.dot_rankOneMat_mulVec
+#check @OverICARecoveryThreshold.frobNormSq_rankOneMat
+#print axioms OverICARecoveryThreshold.frobNormSq_rankOneMat
+#check @OverICARecoveryThreshold.rankOneMat_mem_atomSpan_normRows
+#print axioms OverICARecoveryThreshold.rankOneMat_mem_atomSpan_normRows
+#check @OverICARecoveryThreshold.sum_rankOneMat_mem_atomSpan_normRows
+#print axioms OverICARecoveryThreshold.sum_rankOneMat_mem_atomSpan_normRows
+#check @OverICARecoveryThreshold.diag_le_of_lambdaMin
+#print axioms OverICARecoveryThreshold.diag_le_of_lambdaMin
+#check @OverICARecoveryThreshold.trace_pos_of_lambdaMin_pos
+#print axioms OverICARecoveryThreshold.trace_pos_of_lambdaMin_pos
+#check @OverICARecoveryThreshold.frobInner_eq_traceFree_add
+#print axioms OverICARecoveryThreshold.frobInner_eq_traceFree_add
+#check @OverICARecoveryThreshold.isOpen_strictSet
+#print axioms OverICARecoveryThreshold.isOpen_strictSet
+#check @OverICARecoveryThreshold.strictPD_of_condM
+#print axioms OverICARecoveryThreshold.strictPD_of_condM
+#check @OverICARecoveryThreshold.not_recovers_of_strictPD
+#print axioms OverICARecoveryThreshold.not_recovers_of_strictPD
+#check @OverICARecoveryThreshold.strictPD_of_mem_strictSet
+#print axioms OverICARecoveryThreshold.strictPD_of_mem_strictSet
+#check @OverICARecoveryThreshold.mem_strictSet_of
+#print axioms OverICARecoveryThreshold.mem_strictSet_of
+#check @OverICARecoveryThreshold.lawBounds_of_raw_bound
+#print axioms OverICARecoveryThreshold.lawBounds_of_raw_bound
+#check @OverICARecoveryThreshold.prod_le_of_slice_snd
+#print axioms OverICARecoveryThreshold.prod_le_of_slice_snd
+#check @OverICARecoveryThreshold.prod_le_of_slice_fst
+#print axioms OverICARecoveryThreshold.prod_le_of_slice_fst
+#check @OverICARecoveryThreshold.mem_strictSet_of_witness
+#print axioms OverICARecoveryThreshold.mem_strictSet_of_witness
+
+-- FailureStep61.lean (24)
+#check @OverICARecoveryThreshold.phiClip_abs_le
+#print axioms OverICARecoveryThreshold.phiClip_abs_le
+#check @OverICARecoveryThreshold.phiClip_mono
+#print axioms OverICARecoveryThreshold.phiClip_mono
+#check @OverICARecoveryThreshold.phiClip_lipschitz
+#print axioms OverICARecoveryThreshold.phiClip_lipschitz
+#check @OverICARecoveryThreshold.phiClip_continuous
+#print axioms OverICARecoveryThreshold.phiClip_continuous
+#check @OverICARecoveryThreshold.phiClip_mul_ge
+#print axioms OverICARecoveryThreshold.phiClip_mul_ge
+#check @OverICARecoveryThreshold.quadForm_continuous
+#print axioms OverICARecoveryThreshold.quadForm_continuous
+#check @OverICARecoveryThreshold.stdGauss_integrable_quadForm_pow
+#print axioms OverICARecoveryThreshold.stdGauss_integrable_quadForm_pow
+#check @OverICARecoveryThreshold.stdGauss_quadForm_moments
+#print axioms OverICARecoveryThreshold.stdGauss_quadForm_moments
+#check @OverICARecoveryThreshold.stdGauss_quadForm_phiClip_bounds
+#print axioms OverICARecoveryThreshold.stdGauss_quadForm_phiClip_bounds
+#check @OverICARecoveryThreshold.gaussianReal_phiClip_cov_bounds
+#print axioms OverICARecoveryThreshold.gaussianReal_phiClip_cov_bounds
+#check @OverICARecoveryThreshold.stdGauss_diag_phiClip_cov_bounds
+#print axioms OverICARecoveryThreshold.stdGauss_diag_phiClip_cov_bounds
+#check @OverICARecoveryThreshold.stdGauss_diag_phiClip_offdiag_zero
+#print axioms OverICARecoveryThreshold.stdGauss_diag_phiClip_offdiag_zero
+#check @OverICARecoveryThreshold.expWitnessM0_isHermitian
+#print axioms OverICARecoveryThreshold.expWitnessM0_isHermitian
+#check @OverICARecoveryThreshold.expWitnessM0_quadForm
+#print axioms OverICARecoveryThreshold.expWitnessM0_quadForm
+#check @OverICARecoveryThreshold.expWitnessM0_spectral_and_trace
+#print axioms OverICARecoveryThreshold.expWitnessM0_spectral_and_trace
+#check @OverICARecoveryThreshold.stdGauss_integrable_exp_eighth_euclidNormSq
+#print axioms OverICARecoveryThreshold.stdGauss_integrable_exp_eighth_euclidNormSq
+#check @OverICARecoveryThreshold.stdGauss_subexp_mgf
+#print axioms OverICARecoveryThreshold.stdGauss_subexp_mgf
+#check @OverICARecoveryThreshold.rawAtomsMeasure_subexp_tail
+#print axioms OverICARecoveryThreshold.rawAtomsMeasure_subexp_tail
+#check @OverICARecoveryThreshold.stdGauss_dotSq_add_one_moment_le
+#print axioms OverICARecoveryThreshold.stdGauss_dotSq_add_one_moment_le
+#check @OverICARecoveryThreshold.rawAtomsMeasure_quadWeight_tail
+#print axioms OverICARecoveryThreshold.rawAtomsMeasure_quadWeight_tail
+#check @OverICARecoveryThreshold.rawAtomsMeasure_bounded_subexp_tail
+#print axioms OverICARecoveryThreshold.rawAtomsMeasure_bounded_subexp_tail
+#check @OverICARecoveryThreshold.rawAtomsMeasure_coord_law
+#print axioms OverICARecoveryThreshold.rawAtomsMeasure_coord_law
+#check @OverICARecoveryThreshold.chebyshev_rawAtoms_avg
+#print axioms OverICARecoveryThreshold.chebyshev_rawAtoms_avg
+#check @OverICARecoveryThreshold.step61_witness_bound
+#print axioms OverICARecoveryThreshold.step61_witness_bound
+
+-- FailureWitness.lean (7)
+#check @OverICARecoveryThreshold.exp_neg_le_div_pow_four
+#print axioms OverICARecoveryThreshold.exp_neg_le_div_pow_four
+#check @OverICARecoveryThreshold.log_gt_44_of_ge_pow64
+#print axioms OverICARecoveryThreshold.log_gt_44_of_ge_pow64
+#check @OverICARecoveryThreshold.exp_neg_eight_log
+#print axioms OverICARecoveryThreshold.exp_neg_eight_log
+#check @OverICARecoveryThreshold.isHermitian_smul_real
+#print axioms OverICARecoveryThreshold.isHermitian_smul_real
+#check @OverICARecoveryThreshold.stdGauss_dot_abs_tail
+#print axioms OverICARecoveryThreshold.stdGauss_dot_abs_tail
+#check @OverICARecoveryThreshold.part2_failure
+#print axioms OverICARecoveryThreshold.part2_failure
+#check @OverICARecoveryThreshold.corollary1_quadratic_regime
+#print axioms OverICARecoveryThreshold.corollary1_quadratic_regime
+
+-- GaussianBulkSlice.lean (8)
+#check @OverICARecoveryThreshold.gaussBulkSet_measurableSet
+#print axioms OverICARecoveryThreshold.gaussBulkSet_measurableSet
+#check @OverICARecoveryThreshold.gaussBulkF_eq_sub_add_eta
+#print axioms OverICARecoveryThreshold.gaussBulkF_eq_sub_add_eta
+#check @OverICARecoveryThreshold.gaussRbulk_isHermitian
+#print axioms OverICARecoveryThreshold.gaussRbulk_isHermitian
+#check @OverICARecoveryThreshold.gaussRbulk_fit
+#print axioms OverICARecoveryThreshold.gaussRbulk_fit
+#check @OverICARecoveryThreshold.gaussRbulk_quadForm_ge_det
+#print axioms OverICARecoveryThreshold.gaussRbulk_quadForm_ge_det
+#check @OverICARecoveryThreshold.gaussRbulk_posDef_det
+#print axioms OverICARecoveryThreshold.gaussRbulk_posDef_det
+#check @OverICARecoveryThreshold.gauss_condMeanMat_opNorm_le
+#print axioms OverICARecoveryThreshold.gauss_condMeanMat_opNorm_le
+#check @OverICARecoveryThreshold.gauss_eh_mean_le
+#print axioms OverICARecoveryThreshold.gauss_eh_mean_le
+
+-- GaussianMoments.lean (36)
+#check @OverICARecoveryThreshold.stdGauss_mul_coord_integral
+#print axioms OverICARecoveryThreshold.stdGauss_mul_coord_integral
+#check @OverICARecoveryThreshold.stdGauss_coord_mul_rest_integral
+#print axioms OverICARecoveryThreshold.stdGauss_coord_mul_rest_integral
+#check @OverICARecoveryThreshold.stdGauss_coord_pow_integral
+#print axioms OverICARecoveryThreshold.stdGauss_coord_pow_integral
+#check @OverICARecoveryThreshold.stdGauss_integrable_coord_pow
+#print axioms OverICARecoveryThreshold.stdGauss_integrable_coord_pow
+#check @OverICARecoveryThreshold.stdGauss_integrable_prod_coord_pows
+#print axioms OverICARecoveryThreshold.stdGauss_integrable_prod_coord_pows
+#check @OverICARecoveryThreshold.gaussianReal_chiSq_centered_moments
+#print axioms OverICARecoveryThreshold.gaussianReal_chiSq_centered_moments
+#check @OverICARecoveryThreshold.integrable_gaussianReal_chiSq_centered_pow
+#print axioms OverICARecoveryThreshold.integrable_gaussianReal_chiSq_centered_pow
+#check @OverICARecoveryThreshold.stdGauss_integrable_chiSq_centered_pow
+#print axioms OverICARecoveryThreshold.stdGauss_integrable_chiSq_centered_pow
+#check @OverICARecoveryThreshold.stdGauss_integrable_chiSq_centered_quad
+#print axioms OverICARecoveryThreshold.stdGauss_integrable_chiSq_centered_quad
+#check @OverICARecoveryThreshold.stdGauss_quad_chiSq_centered_integral
+#print axioms OverICARecoveryThreshold.stdGauss_quad_chiSq_centered_integral
+#check @OverICARecoveryThreshold.normG_quadForm_moments
+#print axioms OverICARecoveryThreshold.normG_quadForm_moments
+#check @OverICARecoveryThreshold.chebyshev_atoms_avg
+#print axioms OverICARecoveryThreshold.chebyshev_atoms_avg
+#check @OverICARecoveryThreshold.integral_abs_mul_le_sqrt_mul_sqrt
+#print axioms OverICARecoveryThreshold.integral_abs_mul_le_sqrt_mul_sqrt
+#check @OverICARecoveryThreshold.opNorm_of_continuous
+#print axioms OverICARecoveryThreshold.opNorm_of_continuous
+#check @OverICARecoveryThreshold.opNorm_continuous
+#print axioms OverICARecoveryThreshold.opNorm_continuous
+#check @OverICARecoveryThreshold.lambdaMin_of_continuous
+#print axioms OverICARecoveryThreshold.lambdaMin_of_continuous
+#check @OverICARecoveryThreshold.lambdaMin_continuous
+#print axioms OverICARecoveryThreshold.lambdaMin_continuous
+#check @OverICARecoveryThreshold.sigmaG_of_continuous
+#print axioms OverICARecoveryThreshold.sigmaG_of_continuous
+#check @OverICARecoveryThreshold.normG_of_measurable
+#print axioms OverICARecoveryThreshold.normG_of_measurable
+#check @OverICARecoveryThreshold.measure_prod_map_right
+#print axioms OverICARecoveryThreshold.measure_prod_map_right
+#check @OverICARecoveryThreshold.log_le_log_add_div_sub_one
+#print axioms OverICARecoveryThreshold.log_le_log_add_div_sub_one
+#check @OverICARecoveryThreshold.pow_div_factorial_le_exp
+#print axioms OverICARecoveryThreshold.pow_div_factorial_le_exp
+#check @OverICARecoveryThreshold.inv_add_ge_half_min
+#print axioms OverICARecoveryThreshold.inv_add_ge_half_min
+#check @OverICARecoveryThreshold.gaussMatMeasure_row_law
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_row_law
+#check @OverICARecoveryThreshold.gaussMatMeasure_pair_row_law
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_pair_row_law
+#check @OverICARecoveryThreshold.gaussMatMeasure_integrate_row
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_integrate_row
+#check @OverICARecoveryThreshold.stdGauss_dotProduct_moments
+#print axioms OverICARecoveryThreshold.stdGauss_dotProduct_moments
+#check @OverICARecoveryThreshold.stdGauss_integrable_euclidNormSq_pow
+#print axioms OverICARecoveryThreshold.stdGauss_integrable_euclidNormSq_pow
+#check @OverICARecoveryThreshold.stdGauss_integrable_dotProduct_pow
+#print axioms OverICARecoveryThreshold.stdGauss_integrable_dotProduct_pow
+#check @OverICARecoveryThreshold.gaussMatMeasure_linear_upper_tail
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_linear_upper_tail
+#check @OverICARecoveryThreshold.gaussMatMeasure_linear_abs_tail
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_linear_abs_tail
+#check @OverICARecoveryThreshold.gaussMatMeasure_trace_tail
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_trace_tail
+#check @OverICARecoveryThreshold.gaussMatMeasure_symPart_opNorm_tail
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_symPart_opNorm_tail
+#check @OverICARecoveryThreshold.gaussMatMeasure_symPart_frobNormSq_tail
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_symPart_frobNormSq_tail
+#check @OverICARecoveryThreshold.eventually_log_sq_le_floor_alpha_sq
+#print axioms OverICARecoveryThreshold.eventually_log_sq_le_floor_alpha_sq
+#check @OverICARecoveryThreshold.posSemidef_mulVec_eq_zero_of_quadForm_eq_zero
+#print axioms OverICARecoveryThreshold.posSemidef_mulVec_eq_zero_of_quadForm_eq_zero
+
+-- GaussianRecovery.lean (12)
+#check @OverICARecoveryThreshold.gauss_tail_params
+#print axioms OverICARecoveryThreshold.gauss_tail_params
+#check @OverICARecoveryThreshold.condAtomsMeasure_topProj_tail
+#print axioms OverICARecoveryThreshold.condAtomsMeasure_topProj_tail
+#check @OverICARecoveryThreshold.eventually_gaussSliceParams
+#print axioms OverICARecoveryThreshold.eventually_gaussSliceParams
+#check @OverICARecoveryThreshold.gauss_bulk_slice_bound
+#print axioms OverICARecoveryThreshold.gauss_bulk_slice_bound
+#check @OverICARecoveryThreshold.gaussDualCert_measurable
+#print axioms OverICARecoveryThreshold.gaussDualCert_measurable
+#check @OverICARecoveryThreshold.gaussDualCert_eq_on_active
+#print axioms OverICARecoveryThreshold.gaussDualCert_eq_on_active
+#check @OverICARecoveryThreshold.gaussGoodCertJoint_measurableSet
+#print axioms OverICARecoveryThreshold.gaussGoodCertJoint_measurableSet
+#check @OverICARecoveryThreshold.gaussGoodCertJoint_implies
+#print axioms OverICARecoveryThreshold.gaussGoodCertJoint_implies
+#check @OverICARecoveryThreshold.atomsMeasure_gauss_fixedG_bad_le
+#print axioms OverICARecoveryThreshold.atomsMeasure_gauss_fixedG_bad_le
+#check @OverICARecoveryThreshold.jointGaussMeasure_recovery_and_cert_uniform
+#print axioms OverICARecoveryThreshold.jointGaussMeasure_recovery_and_cert_uniform
+#check @OverICARecoveryThreshold.part1_unique_recovery_gaussian
+#print axioms OverICARecoveryThreshold.part1_unique_recovery_gaussian
+#check @OverICARecoveryThreshold.dual_certificate_exists_gaussian
+#print axioms OverICARecoveryThreshold.dual_certificate_exists_gaussian
+
+-- GaussianScoreScale.lean (23)
+#check @OverICARecoveryThreshold.matFlatEquiv_measurePreserving
+#print axioms OverICARecoveryThreshold.matFlatEquiv_measurePreserving
+#check @OverICARecoveryThreshold.matVec_dotProduct
+#print axioms OverICARecoveryThreshold.matVec_dotProduct
+#check @OverICARecoveryThreshold.gaussMatMeasure_frobInner_law
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_frobInner_law
+#check @OverICARecoveryThreshold.gaussMatMeasure_pair_frobInner_law
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_pair_frobInner_law
+#check @OverICARecoveryThreshold.stdGauss_euclidNormSq_centered_sq_integral
+#print axioms OverICARecoveryThreshold.stdGauss_euclidNormSq_centered_sq_integral
+#check @OverICARecoveryThreshold.gaussMatMeasure_symPart_frobNormSq_tail_eps
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_symPart_frobNormSq_tail_eps
+#check @OverICARecoveryThreshold.goodGaussObj_measurableSet
+#print axioms OverICARecoveryThreshold.goodGaussObj_measurableSet
+#check @OverICARecoveryThreshold.goodGaussObj_props
+#print axioms OverICARecoveryThreshold.goodGaussObj_props
+#check @OverICARecoveryThreshold.gaussMatMeasure_not_goodGaussObj_le
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_not_goodGaussObj_le
+#check @OverICARecoveryThreshold.chiSq_lower_tail_15_16
+#print axioms OverICARecoveryThreshold.chiSq_lower_tail_15_16
+#check @OverICARecoveryThreshold.spherical_quadForm_sharp_upper_tail
+#print axioms OverICARecoveryThreshold.spherical_quadForm_sharp_upper_tail
+#check @OverICARecoveryThreshold.spherical_quadForm_sharp_tail
+#print axioms OverICARecoveryThreshold.spherical_quadForm_sharp_tail
+#check @OverICARecoveryThreshold.stdGaussTail_nonneg
+#print axioms OverICARecoveryThreshold.stdGaussTail_nonneg
+#check @OverICARecoveryThreshold.stdGaussTail_le_one
+#print axioms OverICARecoveryThreshold.stdGaussTail_le_one
+#check @OverICARecoveryThreshold.gaussianReal_tail_ge_mills
+#print axioms OverICARecoveryThreshold.gaussianReal_tail_ge_mills
+#check @OverICARecoveryThreshold.gaussianReal_tail_sub_le
+#print axioms OverICARecoveryThreshold.gaussianReal_tail_sub_le
+#check @OverICARecoveryThreshold.gaussMatMeasure_pair_atomScore_le
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_pair_atomScore_le
+#check @OverICARecoveryThreshold.gaussMatMeasure_max_score_lower_bound
+#print axioms OverICARecoveryThreshold.gaussMatMeasure_max_score_lower_bound
+#check @OverICARecoveryThreshold.jointGaussMeasure_max_abs_score_tail
+#print axioms OverICARecoveryThreshold.jointGaussMeasure_max_abs_score_tail
+#check @OverICARecoveryThreshold.atomsMeasure_pairwise_overlap_tail
+#print axioms OverICARecoveryThreshold.atomsMeasure_pairwise_overlap_tail
+#check @OverICARecoveryThreshold.jointGaussMeasure_sMax_lower_uniform
+#print axioms OverICARecoveryThreshold.jointGaussMeasure_sMax_lower_uniform
+#check @OverICARecoveryThreshold.jointGaussMeasure_step41_uniform
+#print axioms OverICARecoveryThreshold.jointGaussMeasure_step41_uniform
+#check @OverICARecoveryThreshold.dual_gaussian_gap_ratio
+#print axioms OverICARecoveryThreshold.dual_gaussian_gap_ratio
+
+-- GaussianSphere.lean (137)
+#check @OverICARecoveryThreshold.euclidNormSq_nonneg
+#print axioms OverICARecoveryThreshold.euclidNormSq_nonneg
+#check @OverICARecoveryThreshold.euclidNormSq_eq_dotProduct
+#print axioms OverICARecoveryThreshold.euclidNormSq_eq_dotProduct
+#check @OverICARecoveryThreshold.euclidNormSq_eq_zero
+#print axioms OverICARecoveryThreshold.euclidNormSq_eq_zero
+#check @OverICARecoveryThreshold.euclidNorm_nonneg
+#print axioms OverICARecoveryThreshold.euclidNorm_nonneg
+#check @OverICARecoveryThreshold.euclidNorm_sq
+#print axioms OverICARecoveryThreshold.euclidNorm_sq
+#check @OverICARecoveryThreshold.euclidNorm_eq_zero
+#print axioms OverICARecoveryThreshold.euclidNorm_eq_zero
+#check @OverICARecoveryThreshold.euclidNorm_pos_of_ne_zero
+#print axioms OverICARecoveryThreshold.euclidNorm_pos_of_ne_zero
+#check @OverICARecoveryThreshold.euclidNormSq_smul
+#print axioms OverICARecoveryThreshold.euclidNormSq_smul
+#check @OverICARecoveryThreshold.euclidNorm_smul
+#print axioms OverICARecoveryThreshold.euclidNorm_smul
+#check @OverICARecoveryThreshold.euclidNorm_eq_lpNorm
+#print axioms OverICARecoveryThreshold.euclidNorm_eq_lpNorm
+#check @OverICARecoveryThreshold.abs_dotProduct_le_euclidNorm_mul
+#print axioms OverICARecoveryThreshold.abs_dotProduct_le_euclidNorm_mul
+#check @OverICARecoveryThreshold.euclidNorm_add_le
+#print axioms OverICARecoveryThreshold.euclidNorm_add_le
+#check @OverICARecoveryThreshold.euclidNorm_sub_le
+#print axioms OverICARecoveryThreshold.euclidNorm_sub_le
+#check @OverICARecoveryThreshold.euclidNorm_neg
+#print axioms OverICARecoveryThreshold.euclidNorm_neg
+#check @OverICARecoveryThreshold.euclidNormSq_mulVec_orth
+#print axioms OverICARecoveryThreshold.euclidNormSq_mulVec_orth
+#check @OverICARecoveryThreshold.euclidNorm_mulVec_orth
+#print axioms OverICARecoveryThreshold.euclidNorm_mulVec_orth
+#check @OverICARecoveryThreshold.mem_unitSphere_iff
+#print axioms OverICARecoveryThreshold.mem_unitSphere_iff
+#check @OverICARecoveryThreshold.euclidNormSq_piSingle_one
+#print axioms OverICARecoveryThreshold.euclidNormSq_piSingle_one
+#check @OverICARecoveryThreshold.piSingle_one_mem_unitSphere
+#print axioms OverICARecoveryThreshold.piSingle_one_mem_unitSphere
+#check @OverICARecoveryThreshold.unitNormalize_mem_unitSphere
+#print axioms OverICARecoveryThreshold.unitNormalize_mem_unitSphere
+#check @OverICARecoveryThreshold.unitNormalize_of_ne_zero
+#print axioms OverICARecoveryThreshold.unitNormalize_of_ne_zero
+#check @OverICARecoveryThreshold.unitNormalize_smul_pos
+#print axioms OverICARecoveryThreshold.unitNormalize_smul_pos
+#check @OverICARecoveryThreshold.unitNormalize_orth
+#print axioms OverICARecoveryThreshold.unitNormalize_orth
+#check @OverICARecoveryThreshold.euclidNormSq_continuous
+#print axioms OverICARecoveryThreshold.euclidNormSq_continuous
+#check @OverICARecoveryThreshold.euclidNorm_continuous
+#print axioms OverICARecoveryThreshold.euclidNorm_continuous
+#check @OverICARecoveryThreshold.unitNormalize_measurable
+#print axioms OverICARecoveryThreshold.unitNormalize_measurable
+#check @OverICARecoveryThreshold.rankOneMat_isHermitian
+#print axioms OverICARecoveryThreshold.rankOneMat_isHermitian
+#check @OverICARecoveryThreshold.rankOneMat_posSemidef
+#print axioms OverICARecoveryThreshold.rankOneMat_posSemidef
+#check @OverICARecoveryThreshold.rankOneMat_trace
+#print axioms OverICARecoveryThreshold.rankOneMat_trace
+#check @OverICARecoveryThreshold.frobInner_eq_sum
+#print axioms OverICARecoveryThreshold.frobInner_eq_sum
+#check @OverICARecoveryThreshold.frobInner_comm
+#print axioms OverICARecoveryThreshold.frobInner_comm
+#check @OverICARecoveryThreshold.frobInner_add_left
+#print axioms OverICARecoveryThreshold.frobInner_add_left
+#check @OverICARecoveryThreshold.frobInner_add_right
+#print axioms OverICARecoveryThreshold.frobInner_add_right
+#check @OverICARecoveryThreshold.frobInner_sub_left
+#print axioms OverICARecoveryThreshold.frobInner_sub_left
+#check @OverICARecoveryThreshold.frobInner_sub_right
+#print axioms OverICARecoveryThreshold.frobInner_sub_right
+#check @OverICARecoveryThreshold.frobInner_smul_left
+#print axioms OverICARecoveryThreshold.frobInner_smul_left
+#check @OverICARecoveryThreshold.frobInner_smul_right
+#print axioms OverICARecoveryThreshold.frobInner_smul_right
+#check @OverICARecoveryThreshold.frobInner_sum_right
+#print axioms OverICARecoveryThreshold.frobInner_sum_right
+#check @OverICARecoveryThreshold.frobInner_one_left
+#print axioms OverICARecoveryThreshold.frobInner_one_left
+#check @OverICARecoveryThreshold.frobInner_transpose_left
+#print axioms OverICARecoveryThreshold.frobInner_transpose_left
+#check @OverICARecoveryThreshold.frobInner_symPart_left
+#print axioms OverICARecoveryThreshold.frobInner_symPart_left
+#check @OverICARecoveryThreshold.frobInner_rankOneMat
+#print axioms OverICARecoveryThreshold.frobInner_rankOneMat
+#check @OverICARecoveryThreshold.frobNormSq_eq_sum
+#print axioms OverICARecoveryThreshold.frobNormSq_eq_sum
+#check @OverICARecoveryThreshold.frobNormSq_nonneg
+#print axioms OverICARecoveryThreshold.frobNormSq_nonneg
+#check @OverICARecoveryThreshold.frobNormSq_eq_zero
+#print axioms OverICARecoveryThreshold.frobNormSq_eq_zero
+#check @OverICARecoveryThreshold.frobNormSq_smul
+#print axioms OverICARecoveryThreshold.frobNormSq_smul
+#check @OverICARecoveryThreshold.frobNormSq_conj_orth
+#print axioms OverICARecoveryThreshold.frobNormSq_conj_orth
+#check @OverICARecoveryThreshold.symPart_isHermitian
+#print axioms OverICARecoveryThreshold.symPart_isHermitian
+#check @OverICARecoveryThreshold.symPart_trace
+#print axioms OverICARecoveryThreshold.symPart_trace
+#check @OverICARecoveryThreshold.traceFreePart_isHermitian
+#print axioms OverICARecoveryThreshold.traceFreePart_isHermitian
+#check @OverICARecoveryThreshold.traceFreePart_trace
+#print axioms OverICARecoveryThreshold.traceFreePart_trace
+#check @OverICARecoveryThreshold.traceFreePart_ne_zero_of_nonScalarSym
+#print axioms OverICARecoveryThreshold.traceFreePart_ne_zero_of_nonScalarSym
+#check @OverICARecoveryThreshold.frobNormSq_traceFreePart_eq
+#print axioms OverICARecoveryThreshold.frobNormSq_traceFreePart_eq
+#check @OverICARecoveryThreshold.sigmaG_pos
+#print axioms OverICARecoveryThreshold.sigmaG_pos
+#check @OverICARecoveryThreshold.normG_isHermitian
+#print axioms OverICARecoveryThreshold.normG_isHermitian
+#check @OverICARecoveryThreshold.normG_trace
+#print axioms OverICARecoveryThreshold.normG_trace
+#check @OverICARecoveryThreshold.normG_frobNormSq
+#print axioms OverICARecoveryThreshold.normG_frobNormSq
+#check @OverICARecoveryThreshold.frobInner_eq_sigmaG_normG
+#print axioms OverICARecoveryThreshold.frobInner_eq_sigmaG_normG
+#check @OverICARecoveryThreshold.rankOneMat_mem_spectrahedron
+#print axioms OverICARecoveryThreshold.rankOneMat_mem_spectrahedron
+#check @OverICARecoveryThreshold.recoversAtom_iff_normG
+#print axioms OverICARecoveryThreshold.recoversAtom_iff_normG
+#check @OverICARecoveryThreshold.recoversAtom_iff_symPart
+#print axioms OverICARecoveryThreshold.recoversAtom_iff_symPart
+#check @OverICARecoveryThreshold.recoversAtom_smul_pos
+#print axioms OverICARecoveryThreshold.recoversAtom_smul_pos
+#check @OverICARecoveryThreshold.not_recoversAtom_iff_exists_strict
+#print axioms OverICARecoveryThreshold.not_recoversAtom_iff_exists_strict
+#check @OverICARecoveryThreshold.isHermitian_spectral_decomp
+#print axioms OverICARecoveryThreshold.isHermitian_spectral_decomp
+#check @OverICARecoveryThreshold.bddAbove_opNorm_set
+#print axioms OverICARecoveryThreshold.bddAbove_opNorm_set
+#check @OverICARecoveryThreshold.opNorm_nonneg
+#print axioms OverICARecoveryThreshold.opNorm_nonneg
+#check @OverICARecoveryThreshold.euclidNorm_mulVec_le_opNorm
+#print axioms OverICARecoveryThreshold.euclidNorm_mulVec_le_opNorm
+#check @OverICARecoveryThreshold.opNorm_le_sqrt_frobNormSq
+#print axioms OverICARecoveryThreshold.opNorm_le_sqrt_frobNormSq
+#check @OverICARecoveryThreshold.abs_quadForm_le_opNorm
+#print axioms OverICARecoveryThreshold.abs_quadForm_le_opNorm
+#check @OverICARecoveryThreshold.opNorm_add_le
+#print axioms OverICARecoveryThreshold.opNorm_add_le
+#check @OverICARecoveryThreshold.opNorm_smul
+#print axioms OverICARecoveryThreshold.opNorm_smul
+#check @OverICARecoveryThreshold.opNorm_neg
+#print axioms OverICARecoveryThreshold.opNorm_neg
+#check @OverICARecoveryThreshold.opNorm_sub_le
+#print axioms OverICARecoveryThreshold.opNorm_sub_le
+#check @OverICARecoveryThreshold.opNorm_one
+#print axioms OverICARecoveryThreshold.opNorm_one
+#check @OverICARecoveryThreshold.opNorm_sub_ge_abs_sub
+#print axioms OverICARecoveryThreshold.opNorm_sub_ge_abs_sub
+#check @OverICARecoveryThreshold.bddBelow_lambdaMin_set
+#print axioms OverICARecoveryThreshold.bddBelow_lambdaMin_set
+#check @OverICARecoveryThreshold.lambdaMin_le_quadForm
+#print axioms OverICARecoveryThreshold.lambdaMin_le_quadForm
+#check @OverICARecoveryThreshold.lambdaMin_mul_le_quadForm
+#print axioms OverICARecoveryThreshold.lambdaMin_mul_le_quadForm
+#check @OverICARecoveryThreshold.le_lambdaMin_iff
+#print axioms OverICARecoveryThreshold.le_lambdaMin_iff
+#check @OverICARecoveryThreshold.posSemidef_iff_lambdaMin_nonneg
+#print axioms OverICARecoveryThreshold.posSemidef_iff_lambdaMin_nonneg
+#check @OverICARecoveryThreshold.lambdaMin_add_ge
+#print axioms OverICARecoveryThreshold.lambdaMin_add_ge
+#check @OverICARecoveryThreshold.lambdaMin_smul_nonneg
+#print axioms OverICARecoveryThreshold.lambdaMin_smul_nonneg
+#check @OverICARecoveryThreshold.lambdaMin_ge_neg_opNorm
+#print axioms OverICARecoveryThreshold.lambdaMin_ge_neg_opNorm
+#check @OverICARecoveryThreshold.lambdaMin_add_ge_sub_opNorm
+#print axioms OverICARecoveryThreshold.lambdaMin_add_ge_sub_opNorm
+#check @OverICARecoveryThreshold.lambdaMin_sub_opNorm_ge
+#print axioms OverICARecoveryThreshold.lambdaMin_sub_opNorm_ge
+#check @OverICARecoveryThreshold.lambdaMin_one
+#print axioms OverICARecoveryThreshold.lambdaMin_one
+#check @OverICARecoveryThreshold.lambdaMin_sub_scalar
+#print axioms OverICARecoveryThreshold.lambdaMin_sub_scalar
+#check @OverICARecoveryThreshold.lambdaMin_conj_orth
+#print axioms OverICARecoveryThreshold.lambdaMin_conj_orth
+#check @OverICARecoveryThreshold.opNorm_conj_orth
+#print axioms OverICARecoveryThreshold.opNorm_conj_orth
+#check @OverICARecoveryThreshold.lambdaMin_diagonal_ge
+#print axioms OverICARecoveryThreshold.lambdaMin_diagonal_ge
+#check @OverICARecoveryThreshold.lambdaMin_diagonal_le
+#print axioms OverICARecoveryThreshold.lambdaMin_diagonal_le
+#check @OverICARecoveryThreshold.opNorm_diagonal_eq_sup
+#print axioms OverICARecoveryThreshold.opNorm_diagonal_eq_sup
+#check @OverICARecoveryThreshold.opNorm_isHermitian_attained
+#print axioms OverICARecoveryThreshold.opNorm_isHermitian_attained
+#check @OverICARecoveryThreshold.muNeg_nonneg
+#print axioms OverICARecoveryThreshold.muNeg_nonneg
+#check @OverICARecoveryThreshold.neg_muNeg_le_lambdaMin
+#print axioms OverICARecoveryThreshold.neg_muNeg_le_lambdaMin
+#check @OverICARecoveryThreshold.muNeg_le_opNorm
+#print axioms OverICARecoveryThreshold.muNeg_le_opNorm
+#check @OverICARecoveryThreshold.stdGaussPDF1_pos
+#print axioms OverICARecoveryThreshold.stdGaussPDF1_pos
+#check @OverICARecoveryThreshold.stdGaussPDF1_eq_gaussianPDFReal
+#print axioms OverICARecoveryThreshold.stdGaussPDF1_eq_gaussianPDFReal
+#check @OverICARecoveryThreshold.gaussianReal_zero_one_eq_withDensity
+#print axioms OverICARecoveryThreshold.gaussianReal_zero_one_eq_withDensity
+#check @OverICARecoveryThreshold.stdGaussPDF_nonneg
+#print axioms OverICARecoveryThreshold.stdGaussPDF_nonneg
+#check @OverICARecoveryThreshold.stdGaussPDF_eq_exp
+#print axioms OverICARecoveryThreshold.stdGaussPDF_eq_exp
+#check @OverICARecoveryThreshold.stdGaussPDF_continuous
+#print axioms OverICARecoveryThreshold.stdGaussPDF_continuous
+#check @OverICARecoveryThreshold.lintegral_fin_prod_eq_prod
+#print axioms OverICARecoveryThreshold.lintegral_fin_prod_eq_prod
+#check @OverICARecoveryThreshold.stdGauss_eq_withDensity
+#print axioms OverICARecoveryThreshold.stdGauss_eq_withDensity
+#check @OverICARecoveryThreshold.integral_stdGauss_eq_volume
+#print axioms OverICARecoveryThreshold.integral_stdGauss_eq_volume
+#check @OverICARecoveryThreshold.stdGauss_measurePreserving_orth
+#print axioms OverICARecoveryThreshold.stdGauss_measurePreserving_orth
+#check @OverICARecoveryThreshold.stdGauss_integral_comp_orth
+#print axioms OverICARecoveryThreshold.stdGauss_integral_comp_orth
+#check @OverICARecoveryThreshold.stdGauss_singleton_zero
+#print axioms OverICARecoveryThreshold.stdGauss_singleton_zero
+#check @OverICARecoveryThreshold.stdGauss_ae_ne_zero
+#print axioms OverICARecoveryThreshold.stdGauss_ae_ne_zero
+#check @OverICARecoveryThreshold.sphereMeasure_support
+#print axioms OverICARecoveryThreshold.sphereMeasure_support
+#check @OverICARecoveryThreshold.sphereMeasure_ae_mem_unitSphere
+#print axioms OverICARecoveryThreshold.sphereMeasure_ae_mem_unitSphere
+#check @OverICARecoveryThreshold.atomsMeasure_ae_mem_unitSphere
+#print axioms OverICARecoveryThreshold.atomsMeasure_ae_mem_unitSphere
+#check @OverICARecoveryThreshold.sphereMeasure_measurePreserving_orth
+#print axioms OverICARecoveryThreshold.sphereMeasure_measurePreserving_orth
+#check @OverICARecoveryThreshold.sphereMeasure_integral_comp_orth
+#print axioms OverICARecoveryThreshold.sphereMeasure_integral_comp_orth
+#check @OverICARecoveryThreshold.sphereMeasure_integral_eq_stdGauss
+#print axioms OverICARecoveryThreshold.sphereMeasure_integral_eq_stdGauss
+#check @OverICARecoveryThreshold.exists_orth_mulVec_piSingle
+#print axioms OverICARecoveryThreshold.exists_orth_mulVec_piSingle
+#check @OverICARecoveryThreshold.integrable_exp_neg_mul_euclidNormSq
+#print axioms OverICARecoveryThreshold.integrable_exp_neg_mul_euclidNormSq
+#check @OverICARecoveryThreshold.integrable_euclidNormSq_pow_mul_exp
+#print axioms OverICARecoveryThreshold.integrable_euclidNormSq_pow_mul_exp
+#check @OverICARecoveryThreshold.integral_comp_smul_volume
+#print axioms OverICARecoveryThreshold.integral_comp_smul_volume
+#check @OverICARecoveryThreshold.integral_radial_angular_scale
+#print axioms OverICARecoveryThreshold.integral_radial_angular_scale
+#check @OverICARecoveryThreshold.integral_radial_angular_succ
+#print axioms OverICARecoveryThreshold.integral_radial_angular_succ
+#check @OverICARecoveryThreshold.stdGauss_radial_angular_mul_integral
+#print axioms OverICARecoveryThreshold.stdGauss_radial_angular_mul_integral
+#check @OverICARecoveryThreshold.stdGauss_euclidNormSq_pow_integral
+#print axioms OverICARecoveryThreshold.stdGauss_euclidNormSq_pow_integral
+#check @OverICARecoveryThreshold.gaussianReal_even_moment
+#print axioms OverICARecoveryThreshold.gaussianReal_even_moment
+#check @OverICARecoveryThreshold.integrable_gaussianReal_of_volume
+#print axioms OverICARecoveryThreshold.integrable_gaussianReal_of_volume
+#check @OverICARecoveryThreshold.integrable_gaussianReal_pow
+#print axioms OverICARecoveryThreshold.integrable_gaussianReal_pow
+#check @OverICARecoveryThreshold.gaussianReal_odd_moment
+#print axioms OverICARecoveryThreshold.gaussianReal_odd_moment
+#check @OverICARecoveryThreshold.stdGauss_coord_law
+#print axioms OverICARecoveryThreshold.stdGauss_coord_law
+#check @OverICARecoveryThreshold.spherical_moment_eq
+#print axioms OverICARecoveryThreshold.spherical_moment_eq
+#check @OverICARecoveryThreshold.spherical_moment_le
+#print axioms OverICARecoveryThreshold.spherical_moment_le
+#check @OverICARecoveryThreshold.spherical_moment_add_one_le
+#print axioms OverICARecoveryThreshold.spherical_moment_add_one_le
+#check @OverICARecoveryThreshold.gaussianReal_exp_sq_integral
+#print axioms OverICARecoveryThreshold.gaussianReal_exp_sq_integral
+#check @OverICARecoveryThreshold.gaussianReal_exp_linear_integral
+#print axioms OverICARecoveryThreshold.gaussianReal_exp_linear_integral
+#check @OverICARecoveryThreshold.gaussianReal_tail_le
+#print axioms OverICARecoveryThreshold.gaussianReal_tail_le
+#check @OverICARecoveryThreshold.gaussianReal_abs_tail_le
+#print axioms OverICARecoveryThreshold.gaussianReal_abs_tail_le
+#check @OverICARecoveryThreshold.stdGauss_exp_diag_sq_lintegral
+#print axioms OverICARecoveryThreshold.stdGauss_exp_diag_sq_lintegral
+#check @OverICARecoveryThreshold.chiSq_lower_tail
+#print axioms OverICARecoveryThreshold.chiSq_lower_tail
+
+-- GramSquaredCore.lean (22)
+#check @OverICARecoveryThreshold.gramSqMat_isHermitian
+#print axioms OverICARecoveryThreshold.gramSqMat_isHermitian
+#check @OverICARecoveryThreshold.modelM_isHermitian
+#print axioms OverICARecoveryThreshold.modelM_isHermitian
+#check @OverICARecoveryThreshold.modelMInv_isHermitian
+#print axioms OverICARecoveryThreshold.modelMInv_isHermitian
+#check @OverICARecoveryThreshold.errE_isHermitian
+#print axioms OverICARecoveryThreshold.errE_isHermitian
+#check @OverICARecoveryThreshold.errE_apply_diag
+#print axioms OverICARecoveryThreshold.errE_apply_diag
+#check @OverICARecoveryThreshold.errE_apply_offdiag
+#print axioms OverICARecoveryThreshold.errE_apply_offdiag
+#check @OverICARecoveryThreshold.allOnesMat_mul_allOnesMat
+#print axioms OverICARecoveryThreshold.allOnesMat_mul_allOnesMat
+#check @OverICARecoveryThreshold.modelM_mul_modelMInv
+#print axioms OverICARecoveryThreshold.modelM_mul_modelMInv
+#check @OverICARecoveryThreshold.modelMInv_mul_modelM
+#print axioms OverICARecoveryThreshold.modelMInv_mul_modelM
+#check @OverICARecoveryThreshold.modelMInv_mulVec_centered
+#print axioms OverICARecoveryThreshold.modelMInv_mulVec_centered
+#check @OverICARecoveryThreshold.modelMInv_row_abs_sum_le
+#print axioms OverICARecoveryThreshold.modelMInv_row_abs_sum_le
+#check @OverICARecoveryThreshold.modelM_quadForm_ge
+#print axioms OverICARecoveryThreshold.modelM_quadForm_ge
+#check @OverICARecoveryThreshold.opNorm_mul_le
+#print axioms OverICARecoveryThreshold.opNorm_mul_le
+#check @OverICARecoveryThreshold.opNorm_modelMInv_le
+#print axioms OverICARecoveryThreshold.opNorm_modelMInv_le
+#check @OverICARecoveryThreshold.gramSqMat_inv_bound
+#print axioms OverICARecoveryThreshold.gramSqMat_inv_bound
+#check @OverICARecoveryThreshold.opNorm_pow_four_le_trace
+#print axioms OverICARecoveryThreshold.opNorm_pow_four_le_trace
+#check @OverICARecoveryThreshold.exp_le_one_add_add_sq
+#print axioms OverICARecoveryThreshold.exp_le_one_add_add_sq
+#check @OverICARecoveryThreshold.pi_bounded_bernstein
+#print axioms OverICARecoveryThreshold.pi_bounded_bernstein
+#check @OverICARecoveryThreshold.piDropCoordEquiv_measurePreserving
+#print axioms OverICARecoveryThreshold.piDropCoordEquiv_measurePreserving
+#check @OverICARecoveryThreshold.gramSq_sample_cov_tail
+#print axioms OverICARecoveryThreshold.gramSq_sample_cov_tail
+#check @OverICARecoveryThreshold.gramSq_pairwise_tail
+#print axioms OverICARecoveryThreshold.gramSq_pairwise_tail
+#check @OverICARecoveryThreshold.gramSq_row_l2_tail
+#print axioms OverICARecoveryThreshold.gramSq_row_l2_tail
+
+-- GramSquaredOpNorm.lean (5)
+#check @OverICARecoveryThreshold.frobNormSq_tracelessMean_le
+#print axioms OverICARecoveryThreshold.frobNormSq_tracelessMean_le
+#check @OverICARecoveryThreshold.opNorm_errE_sub_errETilde_le
+#print axioms OverICARecoveryThreshold.opNorm_errE_sub_errETilde_le
+#check @OverICARecoveryThreshold.condAtomsMeasure_errE_sub_errETilde_tail
+#print axioms OverICARecoveryThreshold.condAtomsMeasure_errE_sub_errETilde_tail
+#check @OverICARecoveryThreshold.integral_trace_errETilde_pow_four_le
+#print axioms OverICARecoveryThreshold.integral_trace_errETilde_pow_four_le
+#check @OverICARecoveryThreshold.gramSq_errE_opNorm_tail
+#print axioms OverICARecoveryThreshold.gramSq_errE_opNorm_tail
+
+-- InverseGramFit.lean (3)
+#check @OverICARecoveryThreshold.inverse_gram_delta_identity
+#print axioms OverICARecoveryThreshold.inverse_gram_delta_identity
+#check @OverICARecoveryThreshold.inverse_gram_fit_det
+#print axioms OverICARecoveryThreshold.inverse_gram_fit_det
+#check @OverICARecoveryThreshold.condAtomsMeasure_E_mul_h_tail
+#print axioms OverICARecoveryThreshold.condAtomsMeasure_E_mul_h_tail
+
+-- Main.lean (4)
+#check @OverICARecoveryThreshold.part1_unique_recovery
+#print axioms OverICARecoveryThreshold.part1_unique_recovery
+#check @OverICARecoveryThreshold.corollary2_threshold_orders
+#print axioms OverICARecoveryThreshold.corollary2_threshold_orders
+#check @OverICARecoveryThreshold.corollary3_separation
+#print axioms OverICARecoveryThreshold.corollary3_separation
+#check @OverICARecoveryThreshold.dual_certificate_exists
+#print axioms OverICARecoveryThreshold.dual_certificate_exists
+
+-- MeasurableOrth.lean (27)
+#check @OverICARecoveryThreshold.matrix_inv_measurable
+#print axioms OverICARecoveryThreshold.matrix_inv_measurable
+#check @OverICARecoveryThreshold.rowsMat_measurable
+#print axioms OverICARecoveryThreshold.rowsMat_measurable
+#check @OverICARecoveryThreshold.gramMat_measurable
+#print axioms OverICARecoveryThreshold.gramMat_measurable
+#check @OverICARecoveryThreshold.dualBasisRows_measurable
+#print axioms OverICARecoveryThreshold.dualBasisRows_measurable
+#check @OverICARecoveryThreshold.topProjMat_measurable
+#print axioms OverICARecoveryThreshold.topProjMat_measurable
+#check @OverICARecoveryThreshold.perpProjMat_measurable
+#print axioms OverICARecoveryThreshold.perpProjMat_measurable
+#check @OverICARecoveryThreshold.gramMat_isHermitian
+#print axioms OverICARecoveryThreshold.gramMat_isHermitian
+#check @OverICARecoveryThreshold.gramMat_quadForm_ge
+#print axioms OverICARecoveryThreshold.gramMat_quadForm_ge
+#check @OverICARecoveryThreshold.gramMat_isUnit_det
+#print axioms OverICARecoveryThreshold.gramMat_isUnit_det
+#check @OverICARecoveryThreshold.dualBasisRows_biorth
+#print axioms OverICARecoveryThreshold.dualBasisRows_biorth
+#check @OverICARecoveryThreshold.topProjMat_transpose
+#print axioms OverICARecoveryThreshold.topProjMat_transpose
+#check @OverICARecoveryThreshold.topProjMat_mul_self
+#print axioms OverICARecoveryThreshold.topProjMat_mul_self
+#check @OverICARecoveryThreshold.topProjMat_mulVec_row
+#print axioms OverICARecoveryThreshold.topProjMat_mulVec_row
+#check @OverICARecoveryThreshold.perpProjMat_transpose
+#print axioms OverICARecoveryThreshold.perpProjMat_transpose
+#check @OverICARecoveryThreshold.perpProjMat_mul_self
+#print axioms OverICARecoveryThreshold.perpProjMat_mul_self
+#check @OverICARecoveryThreshold.perpProjMat_mulVec_row
+#print axioms OverICARecoveryThreshold.perpProjMat_mulVec_row
+#check @OverICARecoveryThreshold.dualBasis_weighted_sq_le
+#print axioms OverICARecoveryThreshold.dualBasis_weighted_sq_le
+#check @OverICARecoveryThreshold.orthComplementCols_measurable
+#print axioms OverICARecoveryThreshold.orthComplementCols_measurable
+#check @OverICARecoveryThreshold.orthComplementCols_props
+#print axioms OverICARecoveryThreshold.orthComplementCols_props
+#check @OverICARecoveryThreshold.topProjCols_props
+#print axioms OverICARecoveryThreshold.topProjCols_props
+#check @OverICARecoveryThreshold.euclidNormSq_perp_eq_sub_top
+#print axioms OverICARecoveryThreshold.euclidNormSq_perp_eq_sub_top
+#check @OverICARecoveryThreshold.splitCoordsEquiv_fst
+#print axioms OverICARecoveryThreshold.splitCoordsEquiv_fst
+#check @OverICARecoveryThreshold.splitCoordsEquiv_snd
+#print axioms OverICARecoveryThreshold.splitCoordsEquiv_snd
+#check @OverICARecoveryThreshold.splitCoordsEquiv_measurePreserving
+#print axioms OverICARecoveryThreshold.splitCoordsEquiv_measurePreserving
+#check @OverICARecoveryThreshold.measure_pi_smul_const
+#print axioms OverICARecoveryThreshold.measure_pi_smul_const
+#check @OverICARecoveryThreshold.atomsMeasure_restrict_univ_pi
+#print axioms OverICARecoveryThreshold.atomsMeasure_restrict_univ_pi
+#check @OverICARecoveryThreshold.atomsMeasure_split_subset_le
+#print axioms OverICARecoveryThreshold.atomsMeasure_split_subset_le
+
+-- PolyNull.lean (10)
+#check @OverICARecoveryThreshold.continuous_mvPolynomial_eval
+#print axioms OverICARecoveryThreshold.continuous_mvPolynomial_eval
+#check @OverICARecoveryThreshold.measurableSet_mvPolynomial_zero_set
+#print axioms OverICARecoveryThreshold.measurableSet_mvPolynomial_zero_set
+#check @OverICARecoveryThreshold.volume_mvPolynomial_zero_set
+#print axioms OverICARecoveryThreshold.volume_mvPolynomial_zero_set
+#check @OverICARecoveryThreshold.stdGauss_mvPolynomial_zero_set
+#print axioms OverICARecoveryThreshold.stdGauss_mvPolynomial_zero_set
+#check @OverICARecoveryThreshold.piGauss_mvPolynomial_zero_set
+#print axioms OverICARecoveryThreshold.piGauss_mvPolynomial_zero_set
+#check @OverICARecoveryThreshold.ae_eval_ne_zero
+#print axioms OverICARecoveryThreshold.ae_eval_ne_zero
+#check @OverICARecoveryThreshold.measurePreserving_uncurry_pi
+#print axioms OverICARecoveryThreshold.measurePreserving_uncurry_pi
+#check @OverICARecoveryThreshold.measurePreserving_uncurry_stdGauss
+#print axioms OverICARecoveryThreshold.measurePreserving_uncurry_stdGauss
+#check @OverICARecoveryThreshold.measurePreserving_flatAG
+#print axioms OverICARecoveryThreshold.measurePreserving_flatAG
+#check @OverICARecoveryThreshold.measurePreserving_flatAR
+#print axioms OverICARecoveryThreshold.measurePreserving_flatAR
+
+-- Program.lean (16)
+#check @OverICARecoveryThreshold.atomSpan_isHermitian
+#print axioms OverICARecoveryThreshold.atomSpan_isHermitian
+#check @OverICARecoveryThreshold.posSemidef_entry_abs_le_one
+#print axioms OverICARecoveryThreshold.posSemidef_entry_abs_le_one
+#check @OverICARecoveryThreshold.isClosed_posSemidef
+#print axioms OverICARecoveryThreshold.isClosed_posSemidef
+#check @OverICARecoveryThreshold.spectrahedron_isCompact
+#print axioms OverICARecoveryThreshold.spectrahedron_isCompact
+#check @OverICARecoveryThreshold.frobInner_continuous_right
+#print axioms OverICARecoveryThreshold.frobInner_continuous_right
+#check @OverICARecoveryThreshold.sMax_exists_attained
+#print axioms OverICARecoveryThreshold.sMax_exists_attained
+#check @OverICARecoveryThreshold.atomScore_le_sMax
+#print axioms OverICARecoveryThreshold.atomScore_le_sMax
+#check @OverICARecoveryThreshold.program13_setting
+#print axioms OverICARecoveryThreshold.program13_setting
+#check @OverICARecoveryThreshold.exists_isFrobProjection
+#print axioms OverICARecoveryThreshold.exists_isFrobProjection
+#check @OverICARecoveryThreshold.isFrobProjection_unique
+#print axioms OverICARecoveryThreshold.isFrobProjection_unique
+#check @OverICARecoveryThreshold.frobProj_spec
+#print axioms OverICARecoveryThreshold.frobProj_spec
+#check @OverICARecoveryThreshold.frobProj_eq_of_isFrobProjection
+#print axioms OverICARecoveryThreshold.frobProj_eq_of_isFrobProjection
+#check @OverICARecoveryThreshold.frobProj_isHermitian
+#print axioms OverICARecoveryThreshold.frobProj_isHermitian
+#check @OverICARecoveryThreshold.frobProj_orth_atomSpan
+#print axioms OverICARecoveryThreshold.frobProj_orth_atomSpan
+#check @OverICARecoveryThreshold.frobProj_symPart
+#print axioms OverICARecoveryThreshold.frobProj_symPart
+#check @OverICARecoveryThreshold.minNorm_scoreMatch
+#print axioms OverICARecoveryThreshold.minNorm_scoreMatch
+
+-- RankOneBulkSlice.lean (11)
+#check @OverICARecoveryThreshold.rankOneBulkSet_measurableSet
+#print axioms OverICARecoveryThreshold.rankOneBulkSet_measurableSet
+#check @OverICARecoveryThreshold.quadForm_rankOneMat_comm
+#print axioms OverICARecoveryThreshold.quadForm_rankOneMat_comm
+#check @OverICARecoveryThreshold.rankOneBulkF_eq_wraw_add_eta
+#print axioms OverICARecoveryThreshold.rankOneBulkF_eq_wraw_add_eta
+#check @OverICARecoveryThreshold.rankOneRbulk_isHermitian
+#print axioms OverICARecoveryThreshold.rankOneRbulk_isHermitian
+#check @OverICARecoveryThreshold.rankOneRbulk_fit
+#print axioms OverICARecoveryThreshold.rankOneRbulk_fit
+#check @OverICARecoveryThreshold.rankOneRbulk_quadForm_decomp
+#print axioms OverICARecoveryThreshold.rankOneRbulk_quadForm_decomp
+#check @OverICARecoveryThreshold.rankOneRbulk_quadForm_ge_det
+#print axioms OverICARecoveryThreshold.rankOneRbulk_quadForm_ge_det
+#check @OverICARecoveryThreshold.rankOneRbulk_uPerp_sub_one_le_det
+#print axioms OverICARecoveryThreshold.rankOneRbulk_uPerp_sub_one_le_det
+#check @OverICARecoveryThreshold.rankOneWraw_unif_moments
+#print axioms OverICARecoveryThreshold.rankOneWraw_unif_moments
+#check @OverICARecoveryThreshold.rankOne_cancel_opNorm_le
+#print axioms OverICARecoveryThreshold.rankOne_cancel_opNorm_le
+#check @OverICARecoveryThreshold.rankOne_eh_mean_le
+#print axioms OverICARecoveryThreshold.rankOne_eh_mean_le
+
+-- RankOneProjection.lean (6)
+#check @OverICARecoveryThreshold.quadForm_le_lambdaMax
+#print axioms OverICARecoveryThreshold.quadForm_le_lambdaMax
+#check @OverICARecoveryThreshold.rankOne_frobProj_quadForm_eq
+#print axioms OverICARecoveryThreshold.rankOne_frobProj_quadForm_eq
+#check @OverICARecoveryThreshold.modelMInv_quadForm_eq
+#print axioms OverICARecoveryThreshold.modelMInv_quadForm_eq
+#check @OverICARecoveryThreshold.gramSqMat_inv_sub_modelMInv_opNorm
+#print axioms OverICARecoveryThreshold.gramSqMat_inv_sub_modelMInv_opNorm
+#check @OverICARecoveryThreshold.dual_rankOne_proj_estimate
+#print axioms OverICARecoveryThreshold.dual_rankOne_proj_estimate
+#check @OverICARecoveryThreshold.dual_rankOne_projection_fails
+#print axioms OverICARecoveryThreshold.dual_rankOne_projection_fails
+
+-- RankOneRecovery.lean (16)
+#check @OverICARecoveryThreshold.topProjMat_u_normSq_le
+#print axioms OverICARecoveryThreshold.topProjMat_u_normSq_le
+#check @OverICARecoveryThreshold.condSphereMeasure_uPar_tail
+#print axioms OverICARecoveryThreshold.condSphereMeasure_uPar_tail
+#check @OverICARecoveryThreshold.condAtomsMeasure_uPar_tail
+#print axioms OverICARecoveryThreshold.condAtomsMeasure_uPar_tail
+#check @OverICARecoveryThreshold.rankOne_reg_det
+#print axioms OverICARecoveryThreshold.rankOne_reg_det
+#check @OverICARecoveryThreshold.condSphereMeasure_rankOneWraw_trunc_tail
+#print axioms OverICARecoveryThreshold.condSphereMeasure_rankOneWraw_trunc_tail
+#check @OverICARecoveryThreshold.eventually_rankOneSliceParams
+#print axioms OverICARecoveryThreshold.eventually_rankOneSliceParams
+#check @OverICARecoveryThreshold.rankOne_bulk_slice_bound
+#print axioms OverICARecoveryThreshold.rankOne_bulk_slice_bound
+#check @OverICARecoveryThreshold.rankOneDualCert_measurable
+#print axioms OverICARecoveryThreshold.rankOneDualCert_measurable
+#check @OverICARecoveryThreshold.rankOneDualCert_eq_on_active
+#print axioms OverICARecoveryThreshold.rankOneDualCert_eq_on_active
+#check @OverICARecoveryThreshold.rankOneGoodCertJoint_measurableSet
+#print axioms OverICARecoveryThreshold.rankOneGoodCertJoint_measurableSet
+#check @OverICARecoveryThreshold.rankOneGoodCertJoint_implies
+#print axioms OverICARecoveryThreshold.rankOneGoodCertJoint_implies
+#check @OverICARecoveryThreshold.atomsMeasure_rankOne_fixedU_bad_le
+#print axioms OverICARecoveryThreshold.atomsMeasure_rankOne_fixedU_bad_le
+#check @OverICARecoveryThreshold.jointRankOneMeasure_recovery_and_cert_uniform
+#print axioms OverICARecoveryThreshold.jointRankOneMeasure_recovery_and_cert_uniform
+#check @OverICARecoveryThreshold.part1_unique_recovery_rankOne
+#print axioms OverICARecoveryThreshold.part1_unique_recovery_rankOne
+#check @OverICARecoveryThreshold.dual_rankOne_estimates
+#print axioms OverICARecoveryThreshold.dual_rankOne_estimates
+#check @OverICARecoveryThreshold.dual_certificate_exists_rankOne
+#print axioms OverICARecoveryThreshold.dual_certificate_exists_rankOne
+
+-- RankOneScoreScale.lean (10)
+#check @OverICARecoveryThreshold.atomsMeasure_measurePreserving_orth
+#print axioms OverICARecoveryThreshold.atomsMeasure_measurePreserving_orth
+#check @OverICARecoveryThreshold.jointRankOneMeasure_rot_invariant
+#print axioms OverICARecoveryThreshold.jointRankOneMeasure_rot_invariant
+#check @OverICARecoveryThreshold.stdGauss_euclidNormSq_lower_tail
+#print axioms OverICARecoveryThreshold.stdGauss_euclidNormSq_lower_tail
+#check @OverICARecoveryThreshold.stdGauss_euclidNormSq_upper_tail
+#print axioms OverICARecoveryThreshold.stdGauss_euclidNormSq_upper_tail
+#check @OverICARecoveryThreshold.stdGauss_euclidNormSq_twoSided_tail
+#print axioms OverICARecoveryThreshold.stdGauss_euclidNormSq_twoSided_tail
+#check @OverICARecoveryThreshold.rawAtomsMeasure_max_coord_lower_tail
+#print axioms OverICARecoveryThreshold.rawAtomsMeasure_max_coord_lower_tail
+#check @OverICARecoveryThreshold.rawAtomsMeasure_max_coord_upper_tail
+#print axioms OverICARecoveryThreshold.rawAtomsMeasure_max_coord_upper_tail
+#check @OverICARecoveryThreshold.rawAtomsMeasure_all_norms_tail
+#print axioms OverICARecoveryThreshold.rawAtomsMeasure_all_norms_tail
+#check @OverICARecoveryThreshold.atomsMeasure_step51_uniform
+#print axioms OverICARecoveryThreshold.atomsMeasure_step51_uniform
+#check @OverICARecoveryThreshold.jointRankOneMeasure_sMax_upper_sharp
+#print axioms OverICARecoveryThreshold.jointRankOneMeasure_sMax_upper_sharp
+
+-- SimplexAndBoundary.lean (6)
+#check @OverICARecoveryThreshold.atoms_linearIndependent_ae
+#print axioms OverICARecoveryThreshold.atoms_linearIndependent_ae
+#check @OverICARecoveryThreshold.simplex_of_linearIndependent
+#print axioms OverICARecoveryThreshold.simplex_of_linearIndependent
+#check @OverICARecoveryThreshold.distinct_scores_ae_gaussian
+#print axioms OverICARecoveryThreshold.distinct_scores_ae_gaussian
+#check @OverICARecoveryThreshold.distinct_scores_ae_rankOne
+#print axioms OverICARecoveryThreshold.distinct_scores_ae_rankOne
+#check @OverICARecoveryThreshold.finite_simplex_case
+#print axioms OverICARecoveryThreshold.finite_simplex_case
+#check @OverICARecoveryThreshold.boundary_k_eq_p_add_one
+#print axioms OverICARecoveryThreshold.boundary_k_eq_p_add_one
+
+-- SphereMoments.lean (16)
+#check @OverICARecoveryThreshold.spherical_moment_le_doubleFactorial
+#print axioms OverICARecoveryThreshold.spherical_moment_le_doubleFactorial
+#check @OverICARecoveryThreshold.sqrt_quadDoubleFactorial_div_factorial_le
+#print axioms OverICARecoveryThreshold.sqrt_quadDoubleFactorial_div_factorial_le
+#check @OverICARecoveryThreshold.spherical_mgf_le
+#print axioms OverICARecoveryThreshold.spherical_mgf_le
+#check @OverICARecoveryThreshold.spherical_coord_sq_tail
+#print axioms OverICARecoveryThreshold.spherical_coord_sq_tail
+#check @OverICARecoveryThreshold.sphereMeasure_integrable_quadForm
+#print axioms OverICARecoveryThreshold.sphereMeasure_integrable_quadForm
+#check @OverICARecoveryThreshold.sphereMeasure_integrable_quadForm_mul
+#print axioms OverICARecoveryThreshold.sphereMeasure_integrable_quadForm_mul
+#check @OverICARecoveryThreshold.spherical_traceless_quad_moments
+#print axioms OverICARecoveryThreshold.spherical_traceless_quad_moments
+#check @OverICARecoveryThreshold.sphereScoreVar_eq_sigmaG_sq
+#print axioms OverICARecoveryThreshold.sphereScoreVar_eq_sigmaG_sq
+#check @OverICARecoveryThreshold.exists_orth_extend
+#print axioms OverICARecoveryThreshold.exists_orth_extend
+#check @OverICARecoveryThreshold.euclidNormSq_proj_le
+#print axioms OverICARecoveryThreshold.euclidNormSq_proj_le
+#check @OverICARecoveryThreshold.stdGauss_proj_law
+#print axioms OverICARecoveryThreshold.stdGauss_proj_law
+#check @OverICARecoveryThreshold.sphereMeasure_proj_unitNormalize_mp
+#print axioms OverICARecoveryThreshold.sphereMeasure_proj_unitNormalize_mp
+#check @OverICARecoveryThreshold.sphereMeasure_proj_unitNormalize_eq
+#print axioms OverICARecoveryThreshold.sphereMeasure_proj_unitNormalize_eq
+#check @OverICARecoveryThreshold.sphereMeasure_ae_proj_ne_zero
+#print axioms OverICARecoveryThreshold.sphereMeasure_ae_proj_ne_zero
+#check @OverICARecoveryThreshold.spherical_proj_fourth_moment
+#print axioms OverICARecoveryThreshold.spherical_proj_fourth_moment
+#check @OverICARecoveryThreshold.spherical_proj_tail
+#print axioms OverICARecoveryThreshold.spherical_proj_tail
+
+-- TopGramConcentration.lean (7)
+#check @OverICARecoveryThreshold.signReal_sq
+#print axioms OverICARecoveryThreshold.signReal_sq
+#check @OverICARecoveryThreshold.cosh_le_exp_half_sq
+#print axioms OverICARecoveryThreshold.cosh_le_exp_half_sq
+#check @OverICARecoveryThreshold.rademacher_exp_avg
+#print axioms OverICARecoveryThreshold.rademacher_exp_avg
+#check @OverICARecoveryThreshold.rademacher_sq_mgf
+#print axioms OverICARecoveryThreshold.rademacher_sq_mgf
+#check @OverICARecoveryThreshold.rademacher_sq_and_fourth_avg
+#print axioms OverICARecoveryThreshold.rademacher_sq_and_fourth_avg
+#check @OverICARecoveryThreshold.rademacher_neg_sq_mgf
+#print axioms OverICARecoveryThreshold.rademacher_neg_sq_mgf
+#check @OverICARecoveryThreshold.topGram_concentration
+#print axioms OverICARecoveryThreshold.topGram_concentration
+
+-- WeightedConcentration.lean (20)
+#check @OverICARecoveryThreshold.projUnit_mem_unitSphere
+#print axioms OverICARecoveryThreshold.projUnit_mem_unitSphere
+#check @OverICARecoveryThreshold.opNorm_le_of_forall
+#print axioms OverICARecoveryThreshold.opNorm_le_of_forall
+#check @OverICARecoveryThreshold.quadForm_rankOneMat
+#print axioms OverICARecoveryThreshold.quadForm_rankOneMat
+#check @OverICARecoveryThreshold.quadForm_weighted_sum_rankOne
+#print axioms OverICARecoveryThreshold.quadForm_weighted_sum_rankOne
+#check @OverICARecoveryThreshold.quadForm_sum_rankOne
+#print axioms OverICARecoveryThreshold.quadForm_sum_rankOne
+#check @OverICARecoveryThreshold.weighted_sum_rankOne_isHermitian
+#print axioms OverICARecoveryThreshold.weighted_sum_rankOne_isHermitian
+#check @OverICARecoveryThreshold.opNorm_weighted_rankOne_le
+#print axioms OverICARecoveryThreshold.opNorm_weighted_rankOne_le
+#check @OverICARecoveryThreshold.separated_finset_card_le_sixth
+#print axioms OverICARecoveryThreshold.separated_finset_card_le_sixth
+#check @OverICARecoveryThreshold.exists_sixth_net
+#print axioms OverICARecoveryThreshold.exists_sixth_net
+#check @OverICARecoveryThreshold.opNorm_le_three_halves_net
+#print axioms OverICARecoveryThreshold.opNorm_le_three_halves_net
+#check @OverICARecoveryThreshold.thirteen_pow_le_exp
+#print axioms OverICARecoveryThreshold.thirteen_pow_le_exp
+#check @OverICARecoveryThreshold.sphereMeasure_pos_of_one_sub_le
+#print axioms OverICARecoveryThreshold.sphereMeasure_pos_of_one_sub_le
+#check @OverICARecoveryThreshold.condSphereMeasure_isProbabilityMeasure
+#print axioms OverICARecoveryThreshold.condSphereMeasure_isProbabilityMeasure
+#check @OverICARecoveryThreshold.condSphereMeasure_le_two_mul
+#print axioms OverICARecoveryThreshold.condSphereMeasure_le_two_mul
+#check @OverICARecoveryThreshold.integrable_condSphereMeasure_of_integrable
+#print axioms OverICARecoveryThreshold.integrable_condSphereMeasure_of_integrable
+#check @OverICARecoveryThreshold.integral_condSphereMeasure_le_two_mul
+#print axioms OverICARecoveryThreshold.integral_condSphereMeasure_le_two_mul
+#check @OverICARecoveryThreshold.mgf_le_of_moment_geom
+#print axioms OverICARecoveryThreshold.mgf_le_of_moment_geom
+#check @OverICARecoveryThreshold.prod_sum_tail_of_mgf
+#print axioms OverICARecoveryThreshold.prod_sum_tail_of_mgf
+#check @OverICARecoveryThreshold.weightedW_isHermitian
+#print axioms OverICARecoveryThreshold.weightedW_isHermitian
+#check @OverICARecoveryThreshold.weighted_matrix_concentration
+#print axioms OverICARecoveryThreshold.weighted_matrix_concentration

@@ -1,0 +1,63 @@
+{
+  "title": "OverICARecoveryThreshold: Pure-Kernel Lean 4 Formalization of Recovery Threshold Orders for the OverICA Semidefinite Program",
+  "description": "Pure-kernel Lean 4 formalization of fifteen compared theorems (C1-C15) refuting the quadratic recovery conjecture of Podosinnikova, Perry, Wein, Bach, d'Aspremont, and Sontag (AISTATS 2019, arXiv:1901.08334v1) for the population OverICA semidefinite program (Program (13)) and establishing the two-sided recovery threshold orders Theta(p log p) for i.i.d. standard Gaussian objectives (a = 1) and Theta(p (log p)^2) for independent random rank-one objectives G = u u^T (a = 2). The k directions are independent uniform unit vectors in dimension p >= 2, independent of the objective. For either law, the probability of unique top-atom recovery tends uniformly to one for 1 <= k <= 10^(-5) p (log p)^a. Recovery is exact almost surely for 1 <= k <= p. For p >= 2 and k = p + 1, the probability of recovering any atom is strictly below one under either law, even allowing ties. For p >= 2^64 and 2^44 p (log p)^a <= k <= p(p+1)/2, a positive definite feasible point beats all atoms with probability at least 1 - 1/p. This applies eventually at k = floor(alpha p^2) for each fixed 0 < alpha < 1/2 and at k = p^2/8 for p = 2^m with m >= 64. The package also covers dual certificates, score matching and an exact p = 5, k = 6 example of failure. Verified in Lean 4 (v4.35.0) using only the three standard axioms and zero external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "semidefinite programming",
+    "overcomplete ICA",
+    "random matrices",
+    "spectrahedron",
+    "dual certificate"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:1901.08334",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2208.09493",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2307.05954",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2307.10941",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2608.10184",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2401.14709",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2611.11852",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-1901-08334-overcomplete-independent-compon-synthesis",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OverICARecoveryThreshold.atoms_linearIndependent_ae",
+    "OverICARecoveryThreshold.program13_setting",
+    "OverICARecoveryThreshold.part1_unique_recovery",
+    "OverICARecoveryThreshold.finite_simplex_case",
+    "OverICARecoveryThreshold.boundary_k_eq_p_add_one",
+    "OverICARecoveryThreshold.part2_failure",
+    "OverICARecoveryThreshold.corollary1_quadratic_regime",
+    "OverICARecoveryThreshold.corollary2_threshold_orders",
+    "OverICARecoveryThreshold.corollary3_separation",
+    "OverICARecoveryThreshold.dual_certificate_exists",
+    "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+    "OverICARecoveryThreshold.dual_rankOne_estimates",
+    "OverICARecoveryThreshold.minNorm_scoreMatch",
+    "OverICARecoveryThreshold.dual_rankOne_projection_fails",
+    "OverICARecoveryThreshold.example_p5_k6"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

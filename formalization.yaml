@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Recovery Threshold Orders for the OverICA Semidefinite Program"
+  description: "We prove distinct atom-recovery thresholds for population OverICA program (13) of Podosinnikova and coauthors, refuting the quadratic prediction. Take k independent uniform unit vectors in dimension p >= 2 with an independent standard Gaussian matrix (a = 1) or the outer product of an independent uniform unit vector (a = 2). Unique recovery has probability tending uniformly to one for 1 <= k <= 10^(-5) p (log p)^a. For either law recovery is almost sure for 1 <= k <= p. At p >= 2 and k = p + 1 even recovery allowing ties has probability below one. For p >= 2^64 and 2^44 p (log p)^a <= k <= p(p+1)/2, a positive definite competitor beats all atoms with probability at least 1 - 1/p. We construct measurable dual certificates valid with high probability in the recovery range, derive Gaussian and rank-one spectral estimates and show how the minimum-norm rank-one score match can fail as a certificate. Lean proves all 15 of 15 compared statements. https://mathdiscoveries.org/results/arxiv-1901-08334-overcomplete-independent-compon-synthesis"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.LG", "math.ST", "math.OC", "math.PR"]
+  msc2020: ["90C22", "60B20", "62H25", "52A20"]
+
+sources:
+  - title: "Recovery threshold orders refute the quadratic conjecture for the OverICA semidefinite program"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-1901-08334-overcomplete-independent-compon-synthesis"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-1901-08334-overcomplete-independent-compon-synthesis"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research destination formalizing all 15 compared theorems (C1-C15) unconditionally with zero external hypotheses refuting the quadratic recovery conjecture of arXiv:1901.08334v1. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Overcomplete Independent Component Analysis via SDP"
+    authors:
+      - "Anastasia Podosinnikova"
+      - "Amelia Perry"
+      - "Alexander S. Wein"
+      - "Francis Bach"
+      - "Alexandre d'Aspremont"
+      - "David Sontag"
+    id: "https://arxiv.org/abs/1901.08334"
+    type: paper
+    location: "arXiv:1901.08334v1 (AISTATS 2019, PMLR 89:2583-2592), Section 2.4.1, Program (13), Figure 1, Theorem 2.1, Appendix D.1.1."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Originating paper posing the quadratic recovery conjecture k <= p^2/4 (abstract: k < p^2/4) for Program (13) and proving recovery for k < (2 - eps) p log p under rank-one scoring."
+  - title: "Near-optimal fitting of ellipsoids to random points"
+    authors:
+      - "Aaron Potechin"
+      - "Paxton Turner"
+      - "Prayaag Venkat"
+      - "Alexander S. Wein"
+    id: "https://arxiv.org/abs/2208.09493"
+    type: paper
+    location: "arXiv:2208.09493v4 (COLT 2023)."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Ellipsoid fitting feasibility for n = Omega(d^2 / polylog d) random Gaussian points."
+  - title: "Ellipsoid Fitting Up to a Constant"
+    authors:
+      - "Jun-Ting Hsieh"
+      - "Pravesh K. Kothari"
+      - "Aaron Potechin"
+      - "Jeff Xu"
+    id: "https://arxiv.org/abs/2307.05954"
+    type: paper
+    location: "arXiv:2307.05954v1."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Constant-factor quadratic feasibility for random ellipsoid fitting."
+  - title: "Ellipsoid fitting up to constant via empirical covariance estimation"
+    authors:
+      - "Madhur Tulsiani"
+      - "June Wu"
+    id: "https://arxiv.org/abs/2307.10941"
+    type: paper
+    location: "arXiv:2307.10941v2."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Quadratic-order ellipsoid fitting feasibility via empirical covariance estimation."
+  - title: "The sharp SAT/UNSAT phase transition in random ellipsoid fitting"
+    authors:
+      - "Theodor Misiakiewicz"
+      - "Garrett G. Wen"
+    id: "https://arxiv.org/abs/2608.10184"
+    type: paper
+    location: "arXiv:2608.10184v1."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Sharp SAT/UNSAT feasibility phase transition near d^2/4 for random ellipsoid fitting, distinct from the OverICA random-objective recovery threshold."
+  - title: "Identifiability of overcomplete independent component analysis"
+    authors:
+      - "Kexin Wang"
+      - "Anna Seigal"
+    id: "https://arxiv.org/abs/2401.14709"
+    type: paper
+    location: "arXiv:2401.14709v1."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Algebraic identifiability of overcomplete ICA via linear spaces of rank-one symmetric matrices."
+  - title: "Identifiable but Hard to Estimate: Rotation in Equally Spaced Overcomplete ICA"
+    authors:
+      - "Wenjun Xiao"
+      - "Yinghao Fang"
+      - "Hanxin Chen"
+      - "Sihan Jia"
+      - "Vince D. Calhoun"
+      - "Yuda Bi"
+    id: "https://arxiv.org/abs/2611.11852"
+    type: paper
+    location: "arXiv:2611.11852v1."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Sample complexity for rotation estimation in 2D equally spaced overcomplete ICA."
+
+related_formalizations:
+  - id: "OvercompleteICASDP.Defs"
+    relationship: builds-on
+    note: >-
+      The earlier population OverICA formalization supplies the model in
+      OvercompleteICASDP/Defs.lean. The reference file at revision
+      759fd93912667a13ea06be36261e4a347406aa79 has SHA-256
+      94bed8c24b722692901a716f676066be45f7c636279993a2be34193d96680f99.
+      OverICARecoveryThreshold.Defs reuses the vector, matrix, norm and
+      normalization definitions from euclidNormSq through muOp except
+      lambdaMax, as well as atomSpan, spectrahedron, stdGauss, sphereMeasure,
+      atomsMeasure, gaussMatMeasure, jointGaussMeasure and jointRankOneMeasure.
+      These bodies agree after the namespace change. The package proves
+      the recovery and failure bounds locally.
+
+status:
+  scope: >-
+    Proved in Lean 4 + Mathlib with standard axioms only and zero external
+    hypotheses (zero sorry in Solution.lean and the OverICARecoveryThreshold
+    library, zero native_decide; Challenge.lean intentionally holds 15 Palomar
+    Comparator sorry placeholders). Coverage by this package's Palomar
+    comparison: all 15 compared theorems in Challenge.lean (4 supporting:
+    C1, C2, C13, C15; 11 core: C3-C12, C14) are proved in Solution.lean and
+    backed by OverICARecoveryThreshold/*.lean and
+    OverICARecoveryThreshold/Verify.lean (explicitly listed #print axioms
+    queries audited). Applies to the exact population span SDP of Program (13)
+    with objective G independent of the i.i.d. uniform unit atoms
+    d_1, ..., d_k; recovery and failure constants are 10^(-5) and 2^44.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with cloud Lean 4 kernel checking (lake build and OverICARecoveryThreshold/Verify.lean axiom checks on the OverICARecoveryThreshold library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification of Solution.lean against Challenge.lean takes place in the Palomar submission pipeline after submission); raw prompt/session transcripts are not stored in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author defined the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification/proof formalization."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Automated statement-fidelity review by AI systems. Raw review transcripts and working files are not included in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud API"
+      prompting_notes: "Automated statement-fidelity review mapped all 15 formal Lean 4 theorem statements and all 43 public domain definitions in Challenge.lean against their informal mathematical statements, backed by OverICARecoveryThreshold/Sanity.lean."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, verification, Lean 4 formalization, and automated statement-fidelity review. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on all 15 compared theorems (C1-C15). All 15 theorems are completely unconditional in pure-kernel Lean 4 with zero external hypotheses. C10 for the Gaussian law and C12 for the rank-one law give measurable matrix functions that satisfy the certificate conditions with probability tending to one. C12 also bounds the quadratic form of that function."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    Exposes 15 compared theorem specifications in Challenge.lean (which
+    intentionally holds Palomar Comparator sorry placeholders) proved in
+    Solution.lean and the audited OverICARecoveryThreshold library modules
+    listed in OverICARecoveryThreshold/Verify.lean (zero sorry in
+    Solution.lean and the audited library, zero native_decide, standard axioms
+    only); comparator.json restricts all 15 compared theorems to the standard
+    axioms. An automated statement-fidelity assessment mapped all 15 formal
+    Lean theorem statements and 43 public domain definitions against their
+    informal mathematical statements, backed by
+    OverICARecoveryThreshold/Sanity.lean. No human mathematician has yet
+    refereed the proof.
+
+alignment:
+  namespace: "OverICARecoveryThreshold"
+  theorems:
+    - name: "atoms_linearIndependent_ae"
+      informal: "For integers p >= 2 and 1 <= k <= p(p+1)/2, the rank-one atoms A_i = d_i d_i^T of k i.i.d. uniform unit vectors are linearly independent over R almost surely."
+    - name: "program13_setting"
+      informal: "For k >= 1, unit atoms d_1, ..., d_k, and any matrix G, every atom lies in K, <G, B> = <G_sym, B> on K, s_i = <G, A_i>, the maximum OPT(D, G) is attained on K, OPT(D, G) = OPT(D, G_sym) >= s_max, and recovering an atom is equivalent to OPT(D, G) = s_max."
+    - name: "part1_unique_recovery"
+      informal: "For each objective law a in {1, 2}, there exists p_0(a) such that the integer interval p < k <= 10^(-5) p (log p)^a is nonempty for all p >= p_0(a), inf_{p < k <= 10^(-5) p (log p)^a} U_a(p, k) -> 1 as p -> infinity, and U_a(p, k(p)) -> 1 for every integer sequence in this range."
+    - name: "finite_simplex_case"
+      informal: "For every p >= 2 and 1 <= k <= p, almost surely the atoms are affinely independent and K = conv{A_1, ..., A_k}, and U_a(p, k) = 1 under either law."
+    - name: "boundary_k_eq_p_add_one"
+      informal: "For every p >= 2 at k = p + 1, R_a(p, p + 1) < 1 under either objective law."
+    - name: "part2_failure"
+      informal: "For every integer p >= 2^64 and every integer 2^44 p (log p)^a <= k <= p(p+1)/2, Pr{exists B in K, B > 0, <G, B> > s_max} >= 1 - 1/p and R_a(p, k) <= 1/p."
+    - name: "corollary1_quadratic_regime"
+      informal: "For either law and any fixed 0 < alpha < 1/2, R_a(p, floor(alpha p^2)) <= 1/p for all sufficiently large p; at p = 2^m, k = 2^(2m-3) = p^2/8 (m >= 64), failure probability is at least 1 - 2^(-m); both versions of the quadratic conjecture (k <= p^2/4 and k < p^2/4) fail."
+    - name: "corollary2_threshold_orders"
+      informal: "Two-sided threshold orders p log p (a = 1) and p (log p)^2 (a = 2) with constants 10^(-5) and 2^44 (including nonemptiness of the recovery range); for 0 < eps < 2 and p >= 2, the rank-one upper endpoint ratio to (2 - eps) p log p is log p / (10^5 (2 - eps)) and exceeds 1 iff log p > 10^5 (2 - eps), with 10^5 (2 - eps) -> 2*10^5 as eps -> 0+."
+    - name: "corollary3_separation"
+      informal: "For every integer p with log p >= C_1/c_2 + 1, [C_1 p log p, c_2 p (log p)^2] contains an integer, and for every integer sequence k(p) in this interval, R_1(p, k(p)) <= 1/p and U_2(p, k(p)) -> 1 as p -> infinity."
+    - name: "dual_certificate_exists"
+      informal: "For any sequence k(p) eventually in p < k <= c_a p (log p)^a, a dual certificate T = Pi_W(G_sym) + Y (Y in W^perp symmetric) with top eigenvalue s_max and eigenspace R d_{i*} exists with probability tending to 1, and can be chosen measurably for the Gaussian law."
+    - name: "dual_gaussian_gap_ratio"
+      informal: "For any sequence k(p) eventually in p < k <= c_1 p log p under the Gaussian law, with Delta = s_max - Tr(G)/p and sigma^2 = Var_d(d^T G d | G), Delta^2 / (sigma^2 * 2 log k) -> 1 in probability."
+    - name: "dual_rankOne_estimates"
+      informal: "For any sequence k(p) eventually in p < k <= c_2 p (log p)^2 under the rank-one law, p u^T Pi_W(u u^T) u = 2k/p + k/(p+k) + o_Pr(1), and there is a measurable matrix function T(D, u) that satisfies the dual certificate conditions with probability tending to one. The same function satisfies u^T T u = o_Pr((log p)/p)."
+    - name: "minNorm_scoreMatch"
+      informal: "For every symmetric matrix G, Pi_W(G) is the unique minimum Frobenius norm score match: it is a score match and every distinct score match has strictly larger squared Frobenius norm."
+    - name: "dual_rankOne_projection_fails"
+      informal: "For any fixed eps > 0 and sequence k(p) eventually satisfying (1 + eps) p log p <= k(p) <= c_2 p (log p)^2 under the rank-one law, lambda_max(Pi_W(u u^T)) > s_max holds with probability tending to 1."
+    - name: "example_p5_k6"
+      informal: "At p = 5, k = 6 < 25/4, with d_i = e_i (i <= 5), d_6 = j/sqrt(5), u = (-1,-1,-1,1,1)^T/sqrt(5), and G = u u^T, the six atoms are linearly independent, B = (6 I_5 - j j^T)/25 satisfies B in K and B > 0, and <G, B> = 29/125 > 1/5 = s_max, so Program (13) does not recover an atom."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

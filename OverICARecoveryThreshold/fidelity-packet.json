@@ -1,0 +1,659 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.HasDualCertificate",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Prop",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ) =>\n  ∃ (T : Matrix (Fin p) (Fin p) ℝ), OverICARecoveryThreshold.IsDualCertificate D G T"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.HasTopEigenspace",
+      "type": "{p : ℕ} → Matrix (Fin p) (Fin p) ℝ → ℝ → (Fin p → ℝ) → Prop",
+      "value": "fun {p : ℕ} (T : Matrix (Fin p) (Fin p) ℝ) (s : ℝ) (d : Fin p → ℝ) =>\n  (∀ (v : Fin p → ℝ), v ⬝ᵥ T.mulVec v ≤ s * v ⬝ᵥ v) ∧ ∀ (v : Fin p → ℝ), T.mulVec v = s • v ↔ ∃ (c : ℝ), v = c • d"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.IsDualCertificate",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Matrix (Fin p) (Fin p) ℝ → Prop",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G T : Matrix (Fin p) (Fin p) ℝ) =>\n  ∃ (i : Fin k),\n    OverICARecoveryThreshold.atomScore D G i = OverICARecoveryThreshold.sMax D G ∧\n      (∃ (Y : Matrix (Fin p) (Fin p) ℝ),\n          Y.IsHermitian ∧\n            (∀ A ∈ OverICARecoveryThreshold.atomSpan D, OverICARecoveryThreshold.frobInner Y A = 0) ∧\n              T = OverICARecoveryThreshold.frobProj D (OverICARecoveryThreshold.symPart G) + Y) ∧\n        OverICARecoveryThreshold.HasTopEigenspace T (OverICARecoveryThreshold.sMax D G) (D i)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.IsFrobProjection",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Matrix (Fin p) (Fin p) ℝ → Prop",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (X P : Matrix (Fin p) (Fin p) ℝ) =>\n  P ∈ OverICARecoveryThreshold.atomSpan D ∧\n    ∀ A ∈ OverICARecoveryThreshold.atomSpan D, OverICARecoveryThreshold.frobInner (X - P) A = 0"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.IsScoreMatch",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Matrix (Fin p) (Fin p) ℝ → Prop",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G T : Matrix (Fin p) (Fin p) ℝ) =>\n  T.IsHermitian ∧ ∀ (i : Fin k), D i ⬝ᵥ T.mulVec (D i) = OverICARecoveryThreshold.atomScore D G i"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.IsUniqueMaximizer",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Matrix (Fin p) (Fin p) ℝ → Prop",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G B : Matrix (Fin p) (Fin p) ℝ) =>\n  B ∈ OverICARecoveryThreshold.spectrahedron D ∧\n    ∀ B' ∈ OverICARecoveryThreshold.spectrahedron D,\n      B' ≠ B → OverICARecoveryThreshold.frobInner G B' < OverICARecoveryThreshold.frobInner G B"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "OverICARecoveryThreshold.ObjectiveLaw.gaussian",
+          "type": "OverICARecoveryThreshold.ObjectiveLaw"
+        },
+        {
+          "arguments": [],
+          "name": "OverICARecoveryThreshold.ObjectiveLaw.rankOne",
+          "type": "OverICARecoveryThreshold.ObjectiveLaw"
+        }
+      ],
+      "kind": "inductive",
+      "name": "OverICARecoveryThreshold.ObjectiveLaw",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.ObjectiveLaw.a",
+      "type": "OverICARecoveryThreshold.ObjectiveLaw → ℕ",
+      "value": "fun (x : OverICARecoveryThreshold.ObjectiveLaw) =>\n  match x with\n  | OverICARecoveryThreshold.ObjectiveLaw.gaussian => 1\n  | OverICARecoveryThreshold.ObjectiveLaw.rankOne => 2"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.RecoversAnAtom",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Prop",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ) =>\n  ∃ (j : Fin k),\n    ∀ B ∈ OverICARecoveryThreshold.spectrahedron D,\n      OverICARecoveryThreshold.frobInner G B ≤\n        OverICARecoveryThreshold.frobInner G (OverICARecoveryThreshold.rankOneMat (D j))"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.StrictPDBeatsAtoms",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Prop",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ) =>\n  ∃ B ∈ OverICARecoveryThreshold.spectrahedron D,\n    B.PosDef ∧ OverICARecoveryThreshold.sMax D G < OverICARecoveryThreshold.frobInner G B"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.TendstoZeroInProb",
+      "type": "{Ω : ℕ → Type u_1} →\n  [inst : (p : ℕ) → MeasurableSpace (Ω p)] → ((p : ℕ) → MeasureTheory.Measure (Ω p)) → ((p : ℕ) → Ω p → ℝ) → Prop",
+      "value": "fun {Ω : ℕ → Type u_1} [(p : ℕ) → MeasurableSpace (Ω p)] (μ : (p : ℕ) → MeasureTheory.Measure (Ω p))\n    (X : (p : ℕ) → Ω p → ℝ) =>\n  ∀ (ε : ℝ), 0 < ε → Filter.Tendsto (fun (p : ℕ) => ((μ p) {ω : Ω p | ε ≤ |X p ω|}).toReal) Filter.atTop (nhds 0)",
+      "value_typed": "fun {Ω : ℕ → Type u_1} [(p : ℕ) → MeasurableSpace (Ω p)] (μ : (p : ℕ) → MeasureTheory.Measure (Ω p))\n    (X : (p : ℕ) → Ω p → ℝ) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      Filter.Tendsto (fun (p : ℕ) => ((μ p : Set (Ω p) → ENNReal) {ω : Ω p | ε ≤ |X p ω|}).toReal) Filter.atTop (nhds 0)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.UniquelyRecoversTop",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Prop",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ) =>\n  ∃ (i : Fin k),\n    OverICARecoveryThreshold.atomScore D G i = OverICARecoveryThreshold.sMax D G ∧\n      (∀ (j : Fin k), OverICARecoveryThreshold.atomScore D G j = OverICARecoveryThreshold.sMax D G → j = i) ∧\n        OverICARecoveryThreshold.IsUniqueMaximizer D G (OverICARecoveryThreshold.rankOneMat (D i))"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.atomScore",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Fin k → ℝ",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ) (i : Fin k) => D i ⬝ᵥ G.mulVec (D i)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.atomSpan",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Submodule ℝ (Matrix (Fin p) (Fin p) ℝ)",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) =>\n  Submodule.span ℝ (Set.range fun (i : Fin k) => OverICARecoveryThreshold.rankOneMat (D i))"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.atomsMeasure",
+      "type": "(p k : ℕ) → MeasureTheory.Measure (Fin k → Fin p → ℝ)",
+      "value": "fun (p k : ℕ) => MeasureTheory.Measure.pi fun (x : Fin k) => OverICARecoveryThreshold.sphereMeasure p"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.euclidNorm",
+      "type": "{p : ℕ} → (Fin p → ℝ) → ℝ",
+      "value": "fun {p : ℕ} (v : Fin p → ℝ) => √(OverICARecoveryThreshold.euclidNormSq v)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.euclidNormSq",
+      "type": "{p : ℕ} → (Fin p → ℝ) → ℝ",
+      "value": "fun {p : ℕ} (v : Fin p → ℝ) => ∑ r : Fin p, v r ^ 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "OverICARecoveryThreshold.exAtoms.eq_1",
+          "statement": "∀ (i : Fin 6) (r : Fin 5), OverICARecoveryThreshold.exAtoms i r = if (↑i : ℕ) < 5 then if (↑r : ℕ) = (↑i : ℕ) then 1 else 0 else 1 / √5"
+        }
+      ],
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.exAtoms",
+      "type": "Fin 6 → Fin 5 → ℝ",
+      "value": "fun (i : Fin 6) (r : Fin 5) => if ↑i < 5 then if ↑r = ↑i then 1 else 0 else 1 / √5",
+      "value_typed": "fun (i : Fin 6) (r : Fin 5) => if (↑i : ℕ) < 5 then if (↑r : ℕ) = (↑i : ℕ) then 1 else 0 else 1 / √5"
+    },
+    {
+      "equations": [
+        {
+          "name": "OverICARecoveryThreshold.exB.eq_1",
+          "statement": "OverICARecoveryThreshold.exB = (1 / 25) • (6 • 1 - (Matrix.of : (Fin 5 → Fin 5 → ℝ) → Matrix (Fin 5) (Fin 5) ℝ) fun (x x_1 : Fin 5) => 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.exB",
+      "type": "Matrix (Fin 5) (Fin 5) ℝ",
+      "value": "(1 / 25) • (6 • 1 - Matrix.of fun (x x_1 : Fin 5) => 1)",
+      "value_typed": "(1 / 25) • (6 • 1 - (Matrix.of : (Fin 5 → Fin 5 → ℝ) → Matrix (Fin 5) (Fin 5) ℝ) fun (x x_1 : Fin 5) => 1)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.exU",
+      "type": "Fin 5 → ℝ",
+      "value": "fun (r : Fin 5) => (if ↑r < 3 then -1 else 1) / √5",
+      "value_typed": "fun (r : Fin 5) => (if (↑r : ℕ) < 3 then -1 else 1) / √5"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.failConst",
+      "type": "ℝ",
+      "value": "2 ^ 44"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.frobInner",
+      "type": "{p : ℕ} → Matrix (Fin p) (Fin p) ℝ → Matrix (Fin p) (Fin p) ℝ → ℝ",
+      "value": "fun {p : ℕ} (A B : Matrix (Fin p) (Fin p) ℝ) => (A.transpose * B).trace"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.frobNormSq",
+      "type": "{p : ℕ} → Matrix (Fin p) (Fin p) ℝ → ℝ",
+      "value": "fun {p : ℕ} (A : Matrix (Fin p) (Fin p) ℝ) => OverICARecoveryThreshold.frobInner A A"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.frobProj",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Matrix (Fin p) (Fin p) ℝ",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (X : Matrix (Fin p) (Fin p) ℝ) =>\n  if h : ∃ (P : Matrix (Fin p) (Fin p) ℝ), OverICARecoveryThreshold.IsFrobProjection D X P then h.choose else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.gaussMatMeasure",
+      "type": "(p : ℕ) → MeasureTheory.Measure (Fin p → Fin p → ℝ)",
+      "value": "fun (p : ℕ) => MeasureTheory.Measure.pi fun (x : Fin p) => OverICARecoveryThreshold.stdGauss p"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.jointGaussMeasure",
+      "type": "(p k : ℕ) → MeasureTheory.Measure ((Fin k → Fin p → ℝ) × (Fin p → Fin p → ℝ))",
+      "value": "fun (p k : ℕ) => (OverICARecoveryThreshold.atomsMeasure p k).prod (OverICARecoveryThreshold.gaussMatMeasure p)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.jointRankOneMeasure",
+      "type": "(p k : ℕ) → MeasureTheory.Measure ((Fin k → Fin p → ℝ) × (Fin p → ℝ))",
+      "value": "fun (p k : ℕ) => (OverICARecoveryThreshold.atomsMeasure p k).prod (OverICARecoveryThreshold.sphereMeasure p)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.lambdaMax",
+      "type": "{p : ℕ} → Matrix (Fin p) (Fin p) ℝ → ℝ",
+      "value": "fun {p : ℕ} (B : Matrix (Fin p) (Fin p) ℝ) =>\n  sSup {r : ℝ | ∃ v ∈ OverICARecoveryThreshold.unitSphere p, r = v ⬝ᵥ B.mulVec v}"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.lawProb",
+      "type": "OverICARecoveryThreshold.ObjectiveLaw → (p k : ℕ) → ((Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Prop) → ℝ",
+      "value": "fun (law : OverICARecoveryThreshold.ObjectiveLaw) (p k : ℕ)\n    (E : (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Prop) =>\n  match law with\n  | OverICARecoveryThreshold.ObjectiveLaw.gaussian =>\n    ((OverICARecoveryThreshold.jointGaussMeasure p k)\n        {x : (Fin k → Fin p → ℝ) × (Fin p → Fin p → ℝ) | E x.1 (Matrix.of x.2)}).toReal\n  | OverICARecoveryThreshold.ObjectiveLaw.rankOne =>\n    ((OverICARecoveryThreshold.jointRankOneMeasure p k)\n        {x : (Fin k → Fin p → ℝ) × (Fin p → ℝ) | E x.1 (OverICARecoveryThreshold.rankOneMat x.2)}).toReal",
+      "value_typed": "fun (law : OverICARecoveryThreshold.ObjectiveLaw) (p k : ℕ)\n    (E : (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → Prop) =>\n  match law with\n  | OverICARecoveryThreshold.ObjectiveLaw.gaussian =>\n    ((OverICARecoveryThreshold.jointGaussMeasure p k : Set ((Fin k → Fin p → ℝ) × (Fin p → Fin p → ℝ)) → ENNReal)\n        {x : (Fin k → Fin p → ℝ) × (Fin p → Fin p → ℝ) |\n          E x.1 ((Matrix.of : (Fin p → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ) x.2)}).toReal\n  | OverICARecoveryThreshold.ObjectiveLaw.rankOne =>\n    ((OverICARecoveryThreshold.jointRankOneMeasure p k : Set ((Fin k → Fin p → ℝ) × (Fin p → ℝ)) → ENNReal)\n        {x : (Fin k → Fin p → ℝ) × (Fin p → ℝ) | E x.1 (OverICARecoveryThreshold.rankOneMat x.2)}).toReal"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.probR",
+      "type": "OverICARecoveryThreshold.ObjectiveLaw → ℕ → ℕ → ℝ",
+      "value": "fun (law : OverICARecoveryThreshold.ObjectiveLaw) (p k : ℕ) =>\n  OverICARecoveryThreshold.lawProb law p k OverICARecoveryThreshold.RecoversAnAtom"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.probU",
+      "type": "OverICARecoveryThreshold.ObjectiveLaw → ℕ → ℕ → ℝ",
+      "value": "fun (law : OverICARecoveryThreshold.ObjectiveLaw) (p k : ℕ) =>\n  OverICARecoveryThreshold.lawProb law p k OverICARecoveryThreshold.UniquelyRecoversTop"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.programOpt",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → ℝ",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ) =>\n  sSup\n    ((fun (B : Matrix (Fin p) (Fin p) ℝ) => OverICARecoveryThreshold.frobInner G B) ''\n      OverICARecoveryThreshold.spectrahedron D)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.rankOneMat",
+      "type": "{p : ℕ} → (Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ",
+      "value": "fun {p : ℕ} (d : Fin p → ℝ) => Matrix.of fun (a b : Fin p) => d a * d b",
+      "value_typed": "fun {p : ℕ} (d : Fin p → ℝ) =>\n  (Matrix.of : (Fin p → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ) fun (a b : Fin p) => d a * d b"
+    },
+    {
+      "equations": [
+        {
+          "name": "OverICARecoveryThreshold.recConst.eq_1",
+          "statement": "OverICARecoveryThreshold.recConst = 1 / 10 ^ 5"
+        }
+      ],
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.recConst",
+      "type": "ℝ",
+      "value": "1 / 10 ^ 5"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.recoveryRange",
+      "type": "OverICARecoveryThreshold.ObjectiveLaw → ℕ → Set ℕ",
+      "value": "fun (law : OverICARecoveryThreshold.ObjectiveLaw) (p : ℕ) =>\n  {k : ℕ | p < k ∧ ↑k ≤ OverICARecoveryThreshold.recConst * ↑p * Real.log ↑p ^ law.a}",
+      "value_typed": "fun (law : OverICARecoveryThreshold.ObjectiveLaw) (p : ℕ) =>\n  {k : ℕ | p < k ∧ (↑k : ℝ) ≤ OverICARecoveryThreshold.recConst * (↑p : ℝ) * Real.log (↑p : ℝ) ^ law.a}"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.sMax",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ → ℝ",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ) =>\n  ⨆ (i : Fin k), OverICARecoveryThreshold.atomScore D G i"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.spectrahedron",
+      "type": "{p k : ℕ} → (Fin k → Fin p → ℝ) → Set (Matrix (Fin p) (Fin p) ℝ)",
+      "value": "fun {p k : ℕ} (D : Fin k → Fin p → ℝ) =>\n  {B : Matrix (Fin p) (Fin p) ℝ | B ∈ OverICARecoveryThreshold.atomSpan D ∧ B.trace = 1 ∧ B.PosSemidef}"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.sphereMeasure",
+      "type": "(p : ℕ) → MeasureTheory.Measure (Fin p → ℝ)",
+      "value": "fun (p : ℕ) => MeasureTheory.Measure.map OverICARecoveryThreshold.unitNormalize (OverICARecoveryThreshold.stdGauss p)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.sphereScoreVar",
+      "type": "{p : ℕ} → Matrix (Fin p) (Fin p) ℝ → ℝ",
+      "value": "fun {p : ℕ} (G : Matrix (Fin p) (Fin p) ℝ) =>\n  ProbabilityTheory.variance (fun (d : Fin p → ℝ) => d ⬝ᵥ G.mulVec d) (OverICARecoveryThreshold.sphereMeasure p)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.stdGauss",
+      "type": "(p : ℕ) → MeasureTheory.Measure (Fin p → ℝ)",
+      "value": "fun (p : ℕ) => MeasureTheory.Measure.pi fun (x : Fin p) => ProbabilityTheory.gaussianReal 0 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "OverICARecoveryThreshold.symPart.eq_1",
+          "statement": "∀ {p : ℕ} (G : Matrix (Fin p) (Fin p) ℝ), OverICARecoveryThreshold.symPart G = (1 / 2) • (G + G.transpose)"
+        }
+      ],
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.symPart",
+      "type": "{p : ℕ} → Matrix (Fin p) (Fin p) ℝ → Matrix (Fin p) (Fin p) ℝ",
+      "value": "fun {p : ℕ} (G : Matrix (Fin p) (Fin p) ℝ) => (1 / 2) • (G + G.transpose)"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.unitNormalize",
+      "type": "{p : ℕ} → (Fin p → ℝ) → Fin p → ℝ",
+      "value": "fun {p : ℕ} (g : Fin p → ℝ) =>\n  if OverICARecoveryThreshold.euclidNorm g = 0 then if hp : 0 < p then Pi.single ⟨0, hp⟩ 1 else 0\n  else (OverICARecoveryThreshold.euclidNorm g)⁻¹ • g"
+    },
+    {
+      "kind": "def",
+      "name": "OverICARecoveryThreshold.unitSphere",
+      "type": "(p : ℕ) → Set (Fin p → ℝ)",
+      "value": "fun (p : ℕ) => {v : Fin p → ℝ | OverICARecoveryThreshold.euclidNorm v = 1}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OverICARecoveryThreshold.TendstoZeroInProb",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary1_quadratic_regime",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary1_quadratic_regime",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary2_threshold_orders",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary2_threshold_orders",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary3_separation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary3_separation",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_certificate_exists",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_rankOne_estimates",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_rankOne_estimates",
+      "details": [
+        "ENNReal.toReal",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_rankOne_projection_fails",
+      "details": [
+        "ENNReal.toReal",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.euclidNorm",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exAtoms",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exAtoms",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exU",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exU",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.example_p5_k6",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.frobProj",
+      "details": [
+        "Exists.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.lambdaMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.lawProb",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.part1_unique_recovery",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.part2_failure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.part2_failure",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.programOpt",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.recConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.recoveryRange",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.sMax",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.symPart",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.unitNormalize",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "OverICARecoveryThreshold.atoms_linearIndependent_ae",
+      "statement": "∀ {p k : ℕ}, 2 ≤ p → 1 ≤ k → 2 * k ≤ p * (p + 1) → ∀ᵐ (D : Fin k → Fin p → ℝ) ∂OverICARecoveryThreshold.atomsMeasure p k, LinearIndependent ℝ fun (i : Fin k) => OverICARecoveryThreshold.rankOneMat (D i)",
+      "statement_sha256": "dbdc007846d7ad7dfb8509f3ddef9734ced2b789978f1f7a08227b476902f3d2"
+    },
+    {
+      "name": "OverICARecoveryThreshold.boundary_k_eq_p_add_one",
+      "statement": "∀ (law : OverICARecoveryThreshold.ObjectiveLaw) {p : ℕ}, 2 ≤ p → OverICARecoveryThreshold.probR law p (p + 1) < 1",
+      "statement_sha256": "bf10f4a6050299bf14383bad841081ec5021b2c2706ebd666ff638b64776485b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OverICARecoveryThreshold.corollary1_quadratic_regime",
+      "statement": "∀ (law : OverICARecoveryThreshold.ObjectiveLaw), (∀ (α : ℝ), 0 < α → α < 1 / 2 → ∀ᶠ (p : ℕ) in Filter.atTop, OverICARecoveryThreshold.probR law p ⌊α * ↑p ^ 2⌋₊ ≤ 1 / ↑p) ∧ (∀ (m : ℕ), 64 ≤ m → 8 * 2 ^ (2 * m - 3) = (2 ^ m) ^ 2 ∧ 1 - 1 / 2 ^ m ≤ 1 - OverICARecoveryThreshold.probR law (2 ^ m) (2 ^ (2 * m - 3))) ∧ (¬∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, 1 ≤ kseq p ∧ 4 * kseq p ≤ p ^ 2) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probR law p (kseq p)) Filter.atTop (nhds 1)) ∧ ¬∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, 1 ≤ kseq p ∧ 4 * kseq p < p ^ 2) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probR law p (kseq p)) Filter.atTop (nhds 1)",
+      "statement_sha256": "f9ff76c7fed93d06ee7f2e2968d3244c70b8c1d13bb5be111b108d17278a0a3a",
+      "statement_typed": "∀ (law : OverICARecoveryThreshold.ObjectiveLaw), (∀ (α : ℝ), 0 < α → α < 1 / 2 → ∀ᶠ (p : ℕ) in Filter.atTop, OverICARecoveryThreshold.probR law p ⌊α * (↑p : ℝ) ^ 2⌋₊ ≤ 1 / (↑p : ℝ)) ∧ (∀ (m : ℕ), 64 ≤ m → 8 * 2 ^ (2 * m - 3) = (2 ^ m) ^ 2 ∧ 1 - 1 / 2 ^ m ≤ 1 - OverICARecoveryThreshold.probR law (2 ^ m) (2 ^ (2 * m - 3))) ∧ (¬∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, 1 ≤ kseq p ∧ 4 * kseq p ≤ p ^ 2) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probR law p (kseq p)) Filter.atTop (nhds 1)) ∧ ¬∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, 1 ≤ kseq p ∧ 4 * kseq p < p ^ 2) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probR law p (kseq p)) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OverICARecoveryThreshold.corollary2_threshold_orders",
+      "statement": "(∀ (law : OverICARecoveryThreshold.ObjectiveLaw), ∃ (p₀ : ℕ), (∀ (p : ℕ), p₀ ≤ p → (OverICARecoveryThreshold.recoveryRange law p).Nonempty) ∧ ∀ (kseq : ℕ → ℕ), (∀ (p : ℕ), p₀ ≤ p → kseq p ∈ OverICARecoveryThreshold.recoveryRange law p) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probU law p (kseq p)) Filter.atTop (nhds 1)) ∧ (∀ (law : OverICARecoveryThreshold.ObjectiveLaw) (p k : ℕ), 2 ^ 64 ≤ p → OverICARecoveryThreshold.failConst * ↑p * Real.log ↑p ^ law.a ≤ ↑k → 2 * k ≤ p * (p + 1) → OverICARecoveryThreshold.probR law p k ≤ 1 / ↑p) ∧ (∀ (ε : ℝ), 0 < ε → ε < 2 → ∀ (p : ℕ), 2 ≤ p → OverICARecoveryThreshold.recConst * ↑p * Real.log ↑p ^ 2 / ((2 - ε) * ↑p * Real.log ↑p) = Real.log ↑p / (10 ^ 5 * (2 - ε)) ∧ ((2 - ε) * ↑p * Real.log ↑p < OverICARecoveryThreshold.recConst * ↑p * Real.log ↑p ^ 2 ↔ 10 ^ 5 * (2 - ε) < Real.log ↑p)) ∧ Filter.Tendsto (fun (ε : ℝ) => 10 ^ 5 * (2 - ε)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 * 10 ^ 5))",
+      "statement_sha256": "8a680fb6772a355453dd41db05d1e130ea28bd30b7d4c717cca438da261530e6",
+      "statement_typed": "(∀ (law : OverICARecoveryThreshold.ObjectiveLaw), ∃ (p₀ : ℕ), (∀ (p : ℕ), p₀ ≤ p → (OverICARecoveryThreshold.recoveryRange law p).Nonempty) ∧ ∀ (kseq : ℕ → ℕ), (∀ (p : ℕ), p₀ ≤ p → kseq p ∈ OverICARecoveryThreshold.recoveryRange law p) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probU law p (kseq p)) Filter.atTop (nhds 1)) ∧ (∀ (law : OverICARecoveryThreshold.ObjectiveLaw) (p k : ℕ), 2 ^ 64 ≤ p → OverICARecoveryThreshold.failConst * (↑p : ℝ) * Real.log (↑p : ℝ) ^ law.a ≤ (↑k : ℝ) → 2 * k ≤ p * (p + 1) → OverICARecoveryThreshold.probR law p k ≤ 1 / (↑p : ℝ)) ∧ (∀ (ε : ℝ), 0 < ε → ε < 2 → ∀ (p : ℕ), 2 ≤ p → OverICARecoveryThreshold.recConst * (↑p : ℝ) * Real.log (↑p : ℝ) ^ 2 / ((2 - ε) * (↑p : ℝ) * Real.log (↑p : ℝ)) = Real.log (↑p : ℝ) / (10 ^ 5 * (2 - ε)) ∧ ((2 - ε) * (↑p : ℝ) * Real.log (↑p : ℝ) < OverICARecoveryThreshold.recConst * (↑p : ℝ) * Real.log (↑p : ℝ) ^ 2 ↔ 10 ^ 5 * (2 - ε) < Real.log (↑p : ℝ))) ∧ Filter.Tendsto (fun (ε : ℝ) => 10 ^ 5 * (2 - ε)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 * 10 ^ 5))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OverICARecoveryThreshold.corollary3_separation",
+      "statement": "(∀ (p : ℕ), OverICARecoveryThreshold.failConst / OverICARecoveryThreshold.recConst + 1 ≤ Real.log ↑p → ∃ (k : ℕ), OverICARecoveryThreshold.failConst * ↑p * Real.log ↑p ≤ ↑k ∧ ↑k ≤ OverICARecoveryThreshold.recConst * ↑p * Real.log ↑p ^ 2) ∧ ∀ (kseq : ℕ → ℕ), (∀ (p : ℕ), OverICARecoveryThreshold.failConst / OverICARecoveryThreshold.recConst + 1 ≤ Real.log ↑p → OverICARecoveryThreshold.failConst * ↑p * Real.log ↑p ≤ ↑(kseq p) ∧ ↑(kseq p) ≤ OverICARecoveryThreshold.recConst * ↑p * Real.log ↑p ^ 2) → (∀ (p : ℕ), OverICARecoveryThreshold.failConst / OverICARecoveryThreshold.recConst + 1 ≤ Real.log ↑p → OverICARecoveryThreshold.probR OverICARecoveryThreshold.ObjectiveLaw.gaussian p (kseq p) ≤ 1 / ↑p) ∧ Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probU OverICARecoveryThreshold.ObjectiveLaw.rankOne p (kseq p)) Filter.atTop (nhds 1)",
+      "statement_sha256": "ba4ef01be3a6a7d20bdc68150545ac5dc52b5cc497145854237db54e5574f441",
+      "statement_typed": "(∀ (p : ℕ), OverICARecoveryThreshold.failConst / OverICARecoveryThreshold.recConst + 1 ≤ Real.log (↑p : ℝ) → ∃ (k : ℕ), OverICARecoveryThreshold.failConst * (↑p : ℝ) * Real.log (↑p : ℝ) ≤ (↑k : ℝ) ∧ (↑k : ℝ) ≤ OverICARecoveryThreshold.recConst * (↑p : ℝ) * Real.log (↑p : ℝ) ^ 2) ∧ ∀ (kseq : ℕ → ℕ), (∀ (p : ℕ), OverICARecoveryThreshold.failConst / OverICARecoveryThreshold.recConst + 1 ≤ Real.log (↑p : ℝ) → OverICARecoveryThreshold.failConst * (↑p : ℝ) * Real.log (↑p : ℝ) ≤ (↑(kseq p) : ℝ) ∧ (↑(kseq p) : ℝ) ≤ OverICARecoveryThreshold.recConst * (↑p : ℝ) * Real.log (↑p : ℝ) ^ 2) → (∀ (p : ℕ), OverICARecoveryThreshold.failConst / OverICARecoveryThreshold.recConst + 1 ≤ Real.log (↑p : ℝ) → OverICARecoveryThreshold.probR OverICARecoveryThreshold.ObjectiveLaw.gaussian p (kseq p) ≤ 1 / (↑p : ℝ)) ∧ Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probU OverICARecoveryThreshold.ObjectiveLaw.rankOne p (kseq p)) Filter.atTop (nhds 1)"
+    },
+    {
+      "name": "OverICARecoveryThreshold.dual_certificate_exists",
+      "statement": "∀ (law : OverICARecoveryThreshold.ObjectiveLaw) (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, kseq p ∈ OverICARecoveryThreshold.recoveryRange law p) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.lawProb law p (kseq p) OverICARecoveryThreshold.HasDualCertificate) Filter.atTop (nhds 1) ∧ (law = OverICARecoveryThreshold.ObjectiveLaw.gaussian → ∃ (T : (p : ℕ) → (Fin (kseq p) → Fin p → ℝ) × (Fin p → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ), (∀ (p : ℕ), Measurable (T p)) ∧ Filter.Tendsto (fun (p : ℕ) => ((OverICARecoveryThreshold.jointGaussMeasure p (kseq p)) {x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → Fin p → ℝ) | OverICARecoveryThreshold.IsDualCertificate x.1 (Matrix.of x.2) (T p x)}).toReal) Filter.atTop (nhds 1))",
+      "statement_sha256": "4fc584ef381dba04f13b8e9a421c3111435450a98ccb0f65fefbe7c8a515a1ea",
+      "statement_typed": "∀ (law : OverICARecoveryThreshold.ObjectiveLaw) (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, kseq p ∈ OverICARecoveryThreshold.recoveryRange law p) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.lawProb law p (kseq p) OverICARecoveryThreshold.HasDualCertificate) Filter.atTop (nhds 1) ∧ (law = OverICARecoveryThreshold.ObjectiveLaw.gaussian → ∃ (T : (p : ℕ) → (Fin (kseq p) → Fin p → ℝ) × (Fin p → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ), (∀ (p : ℕ), Measurable (T p)) ∧ Filter.Tendsto (fun (p : ℕ) => ((OverICARecoveryThreshold.jointGaussMeasure p (kseq p) : Set ((Fin (kseq p) → Fin p → ℝ) × (Fin p → Fin p → ℝ)) → ENNReal) {x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → Fin p → ℝ) | OverICARecoveryThreshold.IsDualCertificate x.1 ((Matrix.of : (Fin p → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ) x.2) (T p x)}).toReal) Filter.atTop (nhds 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+      "statement": "∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, kseq p ∈ OverICARecoveryThreshold.recoveryRange OverICARecoveryThreshold.ObjectiveLaw.gaussian p) → OverICARecoveryThreshold.TendstoZeroInProb (fun (p : ℕ) => OverICARecoveryThreshold.jointGaussMeasure p (kseq p)) fun (p : ℕ) (x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → Fin p → ℝ)) => (OverICARecoveryThreshold.sMax x.1 (Matrix.of x.2) - (Matrix.of x.2).trace / ↑p) ^ 2 / (OverICARecoveryThreshold.sphereScoreVar (Matrix.of x.2) * (2 * Real.log ↑(kseq p))) - 1",
+      "statement_sha256": "f6f37e9e37af893f2280eee4e6d442991aafe025ada1f6f5517a817cbf66ccb7",
+      "statement_typed": "∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, kseq p ∈ OverICARecoveryThreshold.recoveryRange OverICARecoveryThreshold.ObjectiveLaw.gaussian p) → OverICARecoveryThreshold.TendstoZeroInProb (fun (p : ℕ) => OverICARecoveryThreshold.jointGaussMeasure p (kseq p)) fun (p : ℕ) (x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → Fin p → ℝ)) => (OverICARecoveryThreshold.sMax x.1 ((Matrix.of : (Fin p → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ) x.2) - ((Matrix.of : (Fin p → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ) x.2).trace / (↑p : ℝ)) ^ 2 / (OverICARecoveryThreshold.sphereScoreVar ((Matrix.of : (Fin p → Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ) x.2) * (2 * Real.log (↑(kseq p) : ℝ))) - 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OverICARecoveryThreshold.dual_rankOne_estimates",
+      "statement": "∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, kseq p ∈ OverICARecoveryThreshold.recoveryRange OverICARecoveryThreshold.ObjectiveLaw.rankOne p) → (OverICARecoveryThreshold.TendstoZeroInProb (fun (p : ℕ) => OverICARecoveryThreshold.jointRankOneMeasure p (kseq p)) fun (p : ℕ) (x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ)) => ↑p * x.2 ⬝ᵥ (OverICARecoveryThreshold.frobProj x.1 (OverICARecoveryThreshold.rankOneMat x.2)).mulVec x.2 - 2 * ↑(kseq p) / ↑p - ↑(kseq p) / (↑p + ↑(kseq p))) ∧ ∃ (T : (p : ℕ) → (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ), (∀ (p : ℕ), Measurable (T p)) ∧ Filter.Tendsto (fun (p : ℕ) => ((OverICARecoveryThreshold.jointRankOneMeasure p (kseq p)) {x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ) | OverICARecoveryThreshold.IsDualCertificate x.1 (OverICARecoveryThreshold.rankOneMat x.2) (T p x)}).toReal) Filter.atTop (nhds 1) ∧ OverICARecoveryThreshold.TendstoZeroInProb (fun (p : ℕ) => OverICARecoveryThreshold.jointRankOneMeasure p (kseq p)) fun (p : ℕ) (x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ)) => x.2 ⬝ᵥ (T p x).mulVec x.2 / (Real.log ↑p / ↑p)",
+      "statement_sha256": "4cd022513505f5e644edfcf5abe8ce9c46392294d0487995e05af3338a9f8d09",
+      "statement_typed": "∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, kseq p ∈ OverICARecoveryThreshold.recoveryRange OverICARecoveryThreshold.ObjectiveLaw.rankOne p) → (OverICARecoveryThreshold.TendstoZeroInProb (fun (p : ℕ) => OverICARecoveryThreshold.jointRankOneMeasure p (kseq p)) fun (p : ℕ) (x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ)) => (↑p : ℝ) * x.2 ⬝ᵥ (OverICARecoveryThreshold.frobProj x.1 (OverICARecoveryThreshold.rankOneMat x.2)).mulVec x.2 - 2 * (↑(kseq p) : ℝ) / (↑p : ℝ) - (↑(kseq p) : ℝ) / ((↑p : ℝ) + (↑(kseq p) : ℝ))) ∧ ∃ (T : (p : ℕ) → (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ) → Matrix (Fin p) (Fin p) ℝ), (∀ (p : ℕ), Measurable (T p)) ∧ Filter.Tendsto (fun (p : ℕ) => ((OverICARecoveryThreshold.jointRankOneMeasure p (kseq p) : Set ((Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ)) → ENNReal) {x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ) | OverICARecoveryThreshold.IsDualCertificate x.1 (OverICARecoveryThreshold.rankOneMat x.2) (T p x)}).toReal) Filter.atTop (nhds 1) ∧ OverICARecoveryThreshold.TendstoZeroInProb (fun (p : ℕ) => OverICARecoveryThreshold.jointRankOneMeasure p (kseq p)) fun (p : ℕ) (x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ)) => x.2 ⬝ᵥ (T p x).mulVec x.2 / (Real.log (↑p : ℝ) / (↑p : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OverICARecoveryThreshold.dual_rankOne_projection_fails",
+      "statement": "∀ (ε : ℝ), 0 < ε → ∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, (1 + ε) * ↑p * Real.log ↑p ≤ ↑(kseq p) ∧ kseq p ∈ OverICARecoveryThreshold.recoveryRange OverICARecoveryThreshold.ObjectiveLaw.rankOne p) → Filter.Tendsto (fun (p : ℕ) => ((OverICARecoveryThreshold.jointRankOneMeasure p (kseq p)) {x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ) | OverICARecoveryThreshold.sMax x.1 (OverICARecoveryThreshold.rankOneMat x.2) < OverICARecoveryThreshold.lambdaMax (OverICARecoveryThreshold.frobProj x.1 (OverICARecoveryThreshold.rankOneMat x.2))}).toReal) Filter.atTop (nhds 1)",
+      "statement_sha256": "5bf9a5ef7d961fe7e3dd52441fc985c9da1f64027b8003e21db570e7c62eb716",
+      "statement_typed": "∀ (ε : ℝ), 0 < ε → ∀ (kseq : ℕ → ℕ), (∀ᶠ (p : ℕ) in Filter.atTop, (1 + ε) * (↑p : ℝ) * Real.log (↑p : ℝ) ≤ (↑(kseq p) : ℝ) ∧ kseq p ∈ OverICARecoveryThreshold.recoveryRange OverICARecoveryThreshold.ObjectiveLaw.rankOne p) → Filter.Tendsto (fun (p : ℕ) => ((OverICARecoveryThreshold.jointRankOneMeasure p (kseq p) : Set ((Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ)) → ENNReal) {x : (Fin (kseq p) → Fin p → ℝ) × (Fin p → ℝ) | OverICARecoveryThreshold.sMax x.1 (OverICARecoveryThreshold.rankOneMat x.2) < OverICARecoveryThreshold.lambdaMax (OverICARecoveryThreshold.frobProj x.1 (OverICARecoveryThreshold.rankOneMat x.2))}).toReal) Filter.atTop (nhds 1)"
+    },
+    {
+      "name": "OverICARecoveryThreshold.example_p5_k6",
+      "statement": "6 < 5 ^ 2 / 4 ∧ (∀ (i : Fin 6), OverICARecoveryThreshold.exAtoms i ∈ OverICARecoveryThreshold.unitSphere 5) ∧ OverICARecoveryThreshold.exU ∈ OverICARecoveryThreshold.unitSphere 5 ∧ (LinearIndependent ℝ fun (i : Fin 6) => OverICARecoveryThreshold.rankOneMat (OverICARecoveryThreshold.exAtoms i)) ∧ OverICARecoveryThreshold.exB ∈ OverICARecoveryThreshold.spectrahedron OverICARecoveryThreshold.exAtoms ∧ OverICARecoveryThreshold.exB.PosDef ∧ OverICARecoveryThreshold.frobInner (OverICARecoveryThreshold.rankOneMat OverICARecoveryThreshold.exU) OverICARecoveryThreshold.exB = 29 / 125 ∧ OverICARecoveryThreshold.sMax OverICARecoveryThreshold.exAtoms (OverICARecoveryThreshold.rankOneMat OverICARecoveryThreshold.exU) = 1 / 5 ∧ 1 / 5 < 29 / 125 ∧ ¬OverICARecoveryThreshold.RecoversAnAtom OverICARecoveryThreshold.exAtoms (OverICARecoveryThreshold.rankOneMat OverICARecoveryThreshold.exU)",
+      "statement_sha256": "64c387848497cb6c42dfe031ec4fc4ce7a9bd1c5800acb6e59036b6579f26b8e"
+    },
+    {
+      "name": "OverICARecoveryThreshold.finite_simplex_case",
+      "statement": "∀ {p k : ℕ}, 2 ≤ p → 1 ≤ k → k ≤ p → (∀ᵐ (D : Fin k → Fin p → ℝ) ∂OverICARecoveryThreshold.atomsMeasure p k, (AffineIndependent ℝ fun (i : Fin k) => OverICARecoveryThreshold.rankOneMat (D i)) ∧ OverICARecoveryThreshold.spectrahedron D = (convexHull ℝ) (Set.range fun (i : Fin k) => OverICARecoveryThreshold.rankOneMat (D i))) ∧ ∀ (law : OverICARecoveryThreshold.ObjectiveLaw), OverICARecoveryThreshold.probU law p k = 1",
+      "statement_sha256": "98a12341a05239db3f406ae6ae4281557c626117b552d239ec7ea1efd8f60bd5",
+      "statement_typed": "∀ {p k : ℕ}, 2 ≤ p → 1 ≤ k → k ≤ p → (∀ᵐ (D : Fin k → Fin p → ℝ) ∂OverICARecoveryThreshold.atomsMeasure p k, (AffineIndependent ℝ fun (i : Fin k) => OverICARecoveryThreshold.rankOneMat (D i)) ∧ OverICARecoveryThreshold.spectrahedron D = (convexHull ℝ : Set (Matrix (Fin p) (Fin p) ℝ) → Set (Matrix (Fin p) (Fin p) ℝ)) (Set.range fun (i : Fin k) => OverICARecoveryThreshold.rankOneMat (D i))) ∧ ∀ (law : OverICARecoveryThreshold.ObjectiveLaw), OverICARecoveryThreshold.probU law p k = 1"
+    },
+    {
+      "name": "OverICARecoveryThreshold.minNorm_scoreMatch",
+      "statement": "∀ {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ), G.IsHermitian → OverICARecoveryThreshold.IsScoreMatch D G (OverICARecoveryThreshold.frobProj D G) ∧ ∀ (T : Matrix (Fin p) (Fin p) ℝ), OverICARecoveryThreshold.IsScoreMatch D G T → T ≠ OverICARecoveryThreshold.frobProj D G → OverICARecoveryThreshold.frobNormSq (OverICARecoveryThreshold.frobProj D G) < OverICARecoveryThreshold.frobNormSq T",
+      "statement_sha256": "9cda16165ff5e3b892bfedd6da3d314d49a3db94ca87598f658ede2ec80434e9"
+    },
+    {
+      "name": "OverICARecoveryThreshold.part1_unique_recovery",
+      "statement": "∀ (law : OverICARecoveryThreshold.ObjectiveLaw), ∃ (p₀ : ℕ), (∀ (p : ℕ), p₀ ≤ p → (OverICARecoveryThreshold.recoveryRange law p).Nonempty) ∧ Filter.Tendsto (fun (p : ℕ) => ⨅ (k : ↑(OverICARecoveryThreshold.recoveryRange law p)), OverICARecoveryThreshold.probU law p ↑k) Filter.atTop (nhds 1) ∧ ∀ (kseq : ℕ → ℕ), (∀ (p : ℕ), p₀ ≤ p → kseq p ∈ OverICARecoveryThreshold.recoveryRange law p) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probU law p (kseq p)) Filter.atTop (nhds 1)",
+      "statement_sha256": "a7aa437f05b364ab30f56b7808814d86ee3ea8c16e4b8dff582bd8098dbe9e2c",
+      "statement_typed": "∀ (law : OverICARecoveryThreshold.ObjectiveLaw), ∃ (p₀ : ℕ), (∀ (p : ℕ), p₀ ≤ p → (OverICARecoveryThreshold.recoveryRange law p).Nonempty) ∧ Filter.Tendsto (fun (p : ℕ) => ⨅ (k : (↑(OverICARecoveryThreshold.recoveryRange law p) : Type)), OverICARecoveryThreshold.probU law p (↑k : ℕ)) Filter.atTop (nhds 1) ∧ ∀ (kseq : ℕ → ℕ), (∀ (p : ℕ), p₀ ≤ p → kseq p ∈ OverICARecoveryThreshold.recoveryRange law p) → Filter.Tendsto (fun (p : ℕ) => OverICARecoveryThreshold.probU law p (kseq p)) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OverICARecoveryThreshold.part2_failure",
+      "statement": "∀ (law : OverICARecoveryThreshold.ObjectiveLaw) {p k : ℕ}, 2 ^ 64 ≤ p → OverICARecoveryThreshold.failConst * ↑p * Real.log ↑p ^ law.a ≤ ↑k → 2 * k ≤ p * (p + 1) → 1 - 1 / ↑p ≤ OverICARecoveryThreshold.lawProb law p k OverICARecoveryThreshold.StrictPDBeatsAtoms ∧ OverICARecoveryThreshold.probR law p k ≤ 1 / ↑p",
+      "statement_sha256": "0f78fe13ad96be0ba81d72f6c34431aceba82b08a7f533865e1994ecd4d97552",
+      "statement_typed": "∀ (law : OverICARecoveryThreshold.ObjectiveLaw) {p k : ℕ}, 2 ^ 64 ≤ p → OverICARecoveryThreshold.failConst * (↑p : ℝ) * Real.log (↑p : ℝ) ^ law.a ≤ (↑k : ℝ) → 2 * k ≤ p * (p + 1) → 1 - 1 / (↑p : ℝ) ≤ OverICARecoveryThreshold.lawProb law p k OverICARecoveryThreshold.StrictPDBeatsAtoms ∧ OverICARecoveryThreshold.probR law p k ≤ 1 / (↑p : ℝ)"
+    },
+    {
+      "name": "OverICARecoveryThreshold.program13_setting",
+      "statement": "∀ {p k : ℕ}, 1 ≤ k → ∀ (D : Fin k → Fin p → ℝ), (∀ (i : Fin k), D i ∈ OverICARecoveryThreshold.unitSphere p) → ∀ (G : Matrix (Fin p) (Fin p) ℝ), (∀ (i : Fin k), OverICARecoveryThreshold.rankOneMat (D i) ∈ OverICARecoveryThreshold.spectrahedron D) ∧ (∀ B ∈ OverICARecoveryThreshold.spectrahedron D, OverICARecoveryThreshold.frobInner G B = OverICARecoveryThreshold.frobInner (OverICARecoveryThreshold.symPart G) B) ∧ (∀ (i : Fin k), OverICARecoveryThreshold.atomScore D G i = OverICARecoveryThreshold.frobInner G (OverICARecoveryThreshold.rankOneMat (D i))) ∧ (∃ B ∈ OverICARecoveryThreshold.spectrahedron D, (∀ B' ∈ OverICARecoveryThreshold.spectrahedron D, OverICARecoveryThreshold.frobInner G B' ≤ OverICARecoveryThreshold.frobInner G B) ∧ OverICARecoveryThreshold.programOpt D G = OverICARecoveryThreshold.frobInner G B) ∧ OverICARecoveryThreshold.programOpt D G = OverICARecoveryThreshold.programOpt D (OverICARecoveryThreshold.symPart G) ∧ OverICARecoveryThreshold.sMax D G ≤ OverICARecoveryThreshold.programOpt D G ∧ (OverICARecoveryThreshold.RecoversAnAtom D G ↔ OverICARecoveryThreshold.programOpt D G = OverICARecoveryThreshold.sMax D G)",
+      "statement_sha256": "2c82c6c327e221fa767690585950b2c0ff20041b8240824caa583d3be7c41b4e"
+    }
+  ]
+}

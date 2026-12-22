@@ -1,0 +1,846 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "5ecd60460329609d82b0e3a08cc262f7ddd487bad6f7c36e53ec1f0cbf21f991",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 505,
+    "specification_definitions": 43,
+    "compared_theorems": 15,
+    "supporting": 490,
+    "note": "Verify.lean has 505 #print axioms queries: the 15 compared theorems and 490 public supporting theorems and lemmas. Not every declaration has its own query. The definitions, structures and instances, and the 151 private declarations, have none and are covered only through the theorems that use them. The 96 Sanity.lean theorems are not queried in Verify.lean; the receipt lists their axioms separately. The 43 specification definitions are the domain-model surface of Challenge.lean. The kernel result is read from the receipt; no Lean build was run for this reconciliation. One source remark, that almost sure linear independence satisfies Assumptions 2.1 and 2.2 of arXiv:1901.08334v1, is not stated in Lean and is not claimed."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "For integers p >= 2 and 1 <= k <= p(p+1)/2, the rank-one atoms A_i = d_i d_i^T of k i.i.d. uniform unit vectors are linearly independent over R almost surely.",
+      "lean_theorem": "OverICARecoveryThreshold.atoms_linearIndependent_ae",
+      "lean_statement_sha256": "dbdc007846d7ad7dfb8509f3ddef9734ced2b789978f1f7a08227b476902f3d2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.atoms_linearIndependent_ae_hyp_sat"
+    },
+    {
+      "id": "C2",
+      "informal_statement": "For k >= 1, unit atoms d_1, ..., d_k, and any matrix G, every atom lies in K, <G, B> = <G_sym, B> on K, s_i = <G, A_i>, the maximum OPT(D, G) is attained on K, OPT(D, G) = OPT(D, G_sym) >= s_max, and recovering an atom is equivalent to OPT(D, G) = s_max.",
+      "lean_theorem": "OverICARecoveryThreshold.program13_setting",
+      "lean_statement_sha256": "2c82c6c327e221fa767690585950b2c0ff20041b8240824caa583d3be7c41b4e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.program13_setting_hyp_sat"
+    },
+    {
+      "id": "C3",
+      "informal_statement": "For each objective law a in {1, 2}, there exists p_0(a) such that the integer interval p < k <= 10^(-5) p (log p)^a is nonempty for all p >= p_0(a), inf_{p < k <= 10^(-5) p (log p)^a} U_a(p, k) -> 1 as p -> infinity, and U_a(p, k(p)) -> 1 for every integer sequence in this range.",
+      "lean_theorem": "OverICARecoveryThreshold.part1_unique_recovery",
+      "lean_statement_sha256": "a7aa437f05b364ab30f56b7808814d86ee3ea8c16e4b8dff582bd8098dbe9e2c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.part1_unique_recovery_hyp_sat"
+    },
+    {
+      "id": "C4",
+      "informal_statement": "For every p >= 2 and 1 <= k <= p, almost surely the atoms are affinely independent and K = conv{A_1, ..., A_k}, and U_a(p, k) = 1 under either law.",
+      "lean_theorem": "OverICARecoveryThreshold.finite_simplex_case",
+      "lean_statement_sha256": "98a12341a05239db3f406ae6ae4281557c626117b552d239ec7ea1efd8f60bd5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.finite_simplex_case_hyp_sat"
+    },
+    {
+      "id": "C5",
+      "informal_statement": "For every p >= 2 at k = p + 1, R_a(p, p + 1) < 1 under either objective law.",
+      "lean_theorem": "OverICARecoveryThreshold.boundary_k_eq_p_add_one",
+      "lean_statement_sha256": "bf10f4a6050299bf14383bad841081ec5021b2c2706ebd666ff638b64776485b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.boundary_k_eq_p_add_one_hyp_sat"
+    },
+    {
+      "id": "C6",
+      "informal_statement": "For every integer p >= 2^64 and every integer 2^44 p (log p)^a <= k <= p(p+1)/2, Pr{exists B in K, B > 0, <G, B> > s_max} >= 1 - 1/p and R_a(p, k) <= 1/p.",
+      "lean_theorem": "OverICARecoveryThreshold.part2_failure",
+      "lean_statement_sha256": "0f78fe13ad96be0ba81d72f6c34431aceba82b08a7f533865e1994ecd4d97552",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.part2_failure_hyp_sat"
+    },
+    {
+      "id": "C7",
+      "informal_statement": "For either law and any fixed 0 < alpha < 1/2, R_a(p, floor(alpha p^2)) <= 1/p for all sufficiently large p; at p = 2^m, k = 2^(2m-3) = p^2/8 (m >= 64), failure probability is at least 1 - 2^(-m); both versions of the quadratic conjecture (k <= p^2/4 and k < p^2/4) fail.",
+      "lean_theorem": "OverICARecoveryThreshold.corollary1_quadratic_regime",
+      "lean_statement_sha256": "f9ff76c7fed93d06ee7f2e2968d3244c70b8c1d13bb5be111b108d17278a0a3a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.corollary1_quadratic_regime_hyp_sat"
+    },
+    {
+      "id": "C8",
+      "informal_statement": "Two-sided threshold orders p log p (a = 1) and p (log p)^2 (a = 2) with constants 10^(-5) and 2^44 (including nonemptiness of the recovery range); for 0 < eps < 2 and p >= 2, the rank-one upper endpoint ratio to (2 - eps) p log p is log p / (10^5 (2 - eps)) and exceeds 1 iff log p > 10^5 (2 - eps), with 10^5 (2 - eps) -> 2*10^5 as eps -> 0+.",
+      "lean_theorem": "OverICARecoveryThreshold.corollary2_threshold_orders",
+      "lean_statement_sha256": "8a680fb6772a355453dd41db05d1e130ea28bd30b7d4c717cca438da261530e6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C9",
+      "informal_statement": "For every integer p with log p >= C_1/c_2 + 1, [C_1 p log p, c_2 p (log p)^2] contains an integer, and for every integer sequence k(p) in this interval, R_1(p, k(p)) <= 1/p and U_2(p, k(p)) -> 1 as p -> infinity.",
+      "lean_theorem": "OverICARecoveryThreshold.corollary3_separation",
+      "lean_statement_sha256": "ba4ef01be3a6a7d20bdc68150545ac5dc52b5cc497145854237db54e5574f441",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C10",
+      "informal_statement": "For any sequence k(p) eventually in p < k <= c_a p (log p)^a, a dual certificate T = Pi_W(G_sym) + Y (Y in W^perp symmetric) with top eigenvalue s_max and eigenspace R d_{i*} exists with probability tending to 1, and can be chosen measurably for the Gaussian law.",
+      "lean_theorem": "OverICARecoveryThreshold.dual_certificate_exists",
+      "lean_statement_sha256": "4fc584ef381dba04f13b8e9a421c3111435450a98ccb0f65fefbe7c8a515a1ea",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.dual_certificate_exists_hyp_sat"
+    },
+    {
+      "id": "C11",
+      "informal_statement": "For any sequence k(p) eventually in p < k <= c_1 p log p under the Gaussian law, with Delta = s_max - Tr(G)/p and sigma^2 = Var_d(d^T G d | G), Delta^2 / (sigma^2 * 2 log k) -> 1 in probability.",
+      "lean_theorem": "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+      "lean_statement_sha256": "f6f37e9e37af893f2280eee4e6d442991aafe025ada1f6f5517a817cbf66ccb7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.dual_gaussian_gap_ratio_hyp_sat"
+    },
+    {
+      "id": "C12",
+      "informal_statement": "For any sequence k(p) eventually in p < k <= c_2 p (log p)^2 under the rank-one law, p u^T Pi_W(u u^T) u = 2k/p + k/(p+k) + o_Pr(1), and there is a measurable matrix function T(D, u) that satisfies the dual certificate conditions with probability tending to one. The same function satisfies u^T T u = o_Pr((log p)/p).",
+      "lean_theorem": "OverICARecoveryThreshold.dual_rankOne_estimates",
+      "lean_statement_sha256": "4cd022513505f5e644edfcf5abe8ce9c46392294d0487995e05af3338a9f8d09",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.dual_rankOne_estimates_hyp_sat"
+    },
+    {
+      "id": "C13",
+      "informal_statement": "For every symmetric matrix G, Pi_W(G) is the unique minimum Frobenius norm score match: it is a score match and every distinct score match has strictly larger squared Frobenius norm.",
+      "lean_theorem": "OverICARecoveryThreshold.minNorm_scoreMatch",
+      "lean_statement_sha256": "9cda16165ff5e3b892bfedd6da3d314d49a3db94ca87598f658ede2ec80434e9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.minNorm_scoreMatch_hyp_sat"
+    },
+    {
+      "id": "C14",
+      "informal_statement": "For any fixed eps > 0 and sequence k(p) eventually satisfying (1 + eps) p log p <= k(p) <= c_2 p (log p)^2 under the rank-one law, lambda_max(Pi_W(u u^T)) > s_max holds with probability tending to 1.",
+      "lean_theorem": "OverICARecoveryThreshold.dual_rankOne_projection_fails",
+      "lean_statement_sha256": "5bf9a5ef7d961fe7e3dd52441fc985c9da1f64027b8003e21db570e7c62eb716",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OverICARecoveryThreshold.Sanity.dual_rankOne_projection_fails_hyp_sat"
+    },
+    {
+      "id": "C15",
+      "informal_statement": "At p = 5, k = 6 < 25/4, with d_i = e_i (i <= 5), d_6 = j/sqrt(5), u = (-1,-1,-1,1,1)^T/sqrt(5), and G = u u^T, the six atoms are linearly independent, B = (6 I_5 - j j^T)/25 satisfies B in K and B > 0, and <G, B> = 29/125 > 1/5 = s_max, so Program (13) does not recover an atom.",
+      "lean_theorem": "OverICARecoveryThreshold.example_p5_k6",
+      "lean_statement_sha256": "64c387848497cb6c42dfe031ec4fc4ce7a9bd1c5800acb6e59036b6579f26b8e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "OverICARecoveryThreshold.IsFrobProjection",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false alarm: X - P is subtraction of real matrices."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.TendstoZeroInProb",
+      "kind": "junk_value_api",
+      "justification": "ENNReal.toReal is applied to measures of events; at every use the measures are probability measures (instances proved), so no infinite value is collapsed to 0."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary1_quadratic_regime",
+      "kind": "division_operator",
+      "justification": "Real division: 1/2, 1/p for large p and 1/2^m; no denominator is zero where the statement has content."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary1_quadratic_regime",
+      "kind": "nat_truncating_sub",
+      "justification": "Genuine natural subtraction 2*m - 3, harmless: m >= 64 gives 2*m >= 128, and the statement itself proves 8 * 2^(2m-3) = (2^m)^2."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary2_threshold_orders",
+      "kind": "division_operator",
+      "justification": "Real division with p >= 2 and 0 < eps < 2, so (2 - eps) p log p and 10^5 (2 - eps) are nonzero; 1/p has p >= 2^64."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary2_threshold_orders",
+      "kind": "junk_value_api",
+      "justification": "Real.log at natural p with p >= 2^64 or p >= 2 in the finite clauses, hence positive arguments and positive logarithms."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary2_threshold_orders",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false alarm: 2 - eps is real subtraction."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary3_separation",
+      "kind": "division_operator",
+      "justification": "Real division: recConst = 10^-5 is nonzero, and 1/p is used only where log p > 0."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.corollary3_separation",
+      "kind": "junk_value_api",
+      "justification": "The condition log p >= C_1/c_2 + 1 > 0 excludes p = 0 and p = 1, where Real.log is 0."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_certificate_exists",
+      "kind": "junk_value_api",
+      "justification": "ENNReal.toReal of a value of jointGaussMeasure, a proved probability measure."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+      "kind": "division_operator",
+      "justification": "Real division. A zero denominator needs p or k small, or a G whose symmetric part is scalar, a null event for p >= 2; the limit in probability is unaffected."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+      "kind": "junk_value_api",
+      "justification": "Real.log (kseq p) has kseq p > p for all large p, so the logarithm is positive in the limit regime."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_gaussian_gap_ratio",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false alarm: all subtractions are in the reals."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_rankOne_estimates",
+      "kind": "division_operator",
+      "justification": "Real division by p, p + k and (log p)/p, all positive for p >= 2; only the limit matters."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_rankOne_estimates",
+      "kind": "junk_value_api",
+      "justification": "ENNReal.toReal is applied to a proved probability measure. Real.log is taken at a natural p; log p > 0 for p >= 2 and only the limit p -> infinity matters."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_rankOne_estimates",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false alarm: all subtractions are in the reals."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.dual_rankOne_projection_fails",
+      "kind": "junk_value_api",
+      "justification": "ENNReal.toReal is applied to a proved probability measure. Real.log is taken at natural p inside an eventual hypothesis, so p = 0 and p = 1 are irrelevant."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.euclidNorm",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt of a sum of squares, which is nonnegative."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exAtoms",
+      "kind": "division_operator",
+      "justification": "Real division by sqrt 5, which is nonzero."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exAtoms",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt 5 has a positive argument."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exB",
+      "kind": "division_operator",
+      "justification": "The scalar 1/25 is typed in the reals."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exB",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false alarm: subtraction of real 5 x 5 matrices."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exU",
+      "kind": "division_operator",
+      "justification": "Real division by sqrt 5, which is nonzero."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.exU",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt 5 has a positive argument."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.example_p5_k6",
+      "kind": "division_operator",
+      "justification": "5^2/4, 29/125 and 1/5 are typed in the reals; no integer division occurs."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.frobProj",
+      "kind": "junk_value_api",
+      "justification": "exists_isFrobProjection proves existence for all inputs and isFrobProjection_unique proves uniqueness, so the chosen value is the projection and the fallback 0 is never used."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.lambdaMax",
+      "kind": "junk_value_api",
+      "justification": "For p >= 1 the set of Rayleigh quotients over the unit sphere is nonempty and bounded, so sSup is the true maximum; p = 0 does not affect the limit statement."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.lawProb",
+      "kind": "junk_value_api",
+      "justification": "ENNReal.toReal of a probability-measure value; both joint laws have proved IsProbabilityMeasure instances, so the value is finite."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.part1_unique_recovery",
+      "kind": "junk_value_api",
+      "justification": "The infimum is over a range proved nonempty for p >= p0 and is bounded below by 0, so it is the true infimum in the limit regime."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.part2_failure",
+      "kind": "division_operator",
+      "justification": "1/p is real division with p >= 2^64."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.part2_failure",
+      "kind": "junk_value_api",
+      "justification": "Real.log is evaluated at p >= 2^64."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.part2_failure",
+      "kind": "nat_truncating_sub",
+      "justification": "Static false alarm: 1 - 1/(p : R) is real subtraction."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.programOpt",
+      "kind": "junk_value_api",
+      "justification": "program13_setting proves that the supremum is attained for k >= 1 unit atoms, so sSup takes no default value."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.recConst",
+      "kind": "division_operator",
+      "justification": "1/10^5 is real division with a nonzero denominator."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.recoveryRange",
+      "kind": "junk_value_api",
+      "justification": "At p = 0 or p = 1 the logarithm is 0 and the range is empty; every use is for large p, and nonemptiness is proved for p >= p0."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.sMax",
+      "kind": "junk_value_api",
+      "justification": "Supremum over the finite index set Fin k. It takes the default 0 only at k = 0, which is excluded by every hypothesis or range used."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.symPart",
+      "kind": "division_operator",
+      "justification": "The scalar 1/2 is typed in the reals."
+    },
+    {
+      "declaration": "OverICARecoveryThreshold.unitNormalize",
+      "kind": "division_operator",
+      "justification": "The inverse is taken only in the branch where the norm is nonzero; the zero vector is handled separately and has Gaussian probability 0 for p >= 1."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "OverICARecoveryThreshold.atomsMeasure",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Appendix D.1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "k-fold product of the uniform law on the sphere, so the atoms are independent."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.sphereMeasure",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Appendix D.1.1; Vershynin, High-Dimensional Probability (Cambridge, 2018), Chapter 3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Normalized standard Gaussian vector. Invariance under orthogonal maps and support on the sphere are proved for p >= 1."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.stdGauss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Vershynin, High-Dimensional Probability (Cambridge, 2018), Chapter 3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Product of p standard normal laws."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.unitNormalize",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Appendix D.1.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "g divided by its norm. The value at g = 0 is a convention on a null set for p >= 1."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.euclidNorm",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, 2nd ed. (Cambridge, 2013), Chapter 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Usual Euclidean norm."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.euclidNormSq",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, 2nd ed. (Cambridge, 2013), Chapter 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sum of squared coordinates."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.rankOneMat",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Entries d_a d_b, the atom d d^T."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.RecoversAnAtom",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Some atom maximizes the objective over the feasible set, ties allowed; proved equivalent to optimal value equal to best atom score."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.frobInner",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, 2nd ed. (Cambridge, 2013), Chapter 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Tr(A^T B)."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.spectrahedron",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Program (13)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Exact span of the atoms, trace one, positive semidefinite, with no sign condition on coefficients. This is the population program; finite-sample estimation, deflation and penalization are outside the claims."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.atomSpan",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Program (13)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Real linear span of the atoms."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.sMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Program (13)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Maximum of finitely many scores; default 0 only at k = 0, which no claim uses."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.atomScore",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Program (13)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "d_i^T G d_i, proved equal to the objective value at the atom."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.programOpt",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Program (13)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Supremum of the objective, proved attained for unit atoms and k >= 1."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.symPart",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, 2nd ed. (Cambridge, 2013), Chapter 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "(G + G^T)/2."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.unitSphere",
+      "discipline": "stat-ml",
+      "canonical_reference": "Vershynin, High-Dimensional Probability (Cambridge, 2018), Chapter 3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Vectors of Euclidean norm one."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.probU",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Probability of unique recovery of the top atom."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.UniquelyRecoversTop",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Unique best index and unique maximizer, the stronger recovery event."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.IsUniqueMaximizer",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Program (13)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Feasible and strictly better than every other feasible point."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.lawProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Probability under the joint law of atoms and objective. The definition does not record measurability. The recovery, positive definite witness and certificate-existence events are first-order definable over the reals, hence semialgebraic and Borel by Tarski-Seidenberg, so the value is the ordinary probability."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.jointRankOneMeasure",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.4 and Theorem 2.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Product law, so u is independent of the atoms."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.jointGaussMeasure",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Product law, so G is independent of the atoms."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.gaussMatMeasure",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All p^2 entries independent standard normal, not symmetrized."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.ObjectiveLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.4 and Theorem 2.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two objective laws of the source, treated separately."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.recoveryRange",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Theorem 2.1 (range compared with)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Integers p < k <= 10^-5 p (log p)^a, as stated in the theorem. It is empty until log p exceeds 10^5 (Gaussian) or sqrt(10^5) (rank one)."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.ObjectiveLaw.a",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.4 and Theorem 2.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Exponent label: 1 for Gaussian, 2 for rank one."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.recConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Theorem 2.1 (constant compared with)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Explicit constant 10^-5 of the stated theorem. It has no literature counterpart and is not claimed to be critical."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.probR",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.1",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Probability of recovering some atom, ties allowed."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.StrictPDBeatsAtoms",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Program (13)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A positive definite feasible point has objective strictly above every atom."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.failConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.1 (range compared with)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Explicit constant 2^44 of the stated theorem. It has no literature counterpart and is not claimed to be critical."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.IsDualCertificate",
+      "discipline": "stat-ml",
+      "canonical_reference": "Boyd and Vandenberghe, Convex Optimization (Cambridge, 2004), Chapter 5, semidefinite duality",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "T is the projection of the symmetric objective plus a symmetric matrix orthogonal to the span, with top eigenvalue the best score and eigenspace the line of the top atom."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.HasTopEigenspace",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, 2nd ed. (Cambridge, 2013), section 4.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Bounds every Rayleigh quotient and fixes the eigenspace exactly. For a nonzero vector d, as for unit atoms, s is the largest eigenvalue."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.frobProj",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, 2nd ed. (Cambridge, 2013), Chapter 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Orthogonal projection in the Frobenius inner product; existence and uniqueness are proved."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.IsFrobProjection",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, 2nd ed. (Cambridge, 2013), Chapter 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Membership in the span and orthogonality of the residual."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.HasDualCertificate",
+      "discipline": "stat-ml",
+      "canonical_reference": "Boyd and Vandenberghe, Convex Optimization (Cambridge, 2004), Chapter 5, semidefinite duality",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Existence of a dual certificate."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.sphereScoreVar",
+      "discipline": "stat-ml",
+      "canonical_reference": "Vershynin, High-Dimensional Probability (Cambridge, 2018), Chapter 3",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Variance of d^T G d over a uniform direction d with G fixed."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.TendstoZeroInProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "van der Vaart, Asymptotic Statistics (Cambridge, 1998), Chapter 2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Convergence to zero in probability along p, on spaces that vary with p."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.frobNormSq",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, 2nd ed. (Cambridge, 2013), Chapter 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Squared Frobenius norm."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.IsScoreMatch",
+      "discipline": "stat-ml",
+      "canonical_reference": "Boyd and Vandenberghe, Convex Optimization (Cambridge, 2004), Chapter 5, semidefinite duality",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Symmetric matrix with the same atom scores as G."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.lambdaMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, 2nd ed. (Cambridge, 2013), section 4.2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Largest Rayleigh quotient. The claims apply it only to a symmetric matrix, where it is the largest eigenvalue."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.exB",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Program (13)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Explicit feasible matrix (6 I - j j^T)/25."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.exU",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, Theorem 2.1 (rank-one objective)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Explicit unit vector (-1,-1,-1,1,1)/sqrt 5."
+    },
+    {
+      "decl": "OverICARecoveryThreshold.exAtoms",
+      "discipline": "stat-ml",
+      "canonical_reference": "Podosinnikova et al., Overcomplete Independent Component Analysis via SDP, AISTATS 2019, arXiv:1901.08334v1, section 2.4.1 (bound k <= p^2/4 tested)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Explicit atoms e_1, ..., e_5 and j/sqrt 5 in dimension 5."
+    }
+  ],
+  "shipped_source_files": 32
+}
