@@ -18,12 +18,12 @@ sources:
   - title: "Recovery threshold orders refute the quadratic conjecture for the OverICA semidefinite program"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-1901-08334-overcomplete-independent-compon-synthesis"
+    id: "https://doi.org/10.5281/zenodo.25536806"
     type: paper
-    location: "https://mathdiscoveries.org/results/arxiv-1901-08334-overcomplete-independent-compon-synthesis"
+    location: "https://doi.org/10.5281/zenodo.25536806"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination formalizing all 15 compared theorems (C1-C15) unconditionally with zero external hypotheses refuting the quadratic recovery conjecture of arXiv:1901.08334v1. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research destination formalizing all 15 compared theorems (C1-C15) unconditionally with zero external hypotheses refuting the quadratic recovery conjecture of arXiv:1901.08334v1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1901-08334-overcomplete-independent-compon-synthesis."
   - title: "Overcomplete Independent Component Analysis via SDP"
     authors:
       - "Anastasia Podosinnikova"

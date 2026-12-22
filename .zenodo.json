@@ -20,6 +20,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25536806",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "arXiv:1901.08334",
       "relation": "isSupplementTo",
       "scheme": "arxiv"
