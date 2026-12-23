@@ -13,12 +13,16 @@ Proves:
 - `frobInner_posSemidef_nonneg` and `eq_rankOneMat_of_frobInner_zero`: PSD
   complementarity `⟨S, B⟩ = 0` with one-dimensional kernel `ℝ d*` forces
   `B = d* d*ᵀ`.
-- **Lemma 2.2(a)** (`unique_recovery_and_dual_cert_of_slack`): a PSD slack `S`
-  with `ker S = ℝ d_{i*}` and `d_iᵀ S d_i = s_{i*} - s_i` implies both
-  `UniquelyRecoversTop D G` and `IsDualCertificate D G (s_{i*} I - S)`.
-- **Lemma 2.2(b)** (`twoStageSlack_props`): the two-stage construction
-  `S = S_top + γ_* Q_⊥ R_bulk Q_⊥ᵀ` produces such a slack whenever `R_bulk ≻ 0`
-  fits the bulk gaps.
+- **Lemma 2.2(a)** (`unique_recovery_and_dual_cert_of_slack`): given unit atoms
+  `D i ∈ unitSphere p`, a strictly top-scoring index `i*`
+  (`∀ j ≠ i*, s_j < s_{i*}`), and a PSD slack `S` with `ker S = ℝ d_{i*}` and
+  `d_iᵀ S d_i = s_{i*} - s_i`, implies both `UniquelyRecoversTop D G` and
+  `IsDualCertificate D G (s_{i*} I - S)`.
+- **Lemma 2.2(b)** (`twoStageSlack_props`): given a strictly top-scoring index
+  `i* ∈ I_+` and dual/bulk data with `R_bulk ≻ 0` fitting the bulk gaps, the
+  two-stage construction `S = S_top + γ Q R_bulk Qᵀ` supplies the three slack
+  properties (PSD, `ker S = ℝ d_{i*}`, and exact atom-gap interpolation) used
+  by Lemma 2.2(a).
 
 The orthonormal complement `Q` enters Lemma 2.2(b) as a hypothesis; no
 Gram–Schmidt construction is made in this file.
@@ -128,10 +132,12 @@ lemma eq_rankOneMat_of_frobInner_zero {p : ℕ} {S B : Matrix (Fin p) (Fin p) �
     _ = (∑ r : Fin p, μ r) • rankOneMat d := Finset.sum_smul.symm
     _ = rankOneMat d := by rw [htr, hBtr, one_smul]
 
-/-- **Lemma 2.2(a)**: a PSD slack `S` with kernel `ℝ d_{i*}` and exact atom-gap
-    interpolation `d_iᵀ S d_i = s_{i*} - s_i` implies both unique recovery of
-    the top atom (`UniquelyRecoversTop D G`) and that `T = s_{i*} I - S` is a
-    valid dual certificate (`IsDualCertificate D G T`). -/
+/-- **Lemma 2.2(a)**: given unit atoms (`∀ i, D i ∈ unitSphere p`), a strictly
+    top-scoring index `iStar` (`∀ j ≠ iStar, atomScore D G j < atomScore D G iStar`),
+    and a PSD slack `S` with kernel `ℝ d_{i*}` and exact atom-gap interpolation
+    `d_iᵀ S d_i = s_{i*} - s_i`, implies both unique recovery of the top atom
+    (`UniquelyRecoversTop D G`) and that `T = s_{i*} I - S` is a valid dual
+    certificate (`IsDualCertificate D G T`). -/
 theorem unique_recovery_and_dual_cert_of_slack {p k : ℕ}
     {D : Fin k → Fin p → ℝ} (hD : ∀ i, D i ∈ unitSphere p)
     {G S : Matrix (Fin p) (Fin p) ℝ} {iStar : Fin k}
@@ -218,12 +224,15 @@ theorem unique_recovery_and_dual_cert_of_slack {p k : ℕ}
 
 /-! ## Lemma 2.2(b): two-stage slack construction -/
 
-/-- **Lemma 2.2(b)**: given `I₊` with `iStar ∈ I₊`, dual vectors `b` satisfying
-    `b_i · d_j = δ_{ij}` on `I₊` and `Qᵀ b_i = 0`, an orthonormal matrix `Q`
-    whose range is `V_top^⊥` (meaning `Qᵀ Q = 1`, `Qᵀ d_i = 0` for `i ∈ I₊`,
-    and every `v` with `Qᵀ v = 0` lies in `span {d_i | i ∈ I₊}`), `γ > 0`, and
-    `R_bulk ≻ 0` solving the bulk interpolation equations, the two-stage slack
-    `S = S_top + γ Q R_bulk Qᵀ` satisfies all hypotheses of Lemma 2.2(a). -/
+/-- **Lemma 2.2(b)**: given `I₊` with `iStar ∈ I₊`, a strictly top-scoring
+    index `iStar` (`∀ j ≠ iStar, atomScore D G j < atomScore D G iStar`), dual
+    vectors `b` satisfying `b_i · d_j = δ_{ij}` on `I₊`, an orthonormal matrix
+    `Q` whose range is `V_top^⊥` (meaning `Qᵀ Q = 1`, `Qᵀ d_i = 0` for
+    `i ∈ I₊`, and every `v` with `Qᵀ v = 0` lies in `span {d_i | i ∈ I₊}`),
+    `γ > 0`, and `R_bulk ≻ 0` solving the bulk interpolation equations, the
+    two-stage slack `S = S_top + γ Q R_bulk Qᵀ` supplies the three slack
+    properties of Lemma 2.2(a) (`S.PosSemidef`, `ker S = ℝ d_{i*}`, and exact
+    atom-gap interpolation). -/
 theorem twoStageSlack_props {p k q : ℕ}
     {D : Fin k → Fin p → ℝ} {G : Matrix (Fin p) (Fin p) ℝ}
     {iStar : Fin k} (Ipos : Finset (Fin k)) (hiStar : iStar ∈ Ipos)
