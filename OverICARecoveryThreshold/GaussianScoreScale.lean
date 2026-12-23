@@ -17,8 +17,9 @@ score-gap ratio theorem of Lemma 4.1 (**C11**, `dual_gaussian_gap_ratio`):
    1D/2D Gaussian laws for Frobenius-orthonormal linear functionals and an exact
    `χ²_{p(p+1)/2}` variance bound for `‖G_sym‖_F²` at any tolerance `δ > 0`.
 2. Good-objective event `GoodGaussObj p G` (`ℰ_G`) and `σ_G² → 1`, `b_G → 0` in probability.
-3. Sharp spherical quadratic-form tail (4.1):
-   `Pr(|dᵀ Ĝ d| ≥ t | G) ≤ 2 (exp(-3t²/8) + exp(-p/2048))` for `G ∈ ℰ_G`.
+3. Sharp spherical quadratic-form tail (`spherical_quadForm_sharp_tail`, Equation 4.1):
+   `Pr(|dᵀ Ĝ d| ≥ t | G) ≤ 2 (exp(-3t²/8) + exp(-p/2048))` for `p ≥ 32`,
+   `G ∈ ℰ_G`, `0 < t ≤ 5 √(log p)`, and `3200 √(log p) ≤ √p`.
 4. Mills' ratio lower bound, Gaussian pair correlation bound, and second-moment lower bound
    on `max_i d_iᵀ G d_i` (giving both `c_{i*} ∈ [0.9 √(log p), 4 √(log p)]` uniformly over
    `p < k ≤ c₁ p log p` and **C11** `dual_gaussian_gap_ratio`).

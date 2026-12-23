@@ -20,8 +20,9 @@ Proves the concentration machinery for `OverICARecoveryThreshold`:
    MGF bound and union bound over `𝒩`.
 3. **Hoeffding's inequality** (`hoeffding_bounded_symm`) for bounded i.i.d.
    variables `w_i ∈ [-1, 1]` on `atomsMeasure p k`.
-4. **Lemma 4.1(2–3)** (`spherical_quadForm_tail`) and **C3**
-   (`theorem2_part2_max_atom_upper_bound`): universal maximum-atom upper bound
+4. **Lemma 4.1(2–3)** (`spherical_quadForm_tail`) and supporting
+   **Theorem 2, Part 2 max-atom bound** (`theorem2_part2_max_atom_upper_bound`,
+   not a Comparator target): universal maximum-atom upper bound
    `8 √(3 log p) + 48 (μ(Ĝ) / p) log p`.
 -/
 
@@ -1421,7 +1422,7 @@ lemma atomsMeasure_coord_law {p k : ℕ} (i : Fin k) :
   · intro j _ hji; simp [t, hji, measure_univ]
   · intro hi; exact absurd (Finset.mem_univ i) hi
 
-/-- **C3 (Theorem 2, Part 2 — Universal maximum-atom upper bound):**
+/-- **Supporting Theorem 2, Part 2 bound (Universal maximum-atom upper bound):**
     For `p ≥ 4`, `1 ≤ k ≤ p(p+1)/2`, and deterministic `NonScalarSym G`, with probability at least
     `1 - p² e^{-0.09 p} - 1/p`, every atom satisfies
     `d_iᵀ Ĝ d_i ≤ 8 √(3 log p) + 48 (μ(Ĝ) / p) log p`. -/

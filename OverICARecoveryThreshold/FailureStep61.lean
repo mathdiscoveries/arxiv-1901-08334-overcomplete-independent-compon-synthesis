@@ -8,8 +8,9 @@ public import OverICARecoveryThreshold.FailureBridge
 /-!
 # Part 2, Step 6.1: Clipped signed-weight Gaussian covariance witness
 
-Proves the conditional Step 6.1 guarantee (`step61_witness_bound`) for any fixed
-traceless symmetric `H` with `‖H‖_F = 1`:
+Proves the conditional Step 6.1 guarantee (`step61_witness_bound`) for `1 ≤ p`,
+`1 ≤ k`, traceless Hermitian `H` with `‖H‖_F² = 1`, and witness parameters
+`1 ≤ t ≤ √p / 16384`, `-1/16 ≤ t · λ_min(H)`, and `2²⁸ p t² ≤ k`:
 1. Properties of the clip `phiClip s = max (-8) (min 8 s)` and exact/upper moments
    of `q(x) = xᵀ H x` under `x ~ stdGauss p` (`𝔼[q] = 0`, `𝔼[q²] = 2`, `𝔼[q⁴] ≤ 60`,
    `𝔼[q φ(q)] ≥ 17/16`, `𝔼[(q φ(q))²] ≤ 128`).
@@ -19,7 +20,8 @@ traceless symmetric `H` with `‖H‖_F = 1`:
 3. Unified sub-exponential concentration on `rawAtomsMeasure p k` via MGF series and
    `1/4`-net reduction (`exists_quarter_net`, `opNorm_le_two_mul_net`), plus `L²` Chebyshev
    averaging (`chebyshev_rawAtoms_avg`).
-4. Assembly of `step61_witness_bound`: failure probability at most
+4. Assembly of `step61_witness_bound`: under the spectral and sample-size bounds
+   above, failure probability of `GoodWit t H X` is at most
    `6 exp(-25 p) + 40960 / k`.
 -/
 

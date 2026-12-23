@@ -11,7 +11,10 @@ public import OverICARecoveryThreshold.SphereMoments
 Conditioned sphere law `ℙ_cond = ℙ_unif(· | 𝓕)`, the projected unit vectors
 `ŷ = Qᵀ d / ‖Qᵀ d‖₂`, a `1/6`-net `𝒩 ⊂ S^{q-1}` with `|𝒩| ≤ 13^q`, the reduction
 `‖W‖_op ≤ (3/2) max_{v ∈ 𝒩} |vᵀ W v|`, and the weighted matrix concentration bound
-`Pr_cond(‖W‖_op ≥ 1/2) ≤ 2 e^{-q/4}`.
+`weighted_matrix_concentration`: under `2 ≤ q ≤ p`, `1 ≤ n`, orthonormal `Q`,
+measurable `𝓕` with `1 - ℙ_unif(𝓕) ≤ 1/2`, measurable weights `|w| ≤ θ_*` and
+`|w| ≤ g` on `𝓕` with `𝔼_unif[g⁴] ≤ M₄ / c⁴` (`M₄, c > 0`), and
+`n ≤ (θ_*² / √M₄) q c²`, `Pr_cond(‖W‖_op ≥ 1/2) ≤ 2 e^{-q/4}`.
 -/
 
 @[expose] public section
