@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "trace",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "positive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "strict",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "advantage": {
+      "auxiliary": false,
+      "key": "advantage",
+      "note": "Exact score surplus",
+      "ratio": null,
+      "raw": "4/125",
+      "tex": "4/125",
+      "word": null
+    }
+  }
+}
