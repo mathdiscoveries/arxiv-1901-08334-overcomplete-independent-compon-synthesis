@@ -37,7 +37,7 @@ sources:
     location: "arXiv:1901.08334v1 (AISTATS 2019, PMLR 89:2583-2592), Section 2.4.1, Program (13), Figure 1, Theorem 2.1, Appendix D.1.1."
     relationship: background
     author_endorsement: not-contacted
-    note: "Originating paper posing the quadratic recovery conjecture k <= p^2/4 (abstract: k < p^2/4) for Program (13) and proving recovery for k < (2 - eps) p log p under rank-one scoring."
+    note: "Originating paper posing the quadratic recovery conjecture k <= p^2/4 (abstract: k < p^2/4) for Program (13) and proving, for each fixed eps > 0, unique recovery for k < (2 - eps) p log p under rank-one scoring with probability tending to one as p tends to infinity."
   - title: "Near-optimal fitting of ellipsoids to random points"
     authors:
       - "Aaron Potechin"
