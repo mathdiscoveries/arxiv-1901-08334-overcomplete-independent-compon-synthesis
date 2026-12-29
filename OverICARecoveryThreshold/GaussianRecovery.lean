@@ -27,7 +27,8 @@ open MeasureTheory ProbabilityTheory Filter Topology
 
 /-! ## 1. Gaussian tail parameters for `F_G = {d : dᵀ Ĝ d < τ₁(p)}` -/
 
-/-- For `G ∈ GoodGaussObj p` and `p` large enough, bounds `p_τ`, `p_τ'`, and `Pr_cond(|c/c_*| > 5)`. -/
+/-- Bounds the two Gaussian score tails under the dimension and objective conditions below.
+    The conditional tail estimate additionally uses `c_* ≥ 0.9 √(log p)`. -/
 lemma gauss_tail_params {p : ℕ} (hp : 64 ≤ p)
     {G : Matrix (Fin p) (Fin p) ℝ} (hG : GoodGaussObj p G)
     (hp_log : 3200 * Real.sqrt (Real.log (p : ℝ)) ≤ Real.sqrt (p : ℝ))
@@ -187,8 +188,7 @@ lemma gauss_tail_params {p : ℕ} (hp : 64 ≤ p)
 
 /-! ## 2. Conditional bulk slice event and probability bound (Step 4.3) -/
 
-/-- Uniform projection-norm bound on `n` bulk atoms onto an `m`-dimensional top subspace:
-    `Pr_cond(∃ b, 10 m log p / p < ‖P_top d_b‖₂²) ≤ 2 √5 n m / p⁴`. -/
+/-- Controls large projections onto the top span in the conditional bulk sample. -/
 lemma condAtomsMeasure_topProj_tail {p m n : ℕ} (hp : 2 ≤ p) (hm : 1 ≤ m) (hmp : m ≤ p)
     {Dpos : Fin m → Fin p → ℝ} (hdet : IsUnit (gramMat Dpos).det)
     {F : Set (Fin p → ℝ)} (hF : MeasurableSet F)
@@ -388,7 +388,7 @@ private lemma eventually_gaussSliceParams_raw {ε : ℝ} (hε : 0 < ε) :
                 simpa only [one_mul] using le_max_right (1 : ℝ) C)
             (Real.rpow_nonneg (by linarith) _)
         _ = (p : ℝ) ^ a := one_mul _
-  -- Helper: `exp(-c * p) ≤ C * p^(-a)` eventually for `c > 0`, `a ≥ 0`
+  -- For c > 0, a ≥ 0 and K > 0, eventually exp(−cp) ≤ K p^(−a).
   have hexp_poly : ∀ (c a : ℝ) (K : ℝ), 0 < c → 0 ≤ a → 0 < K →
       ∀ᶠ p : ℕ in atTop, Real.exp (-c * (p : ℝ)) ≤ K * (p : ℝ) ^ (-a) := by
     intro c a K hc ha hK
@@ -1703,13 +1703,9 @@ private lemma gauss_bulk_slice_B1 {p q n : ℕ} (hp : 256 ≤ p) (hq2 : 2 ≤ q)
     (ENNReal.ofReal_le_ofReal ?_)
   exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith)) (by norm_num)
 
-/-- **Step 4.3 conditional bulk slice bound:** for fixed `G ∈ GoodGaussObj p`, fixed top
-    set `Dpos` with `1 ≤ m ≤ p^{1 - γ₁/2}` and `‖D_+ D_+ᵀ - I_m‖_op ≤ 1/4`, fixed `Stop`
-    with `0 ≤ dᵀ Stop d ≤ (4/3) c_* ‖P_top d‖₂²`, and `c_* ∈ [0.9 √(log p), 4 √(log p)]`,
-    there is a measurable event `GoodBulk` on `Dneg` such that:
-    1. `(condAtomsMeasure p n F_G) GoodBulkᶜ ≤ ENNReal.ofReal (ε / 4)`, and
-    2. For every `Dneg ∈ GoodBulk`: every `Dneg b ∈ unitSphere p`, `‖P_top (Dneg b)‖₂² < 1`,
-       `G_ŷ` is invertible, and `(gaussRbulk (normG G) Stop cStar Dpos Q Dneg).PosDef`. -/
+/-- Step 4.3 combines the conditional estimates under `GaussSliceParams p ε` and the
+    dimension, objective, Gram, score and slack bounds below. On the resulting measurable
+    event the projected squared Gram matrix is invertible and `λ_min(R_bulk) ≥ 1/4`. -/
 theorem gauss_bulk_slice_bound {p m q n : ℕ} {ε : ℝ} (hP : GaussSliceParams p ε)
     (hm : 1 ≤ m) (hm_hi : (m : ℝ) ≤ (p : ℝ) ^ (1 - gaussGamma / 2))
     (hmq : m + q = p) (hqn : q ≤ n)
@@ -1779,7 +1775,7 @@ theorem gauss_bulk_slice_bound {p m q n : ℕ} {ε : ℝ} (hP : GaussSliceParams
   have hw_meas : Measurable w := (hc_cont.measurable.max measurable_const).div_const cStar
   have hproj_meas : Measurable (projUnit Q) :=
     (sphereMeasure_proj_unitNormalize_mp hq1 hqp hQTQ).measurable
-  -- Define the 9 concrete bad events (all measurable!)
+  -- Define the ten measurable bad events B0 through B9.
   let B0 : Set (Fin n → Fin p → ℝ) := {Dneg | ¬ ∀ b : Fin n, Dneg b ∈ unitSphere p}
   let B1 : Set (Fin n → Fin p → ℝ) := {Dneg | (1 / 2 : ℝ) ≤ opNorm (weightedW Q w F Dneg)}
   let B2 : Set (Fin n → Fin p → ℝ) :=
@@ -2091,17 +2087,7 @@ theorem gauss_bulk_slice_bound {p m q n : ℕ} {ε : ℝ} (hP : GaussSliceParams
           (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt
             (mul_le_mul_of_nonneg_right (hq_lo34.trans hnR) hlog_pos.le)) (by norm_num)))))
         (Real.exp_nonneg _) (by positivity)
-    -- Sum all 10 bounds! Note B6 appears once in `hμ6` and once inside `hμ7`, wait `hP.hprob_slice` has
-    -- `2 √5 nHi² / p⁴` ONCE (not twice!) — actually B6 is ALREADY a subset of B7? No, B7's proof uses B6!
-    -- Wait: B6 is already subsumed if we don't double-count, OR we can just observe `hμ6` + `hμ7` has `2 * (2 √5 nHi² / p⁴)`!
-    -- Wait: let's check `hP.hprob_slice` — it only had ONE `2 √5 nHi² / p⁴`, so let's instead bound `B6 ∪ B7` directly in ONE shot (or check `B6 ⊆ PairBad` inside `gramSq_row_l2_tail`)!
-    -- Even better: `hμ6` is `≤ 6 * δ0` (tiny!) and we have `hP.hprob_slice` — wait we can't exceed `hP.hprob_slice` without changing it.
-    -- Let's check: in `B7`, if we use `gramSq_row_l2_tail`, its RHS is `B6_bound + n exp(...)`.
-    -- Wait: can we bound `condAtomsMeasure (B6 ∪ B7)` directly using the proof of `gramSq_row_l2_tail`? NO, even easier:
-    -- just put `4 * Real.sqrt 5 * nHi ^ 2 / p ^ 4` in `GaussSliceParams.hprob_slice`!
-    -- Wait we are WRITING `GaussSliceParams` right now! Let's check — in `eventually_gaussSliceParams` we had `ht_pair : 2 √5 nHi² / p⁴ ≤ 6 δ0`, and `δ0 ≤ ε / 10^10` so `2 * 6 δ0 = 12 δ0` fits with `10^8` headroom!
-    -- Wait let's just add a second `2 * Real.sqrt 5 * nHi ^ 2 / (p : ℝ) ^ 4` to `hprob_slice`? Even cleaner: write `4 * Real.sqrt 5 * nHi ^ 2 / (p : ℝ) ^ 4` in `hprob_slice`!
-    -- Wait: let's finish Part 1 assuming `4 * Real.sqrt 5` in `hprob_slice` (we'll update the field right below before saving)!
+    -- The pair bounds in B6 and B7 together contribute 4√5 nHi²/p⁴ to hprob_slice.
     have hsum_le : condAtomsMeasure p n F BadAll ≤
         condAtomsMeasure p n F B0 + condAtomsMeasure p n F B1 + condAtomsMeasure p n F B2 +
         condAtomsMeasure p n F B3 + condAtomsMeasure p n F B4 + condAtomsMeasure p n F B5 +
@@ -2195,9 +2181,10 @@ theorem gauss_bulk_slice_bound {p m q n : ℕ} {ε : ℝ} (hP : GaussSliceParams
 
 /-! ## 3. Explicit measurable dual certificate `gaussDualCert` -/
 
-/-- Explicit measurable dual certificate `T(D, G)` for the Gaussian law:
+/-- Measurable dual certificate candidate `T(D, G)` for the Gaussian law:
     a finite sum over `(S : Finset (Fin k))` and `(iStar : Fin k)` with fixed dimensions
-    `m = S.card`, `q = p - S.card`, `n = Sᶜ.card`, selecting the unique active `(S, iStar)`. -/
+    `m = S.card`, `q = p - S.card`, `n = Sᶜ.card`,
+    selecting the active `(S, iStar)` if one exists and returning zero otherwise. -/
 noncomputable def gaussDualCert (p k : ℕ)
     (x : (Fin k → Fin p → ℝ) × (Fin p → Fin p → ℝ)) : Matrix (Fin p) (Fin p) ℝ :=
   let D := x.1
@@ -2802,7 +2789,8 @@ lemma gaussGoodCertJoint_implies {p k : ℕ} (hp : 20 ≤ p)
   rw [hsplit1, hsplit2] at htwo
   exact htwo
 
-/-- For a fixed good `G ∈ GoodGaussObj p` and `k ∈ recoveryRange .gaussian p`, the probability
+/-- Under `GaussSliceParams p ε`, for a fixed good `G ∈ GoodGaussObj p` and
+    `k ∈ recoveryRange .gaussian p`, the probability
     under `atomsMeasure p k` that `D` has good scores (Step 4.1) yet `(D, G) ∉ gaussGoodCertJoint p k`
     is at most `ε / 2`. -/
 lemma atomsMeasure_gauss_fixedG_bad_le {p k : ℕ} {ε : ℝ} (hP : GaussSliceParams p ε)
@@ -3189,9 +3177,10 @@ lemma atomsMeasure_gauss_fixedG_bad_le {p k : ℕ} {ε : ℝ} (hP : GaussSlicePa
         refine ENNReal.ofReal_le_ofReal ?_
         linarith only [hP.hprob_top]
 
-/-- **Section 4 main uniform theorem:** uniformly over `k ∈ recoveryRange .gaussian p`,
+/-- **Section 4 main uniform theorem:** for each `ε > 0` and all sufficiently large `p`,
+    uniformly over `k ∈ recoveryRange .gaussian p`,
     with joint probability at least `1 - ε`, Program (13) uniquely recovers the top atom
-    AND the explicit measurable `gaussDualCert p k (D, G)` is a valid dual certificate. -/
+    and the explicit measurable `gaussDualCert p k (D, G)` is a valid dual certificate. -/
 theorem jointGaussMeasure_recovery_and_cert_uniform :
     ∀ ε : ℝ, 0 < ε → ∃ p₀ : ℕ, ∀ p : ℕ, p₀ ≤ p → ∀ k ∈ recoveryRange .gaussian p,
       jointGaussMeasure p k {x | ¬ (UniquelyRecoversTop x.1 (Matrix.of x.2) ∧

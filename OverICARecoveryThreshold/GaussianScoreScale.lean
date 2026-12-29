@@ -2191,7 +2191,8 @@ theorem jointGaussMeasure_sMax_lower_uniform {α : ℝ} (hα0 : 0 < α) (hα1 : 
     _ = ENNReal.ofReal ε := by
         rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; congr 1; ring
 
-/-- **Step 4.1 summary:** Uniformly over `p < k ≤ c₁ p log p`, with probability `≥ 1 - ε`,
+/-- **Step 4.1 summary:** For each `ε > 0` and all sufficiently large `p`,
+    uniformly over `p < k ≤ c₁ p log p`, with probability `≥ 1 - ε`,
     `GoodGaussObj p G`, `c_{i*} ∈ [0.9 √(log p), 4 √(log p)]`, and all standardized scores
     `c_i = d_iᵀ Ĝ d_i` are pairwise distinct. -/
 theorem jointGaussMeasure_step41_uniform :

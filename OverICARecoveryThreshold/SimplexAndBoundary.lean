@@ -18,11 +18,11 @@ public import Mathlib.Topology.Instances.Matrix
 # Linear independence of atoms (C1), finite simplex regime (C4), and `k = p + 1` boundary (C5)
 
 Proves:
-- **C1** (`atoms_linearIndependent_ae`): for `p ≥ 2` and `1 ≤ k ≤ p(p+1)/2`, the
-  rank-one atoms `d_i d_iᵀ` are linearly independent almost surely.
-- **C4** (`finite_simplex_case`, Lemma 2.1): for `p ≥ 2` and `1 ≤ k ≤ p`, almost
-  surely the atoms are affinely independent, `𝒦 = conv{d_i d_iᵀ}`, and
-  `U_a(p, k) = 1` under either objective law.
+- **C1** (`atoms_linearIndependent_ae`): for `p ≥ 2` and `1 ≤ k ≤ p(p+1)/2` independent uniform unit
+  directions, the rank-one atoms `d_i d_iᵀ` are linearly independent almost surely.
+- **C4** (`finite_simplex_case`, Lemma 2.1): for `p ≥ 2` and `1 ≤ k ≤ p` independent uniform
+  unit directions, almost surely the atoms are affinely independent, `𝒦 = conv{d_i d_iᵀ}`, and
+  `U_a(p, k) = 1` under either independent objective law.
 - **C5** (`boundary_k_eq_p_add_one`): for `p ≥ 2` at `k = p + 1`,
   `R_a(p, p + 1) < 1` under either objective law.
 -/
@@ -342,7 +342,7 @@ private lemma spectrahedron_convex {p k : ℕ} (D : Fin k → Fin p → ℝ) :
 private lemma exists_dual_vectors_of_linearIndependent {p k : ℕ} {D : Fin k → Fin p → ℝ}
     (hli : LinearIndependent ℝ D) :
     ∃ v : Fin k → Fin p → ℝ, ∀ i j : Fin k, v j ⬝ᵥ D i = if i = j then 1 else 0 := by
-  -- Use `LinearIndependent.exists_leftInverse` on `Fintype.linearCombination ℝ D`:
+  -- Apply `L.exists_leftInverse_of_injective` to the linear combination map `L`.
   let L : (Fin k → ℝ) →ₗ[ℝ] (Fin p → ℝ) := Fintype.linearCombination ℝ D
   have hker : LinearMap.ker L = ⊥ :=
     LinearMap.ker_eq_bot.mpr (linearIndependent_iff_injective_fintypeLinearCombination.mp hli)

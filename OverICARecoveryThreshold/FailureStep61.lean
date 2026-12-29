@@ -391,8 +391,8 @@ lemma stdGauss_quadForm_phiClip_bounds {p : ℕ} {H : Matrix (Fin p) (Fin p) ℝ
 
 /-! ### 3. Eigenbasis expectation matrix `EM0` -/
 
-/-- 1D double-copy covariance bound for `phiClip`: monotonicity gives sign and
-    1-Lipschitz gives `|𝔼[φ(r + λ Z²) (Z² - 1)]| ≤ 2 |λ|`. -/
+/-- The double-copy argument uses monotonicity for the sign when `λ ≥ 0`
+    and the Lipschitz bound for the magnitude for all `λ`. -/
 lemma gaussianReal_phiClip_cov_bounds (r lam : ℝ) :
     (0 ≤ lam →
       0 ≤ ∫ u : ℝ, phiClip (r + lam * u ^ 2) * (u ^ 2 - 1) ∂(gaussianReal 0 1)) ∧

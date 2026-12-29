@@ -8,9 +8,9 @@ public import OverICARecoveryThreshold.GaussianSphere
 /-!
 # Exact `p = 5`, `k = 6` finite-dimensional illustration (C15)
 
-Proves `example_p5_k6`: at `p = 5`, `k = 6 < 25/4`, with `d_i = e_i` (`i < 5`),
+Proves `example_p5_k6`: at `p = 5`, `k = 6 < 25/4`, with `d_i = e_i` (`1 ≤ i ≤ 5`),
 `d_6 = j / √5`, `u = (-1, -1, -1, 1, 1)ᵀ / √5`, `G = u uᵀ`, and
-`B = (6 I_5 - j jᵀ) / 25`, the six atoms are linearly independent, `B ∈ 𝒦`,
+`B = (6 I_5 - j jᵀ) / 25`, the six matrices `d_i d_iᵀ` are linearly independent, `B ∈ 𝒦`,
 `B ≻ 0`, `⟨G, B⟩ = 29/125 > 1/5 = s_max`, and Program (13) does not recover
 an atom.
 -/
@@ -180,8 +180,9 @@ private lemma exAtoms_sMax : sMax exAtoms (rankOneMat exU) = 1 / 5 := by
     simpa using h0
 
 /-- **C15** (Exact finite-dimensional illustration). At `p = 5`, `k = 6 < 25/4`, with
-    `d_i = e_i` (`i ≤ 5`), `d_6 = j/√5`, `u = (-1,-1,-1,1,1)ᵀ/√5` and `G = uuᵀ`: the atoms and `u`
-    are unit vectors, the six atoms are linearly independent, `B = (6 I₅ - j jᵀ)/25` satisfies
+    `d_i = e_i` (`1 ≤ i ≤ 5`), `d_6 = j/√5`, `u = (-1,-1,-1,1,1)ᵀ/√5` and `G = uuᵀ`,
+    the six directions and `u` are unit vectors, the six matrices `d_i d_iᵀ` are linearly independent,
+    `B = (6 I₅ - j jᵀ)/25` satisfies
     `B ∈ 𝒦` and `B ≻ 0`, `⟨G, B⟩ = 29/125 > 1/5 = max_i d_iᵀ G d_i`, and hence Program (13) does
     not recover an atom. -/
 theorem example_p5_k6 :

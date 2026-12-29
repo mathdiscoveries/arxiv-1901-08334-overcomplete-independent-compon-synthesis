@@ -8,10 +8,11 @@ public import OverICARecoveryThreshold.GramSquaredCore
 /-!
 # Lemma 3.3 Part (1): Operator-norm concentration of `E = G_ŷ - M`
 
-Proves the fourth-moment trace bound `𝔼_cond[tr(Ẽ⁴)] ≤ 256 n⁴ / q⁶ + 512 n³ / q⁴ + 60000 n² / q⁴`
-and the rank-2 bias bound `‖E - Ẽ‖_op ≤ 4 √n ‖u‖₂ + n ‖T̄‖_F²`, yielding
-`Pr_cond(‖E‖_op > 2 p^{-1/8}) ≤ p^{-1/2} + C (log p)⁶ / √p` for `p ≥ 64`, `p/2 ≤ q ≤ p`,
-`q ≤ n ≤ p (log p)²`, and `1 - ℙ(F) ≤ 1/2`.
+For `2 ≤ q ≤ p`, `n ≥ 1`, `QᵀQ = I_q` and measurable `F` of probability at least `1/2`,
+the fourth-moment trace bound is `𝔼_cond[tr(Ẽ⁴)] ≤ 256 n⁴ / q⁶ + 512 n³ / q⁴ + 60000 n² / q⁴`
+and the bias bound is `‖E - Ẽ‖_op ≤ 4 √n ‖u‖₂ + n ‖T̄‖_F²`.
+If also `p ≥ 64`, `p/2 ≤ q`, `q ≤ n ≤ p (log p)²` and `132 (log p)² ≤ p^{5/8}`, then
+`Pr_cond(‖E‖_op > 2 p^{-1/8}) ≤ p^{-1/2} + 2000000 (log p)⁶ / √p`.
 -/
 
 @[expose] public section
@@ -358,7 +359,7 @@ private lemma frobNormSq_tracelessCentered_le_four {p q : ℕ} (hq : 2 ≤ q) (h
 
 /-! ## 2. Bias difference `E - Ẽ` -/
 
-/-- Deterministic rank-2 operator norm bound:
+/-- Deterministic operator norm bound for the bias
     `‖E - Ẽ‖_op ≤ 4 √n ‖u‖₂ + n ‖T̄‖_F²` where `u_i = ⟨T̃_i, T̄⟩`. -/
 lemma opNorm_errE_sub_errETilde_le {p q n : ℕ} (hq : 1 ≤ q) (hn : 1 ≤ n)
     (Q : Matrix (Fin p) (Fin q) ℝ) (F : Set (Fin p → ℝ)) (D : Fin n → Fin p → ℝ) :
@@ -1783,7 +1784,7 @@ lemma integral_trace_errETilde_pow_four_le {p q n : ℕ} (hq : 2 ≤ q) (hqp : q
         ring
 
 /-- **Lemma 3.3(1):** Operator norm bound on `E = G_ŷ - M`:
-    under `p ≥ 64`, `p/2 ≤ q ≤ p`, `q ≤ n ≤ p (log p)²`, `1 - ℙ(F) ≤ 1/2`, and
+    for `QᵀQ = I_q`, measurable `F`, `p ≥ 64`, `p/2 ≤ q ≤ p`, `q ≤ n ≤ p (log p)²`, `1 - ℙ(F) ≤ 1/2`, and
     `132 (log p)² ≤ p^{5/8}`,
     `Pr_cond(2 p^{-1/8} < ‖E‖_op) ≤ p^{-1/2} + 2000000 (log p)⁶ / √p`. -/
 theorem gramSq_errE_opNorm_tail {p q n : ℕ} (hp : 64 ≤ p) (hq_lo : (p : ℝ) / 2 ≤ (q : ℝ))

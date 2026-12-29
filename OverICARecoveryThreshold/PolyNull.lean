@@ -19,8 +19,9 @@ Measure plumbing shared by C1, C4 and C5:
   product measure on `σ → ℝ`, any finite index type `σ`.
 - `ae_eval_ne_zero`: a measure-preserving map to that Gaussian product turns a nonzero
   polynomial into an almost-sure non-vanishing statement.
-- `flatAG`, `flatAR`: the coordinate flattenings of (atoms, Gaussian matrix) and
-  (atoms, Gaussian vector), both measure-preserving onto i.i.d. Gaussian coordinates.
+- `flatAG` and `flatAR` flatten independent standard Gaussian vectors before normalization
+  together with an independent matrix or vector of i.i.d. standard Gaussian entries.
+  Both maps preserve the product standard Gaussian law.
 - `IsOpenPosMeasure` instances for `gaussianReal 0 1`, `stdGauss`, `gaussMatMeasure`.
 -/
 

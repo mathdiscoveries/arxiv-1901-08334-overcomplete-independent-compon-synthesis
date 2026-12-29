@@ -134,7 +134,7 @@ lemma modelMInv_quadForm_eq {p k : ℕ} (hp : 2 ≤ p) (hk : 1 ≤ k) (z : Fin k
   field_simp [hp_ne, hp1_ne, hpk1_ne]
 
 /-- Operator-norm bound `‖(gramSqMat D)⁻¹ - modelMInv p k‖_op ≤ 8 ‖errE D‖_op` when
-    `‖errE D‖_op ≤ 1/4`. -/
+    `p ≥ 2`, `k ≥ 1` and `‖errE D‖_op ≤ 1/4`. -/
 lemma gramSqMat_inv_sub_modelMInv_opNorm {p k : ℕ} (hp : 2 ≤ p) (hk : 1 ≤ k)
     {D : Fin k → Fin p → ℝ} (hE : opNorm (errE D) ≤ 1 / 4) :
     opNorm ((gramSqMat D)⁻¹ - modelMInv p k) ≤ 8 * opNorm (errE D) := by

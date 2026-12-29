@@ -11,7 +11,8 @@ public import OverICARecoveryThreshold.BulkBridge
 Provides:
 1. Deterministic matrix algebra for `gramSqMat y`, `modelM q n`, `modelMInv q n`, and `errE y`,
    plus `opNorm_mul_le`, `opNorm_pow_four_le_trace`, and `gramSqMat_inv_bound`.
-2. General 1D bounded Bernstein inequality `pi_bounded_bernstein` on `Measure.pi` via `e^u ≤ 1+u+u²`.
+2. The one-dimensional bounded Bernstein inequality `pi_bounded_bernstein` on `Measure.pi`
+   uses `e^u ≤ 1+u+u²` for `u ≤ 1`.
 3. Coordinate-splitting `piDropCoordEquiv` for conditioning on a single atom `D i`.
 4. Lemma 3.3 Parts (2), (3), and (4) under `condAtomsMeasure p n F`.
 -/
@@ -37,12 +38,12 @@ def allOnesMat (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
 noncomputable def modelM (q n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
   (1 - 1 / (q : ℝ)) • (1 : Matrix (Fin n) (Fin n) ℝ) + (1 / (q : ℝ)) • allOnesMat n
 
-/-- Explicit inverse `M⁻¹ = (q/(q-1)) (I_n - (1/(q + n - 1)) 1 1ᵀ)`. -/
+/-- For `q ≥ 2` the explicit inverse is `M⁻¹ = (q/(q-1)) (I_n - (1/(q + n - 1)) 1 1ᵀ)`. -/
 noncomputable def modelMInv (q n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
   ((q : ℝ) / ((q : ℝ) - 1)) •
     ((1 : Matrix (Fin n) (Fin n) ℝ) - (1 / ((q : ℝ) + (n : ℝ) - 1)) • allOnesMat n)
 
-/-- Off-diagonal Gram-squared fluctuation `E = G_y - M`. -/
+/-- Gram-squared fluctuation `E = G_y - M`, with zero diagonal for unit rows. -/
 noncomputable def errE {q n : ℕ} (y : Fin n → Fin q → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   gramSqMat y - modelM q n
 
@@ -184,7 +185,7 @@ lemma opNorm_modelMInv_le {q n : ℕ} (hq : 2 ≤ q) (hn : 1 ≤ n) :
   have hnn : 0 ≤ euclidNorm w := euclidNorm_nonneg w
   nlinarith
 
-/-- If `‖E‖_op ≤ 1/4`, then `G_y = M + E` is invertible and `‖G_y⁻¹‖_op ≤ 4`. -/
+/-- For `q ≥ 2` and `n ≥ 1`, if `‖E‖_op ≤ 1/4`, then `G_y = M + E` is invertible and `‖G_y⁻¹‖_op ≤ 4`. -/
 lemma gramSqMat_inv_bound {q n : ℕ} (hq : 2 ≤ q) (hn : 1 ≤ n)
     {y : Fin n → Fin q → ℝ} (hE : opNorm (errE y) ≤ 1 / 4) :
     IsUnit (gramSqMat y).det ∧
@@ -322,9 +323,7 @@ lemma exp_le_one_add_add_sq {u : ℝ} (hu : u ≤ 1) :
     rw [abs_of_pos hneg] at hsub
     nlinarith [sq_nonneg u]
 
-/-- One-sided Bernstein inequality for i.i.d. upper-bounded variables on `Measure.pi`:
-    if `X x - m ≤ B` a.e. (`m = ∫ X dν`), `|X x| ≤ M_bd`, and `∫ (X - m)² dν ≤ v2`, then
-    `Pr(∑_{j=1}^n (X_j - m) ≥ t) ≤ exp(-min(t² / (4 n v2), t / (2 B)))`. -/
+/-- One-sided Bernstein inequality using a pointwise upper bound on the centered summands. -/
 theorem pi_bounded_bernstein {α : Type*} [MeasurableSpace α] {ν : Measure α}
     [IsProbabilityMeasure ν] {n : ℕ} (hn : 1 ≤ n)
     {X : α → ℝ} (hX_meas : Measurable X) {Mbd B v2 t : ℝ}
@@ -429,8 +428,7 @@ lemma piDropCoordEquiv_measurePreserving {α : Type*} [MeasurableSpace α]
 
 /-! ## 4. Lemma 3.3 Parts (4), (2), and (3) under `condAtomsMeasure` -/
 
-/-- **Lemma 3.3(4):** Sample covariance upper bound
-    `Pr_cond(‖∑_j ŷ_j ŷ_jᵀ‖_op > 32 n / q) ≤ exp(-0.7 q)` when `q ≤ n` and `p_τ ≤ 1/2`. -/
+/-- **Lemma 3.3(4)** controls the sample covariance under `condAtomsMeasure p n F`. -/
 theorem gramSq_sample_cov_tail {p q n : ℕ} (hq : 1 ≤ q) (hqp : q ≤ p) (hqn : q ≤ n)
     {Q : Matrix (Fin p) (Fin q) ℝ} (hQ : Qᵀ * Q = 1)
     {F : Set (Fin p → ℝ)} (hF : MeasurableSet F)
@@ -553,8 +551,7 @@ theorem gramSq_sample_cov_tail {p q n : ℕ} (hq : 1 ≤ q) (hqp : q ≤ p) (hqn
                 mul_le_mul_of_nonneg_right hN (Real.exp_nonneg _)
             _ = Real.exp (-0.7 * (q : ℝ)) := by rw [← Real.exp_add]; congr 1; ring
 
-/-- **Lemma 3.3(2):** Pairwise inner-product bound under `condAtomsMeasure p n F`:
-    `Pr_cond(∃ i ≠ j, 10 log p < q (ŷ_i · ŷ_j)²) ≤ 2 √5 n² / p⁴`. -/
+/-- **Lemma 3.3(2)** controls pairwise inner products under `condAtomsMeasure p n F`. -/
 theorem gramSq_pairwise_tail {p q n : ℕ} (hp : 2 ≤ p) (hq : 1 ≤ q) (hqp : q ≤ p)
     {Q : Matrix (Fin p) (Fin q) ℝ} (hQ : Qᵀ * Q = 1)
     {F : Set (Fin p → ℝ)} (hF : MeasurableSet F)
@@ -684,9 +681,7 @@ theorem gramSq_pairwise_tail {p q n : ℕ} (hp : 2 ≤ p) (hq : 1 ≤ q) (hqp : 
             ← ENNReal.ofReal_mul (by positivity)]
           congr 1; ring
 
-/-- **Lemma 3.3(3):** Row `ℓ₂`-norm bound on `E = G_ŷ - M` under `condAtomsMeasure p n F`:
-    for `p ≥ 64`, `2 ≤ q ≤ p`, `2 ≤ n`, `1 - ℙ(F) ≤ 1/2`,
-    `Pr_cond(∃ i, 16 n / q² < ‖E_{i,·}‖₂²) ≤ 2 √5 n² / p⁴ + n exp(-min(0.25 n, 3 n / (50 (log p)²)))`. -/
+/-- **Lemma 3.3(3)** controls the row norms of `E = G_ŷ - M` under `condAtomsMeasure p n F`. -/
 theorem gramSq_row_l2_tail {p q n : ℕ} (hp : 64 ≤ p) (hq : 2 ≤ q) (hqp : q ≤ p) (hn : 2 ≤ n)
     {Q : Matrix (Fin p) (Fin q) ℝ} (hQ : Qᵀ * Q = 1)
     {F : Set (Fin p → ℝ)} (hF : MeasurableSet F)
@@ -817,7 +812,7 @@ theorem gramSq_row_l2_tail {p q n : ℕ} (hp : 64 ≤ p) (hq : 2 ≤ q) (hqp : q
                 (fun _ _ => le_rfl) (fun _ => sq_nonneg _) hW2_int_u
           _ ≤ 2 * 60 := mul_le_mul_of_nonneg_left hEW2_u (by norm_num)
           _ = 120 := by norm_num
-      -- Second moment of centered `q (v·ŷ)² - 1` under `sphereMeasure` is `2 q / (q+2) ≤ 2`
+      -- Second moment of centered `q (v·ŷ)² - 1` under `sphereMeasure` is at most `2 q / (q+2) ≤ 2`
       have hEW_c : (∫ d, W v d ∂(condSphereMeasure p F)) ≤ 4 := by
         have hEW_u : (∫ d, W v d ∂(sphereMeasure p)) ≤ 2 := by
           have hq2_int : Integrable (fun d => ((v ⬝ᵥ projUnit Q d) ^ 2 - 1 / (q : ℝ)) ^ 2) (sphereMeasure p) :=

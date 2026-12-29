@@ -1521,8 +1521,9 @@ private lemma rankOne_bulk_slice_det_delta {p m q n : ℕ} {ε δ0 : ℝ} (hP : 
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hnq (by norm_num)) (by positivity)))
     (by positivity) (by positivity)
 
-/-- Deterministic part of `rankOne_bulk_slice_bound`: given all 10 slice inequalities on `Dneg`,
-    proves `G_ŷ * G_ŷ⁻¹ = 1`, `1/4 ≤ λ_min(R_bulk)`, and `|û_⊥ᵀ R_bulk û_⊥ - 1| ≤ δ₀ / 10`. -/
+/-- Deterministic part of `rankOne_bulk_slice_bound`. Given the two membership conditions
+    and nine numerical bounds on `Dneg`, this step proves
+    `G_ŷ * G_ŷ⁻¹ = 1`, `1/4 ≤ λ_min(R_bulk)`, and `|û_⊥ᵀ R_bulk û_⊥ - 1| ≤ δ₀ / 10`. -/
 private lemma rankOne_bulk_slice_det {p m q n : ℕ} {ε δ0 : ℝ} (hP : RankOneSliceParams p ε δ0)
     (hm : 1 ≤ m) (hm_hi : (m : ℝ) ≤ (p : ℝ) ^ (1 - rankOneGamma / 2))
     (hmq : m + q = p) (hqn : q ≤ n)
@@ -2051,9 +2052,10 @@ private lemma rankOne_bulk_slice_B10 {p q n : ℕ} {δ0 : ℝ}
       ≤ (20000000 / (p : ℝ)) / δ0 ^ 2 := div_le_div_of_nonneg_right hnum (sq_nonneg δ0)
     _ = 20000000 / (δ0 ^ 2 * (p : ℝ)) := by rw [div_div, mul_comm]
 
-/-- **Step 5.3 conditional bulk slice bound:** uniformly over `u ∈ S^{p-1}` and good `Dpos`,
-    `GoodBulk` has conditional failure probability `≤ ε / 4` and yields BOTH `1/4 ≤ λ_min(R_bulk)`
-    AND `|û_⊥ᵀ R_bulk û_⊥ - 1| ≤ δ₀ / 10`. -/
+/-- **Step 5.3 conditional bulk slice bound.** Under `RankOneSliceParams p ε δ0`,
+    `m + q = p`, `q ≤ n ≤ 10⁻⁵ p (log p)²` and the top-size, Gram, score and slack bounds
+    below, uniformly in unit `u`, the conditional failure probability is at most `ε / 4`.
+    On `GoodBulk`, `1/4 ≤ λ_min(R_bulk)` and `|û_⊥ᵀ R_bulk û_⊥ - 1| ≤ δ₀ / 10`. -/
 theorem rankOne_bulk_slice_bound {p m q n : ℕ} {ε δ0 : ℝ} (hP : RankOneSliceParams p ε δ0)
     (hm : 1 ≤ m) (hm_hi : (m : ℝ) ≤ (p : ℝ) ^ (1 - rankOneGamma / 2))
     (hmq : m + q = p) (hqn : q ≤ n)
@@ -2494,9 +2496,9 @@ theorem rankOne_bulk_slice_bound {p m q n : ℕ} {ε δ0 : ℝ} (hP : RankOneSli
 
 /-! ## 4. Explicit measurable dual certificate `rankOneDualCert` and joint event -/
 
-/-- Explicit measurable dual certificate `T(D, u)` for the rank-one law:
+/-- Measurable dual certificate candidate `T(D, u)` for the rank-one law:
     a finite sum over `(S : Finset (Fin k))` and `(iStar : Fin k)` with fixed dimensions
-    selecting the unique active `(S, iStar)`. -/
+    selecting the active `(S, iStar)` if one exists and returning zero otherwise. -/
 noncomputable def rankOneDualCert (p k : ℕ)
     (x : (Fin k → Fin p → ℝ) × (Fin p → ℝ)) : Matrix (Fin p) (Fin p) ℝ :=
   let D := x.1
@@ -3022,7 +3024,8 @@ lemma rankOneGoodCertJoint_implies {p k : ℕ} {δ0 : ℝ} (hp : 20 ≤ p)
 
 /-! ## 5. Uniform joint theorem for Section 5 → C3 (.rankOne), C10 (.rankOne), C12 -/
 
-/-- For fixed `u ∈ S^{p-1}` and `k ∈ recoveryRange .rankOne p`, the `atomsMeasure p k`
+/-- Under `RankOneSliceParams p ε δ0`, for fixed `u ∈ S^{p-1}` and `k ∈ recoveryRange .rankOne p`,
+    the `atomsMeasure p k`
     measure of `{D | (D, u) ∉ rankOneGoodCertJoint p k δ0} ∩ GoodScoreU` is at most `ε / 2`. -/
 lemma atomsMeasure_rankOne_fixedU_bad_le {p k : ℕ} {ε δ0 : ℝ} (hP : RankOneSliceParams p ε δ0)
     (hk : k ∈ recoveryRange .rankOne p) {u : Fin p → ℝ} (hu : u ∈ unitSphere p) :
@@ -3443,9 +3446,10 @@ lemma atomsMeasure_rankOne_fixedU_bad_le {p k : ℕ} {ε δ0 : ℝ} (hP : RankOn
             linarith)]
     _ ≤ ENNReal.ofReal (ε / 2) := ENNReal.ofReal_le_ofReal (by linarith only [hP.hprob_top])
 
-/-- **Section 5 + Lemma 5.1 main uniform theorem:** uniformly over `k ∈ recoveryRange .rankOne p`,
+/-- **Section 5 + Lemma 5.1 main uniform theorem.** For each `ε > 0` and `δ0 > 0`,
+    for all sufficiently large `p` and uniformly over `k ∈ recoveryRange .rankOne p`,
     with probability at least `1 - ε`, Program (13) uniquely recovers the top atom, the explicit
-    measurable `rankOneDualCert p k (D, u)` is a valid dual certificate, AND
+    measurable `rankOneDualCert p k (D, u)` is a valid dual certificate, and
     `|uᵀ T u| ≤ δ0 * (log p / p)`. -/
 theorem jointRankOneMeasure_recovery_and_cert_uniform :
     ∀ ε δ0 : ℝ, 0 < ε → 0 < δ0 → ∃ p₀ : ℕ, ∀ p : ℕ, p₀ ≤ p → ∀ k ∈ recoveryRange .rankOne p,

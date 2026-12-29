@@ -8,14 +8,14 @@ public import OverICARecoveryThreshold.GaussianScoreScale
 public import OverICARecoveryThreshold.TopGramConcentration
 
 /-!
-# Section 4 (Step 4.3): Gaussian bulk fit `R_bulk` and conditional slice bound
+# Section 4 (Step 4.3) Gaussian bulk fit `R_bulk`
 
-For any fixed good Gaussian objective `G ∈ GoodGaussObj p` and any fixed good top set
-`(S, D_+)`, constructs the fitted bulk matrix `R_bulk` and proves:
-1. Exact bulk-gap interpolation `gauss_Rbulk_fit`.
-2. Deterministic `PosDef` criterion `gauss_Rbulk_posDef_det`.
-3. Uniform conditional slice probability bound `gauss_bulk_slice_bound` under
-   `condAtomsMeasure p n F_G`, combining Lemma 3.3, Lemma 3.4, Lemma 3.5, and Step 4.3(1)–(4).
+This module constructs the fitted bulk matrix `R_bulk` and supplies the following
+ingredients for the conditional slice bound.
+1. Exact bulk-gap interpolation `gaussRbulk_fit`.
+2. Deterministic `PosDef` criterion `gaussRbulk_posDef_det`.
+3. Conditional mean and bias estimates used in `GaussianRecovery.lean` for
+   `gauss_bulk_slice_bound` under its dimension, slice, score and slack hypotheses.
 -/
 
 @[expose] public section
@@ -52,7 +52,7 @@ noncomputable def gaussBulkF {p m n : ℕ} (Ghat Stop : Matrix (Fin p) (Fin p) �
       (Dneg b ⬝ᵥ Stop.mulVec (Dneg b)) / cStar) /
     (1 - euclidNormSq ((topProjMat Dpos).mulVec (Dneg b)))) - 1
 
-/-- Residual `η_b = f_b - (-c_b / c_*)`. -/
+/-- Residual `η_b = f_b + c_b / c_*` when `c_* ≠ 0` and `‖P_top d_b‖₂² ≠ 1`. -/
 noncomputable def gaussBulkEta {p m n : ℕ} (Ghat Stop : Matrix (Fin p) (Fin p) ℝ) (cStar : ℝ)
     (Dpos : Fin m → Fin p → ℝ) (Dneg : Fin n → Fin p → ℝ) (b : Fin n) : ℝ :=
   (1 - (Dneg b ⬝ᵥ Ghat.mulVec (Dneg b)) / cStar) *
@@ -87,9 +87,8 @@ lemma gaussRbulk_isHermitian {p m q n : ℕ} (Ghat Stop : Matrix (Fin p) (Fin p)
   unfold gaussRbulk
   exact (Matrix.isHermitian_one.smul (IsSelfAdjoint.all _)).add (weighted_sum_rankOne_isHermitian _ _)
 
-/-- Exact bulk interpolation for `gaussRbulk`: whenever `G_ŷ` is invertible, `m + q = p`,
-    `Q = orthComplementCols p q (perpProjMat Dpos)`, `d_b ∈ S^{p-1}`, and `‖P_top d_b‖₂² < 1`,
-    `(Qᵀ d_b)ᵀ (c_* R_bulk) (Qᵀ d_b) = c_* - d_bᵀ Ĝ d_b - d_bᵀ S_top d_b`. -/
+/-- Exact interpolation of the bulk score gaps after subtracting the top slack.
+    This supplies the bulk equations for the two-stage construction. -/
 lemma gaussRbulk_fit {p m q n : ℕ} (hq : 1 ≤ q) (hmq : m + q = p)
     (Ghat Stop : Matrix (Fin p) (Fin p) ℝ) {cStar : ℝ} (hcStar : 0 < cStar)
     (Dpos : Fin m → Fin p → ℝ) (hdet : IsUnit (gramMat Dpos).det)

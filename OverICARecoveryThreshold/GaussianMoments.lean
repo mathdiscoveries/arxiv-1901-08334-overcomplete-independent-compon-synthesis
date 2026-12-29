@@ -22,7 +22,7 @@ open scoped BigOperators Matrix
 open MeasureTheory ProbabilityTheory
 
 
-/-! ## 1. Independent Coordinate Moment Helpers and Lemma 3.1 + C1 -/
+/-! ## 1. Independent coordinate moments, normalized quadratic forms and averaging -/
 
 /-- For any two distinct coordinates `r ≠ s` under `stdGauss p`, `𝔼[f(g r) * h(g s)] = 𝔼[f] * 𝔼[h]`. -/
 lemma stdGauss_mul_coord_integral {p : ℕ} {r s : Fin p} (hrs : r ≠ s)
@@ -150,8 +150,8 @@ lemma stdGauss_integrable_prod_coord_pows {p : ℕ} (r s : Fin p) (a b : ℕ) :
   rw [hr, hs] at hsq
   exact hsq
 
-/-- 1D centered chi-squared `x² - 1` moments under `𝒩(0, 1)`: mean `0`, variance `2`,
-    fourth moment `60`, and integrability of powers `1, 2, 3, 4`. -/
+/-- Centered chi-square moments for the Gaussian quadratic form expansion.
+    Integrability of powers is separate in `integrable_gaussianReal_chiSq_centered_pow`. -/
 lemma gaussianReal_chiSq_centered_moments :
     (∫ x : ℝ, (x ^ 2 - 1) ∂(gaussianReal 0 1)) = 0 ∧
     (∫ x : ℝ, (x ^ 2 - 1) ^ 2 ∂(gaussianReal 0 1)) = 2 ∧
@@ -428,11 +428,8 @@ lemma stdGauss_quad_chiSq_centered_integral {p : ℕ} (a b c d : Fin p) :
         have hz4 : z ^ 4 = (g d ^ 2 - 1) ^ 4 := hpow4 _
         linarith
 
-/-- **Lemma 3.1 (Exact First Two Moments and Universal Fourth-Moment Bound):**
-    For `p ≥ 2`, non-scalar `G`, `Ghat := normG G`, and `c(d) := dᵀ Ĝ d`:
-    1. `𝔼[c] = 0`,
-    2. `𝔼[c²] = 1`,
-    3. `𝔼[c⁴] ≤ 15 p (p + 2) / ((p + 4) (p + 6)) < 15`. -/
+/-- For `p ≥ 2` and nonscalar `G_sym`, the normalized spherical quadratic form
+    has mean zero, second moment one and fourth moment strictly below 15. -/
 theorem normG_quadForm_moments {p : ℕ} (hp : 2 ≤ p)
     {G : Matrix (Fin p) (Fin p) ℝ} (hG : NonScalarSym G) :
     let Ghat := normG G
@@ -774,10 +771,7 @@ theorem normG_quadForm_moments {p : ℕ} (hp : 2 ≤ p)
     exact lt_of_mul_lt_mul_left (lt_of_le_of_lt hle hlt) (le_of_lt hpos)
   exact ⟨hmean, hsecond, hfourth⟩
 
-/-- **C1 (Normalization moments and Program (13) invariance):**
-    For `p ≥ 2`, `k ≥ 1`, and any non-scalar symmetric objective `G`, the normalized quadratic form
-    `dᵀ Ĝ d` has mean `0` and second moment `1` under `d ~ Unif(S^{p-1})`, replacing `G` by `Ĝ`
-    leaves atom recovery unchanged, and recovery fails iff some `B ∈ 𝒦` strictly beats every atom. -/
+/-- Chebyshev bound for averaging a bounded observable over independent sphere samples. -/
 
 lemma chebyshev_atoms_avg {p k : ℕ} (hk : 0 < k)
     {X : (Fin p → ℝ) → ℝ} (hX_meas : Measurable X) {M : ℝ} (hM : 0 ≤ M)
@@ -931,9 +925,7 @@ lemma chebyshev_atoms_avg {p k : ℕ} (hk : 0 < k)
         (ENNReal.ofReal_toReal (measure_ne_top _ _)).symm
     _ ≤ ENNReal.ofReal (v / (ε ^ 2 * (k : ℝ))) := ENNReal.ofReal_le_ofReal htoReal
 
-/-- **Lemma 3.2, Part 2 (Empirical Covariance Concentration):**
-    With probability at least `1 - 68000 / k`, `|c̄| ≤ 0.005` and
-    `Cov̂(w(c), c) = (1/k) ∑ (w_i - w̄) c_i ≥ 0.020`. -/
+/-- Integral Cauchy–Schwarz for products under `sphereMeasure`. -/
 
 lemma integral_abs_mul_le_sqrt_mul_sqrt {p : ℕ} {X Y : (Fin p → ℝ) → ℝ}
     (hX2 : Integrable (fun d => (X d) ^ 2) (sphereMeasure p))
@@ -1121,8 +1113,7 @@ lemma normG_of_measurable (p : ℕ) :
   exact ((sigmaG_of_continuous p).measurable.inv).mul
     (hsym.sub ((htr.div_const (p : ℝ)).mul continuous_const)).measurable
 
-/-- Reusable measurability lemma for the witness-strict joint good set over any measurable
-    matrix-valued map `Gfun : β → (Fin p → Fin p → ℝ)`. -/
+/-- Push a measurable map through the second factor of a product of s-finite measures. -/
 
 
 lemma measure_prod_map_right {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β]
@@ -1246,8 +1237,7 @@ lemma gaussMatMeasure_integrate_row {p : ℕ} (a : Fin p)
         ∫ g : Fin (n + 1) → ℝ, F (e.symm (g, y)) ∂(stdGauss (n + 1)))]
     simp [Measure.real, measure_univ]
 
-/-- For any fixed `u : Fin p → ℝ`, `u ⬝ᵥ g` under `g ~ stdGauss p` has second moment `‖u‖₂²`,
-    fourth moment `3 ‖u‖₂⁴`, and exponential MGF `exp((1/4) (u ⬝ᵥ g)²)` = `√2` when `‖u‖₂ = 1`. -/
+/-- Second and fourth moments of a fixed linear functional of a standard Gaussian vector. -/
 lemma stdGauss_dotProduct_moments {p : ℕ} (u : Fin p → ℝ) :
     (∫ g : Fin p → ℝ, (u ⬝ᵥ g) ^ 2 ∂(stdGauss p)) = euclidNormSq u ∧
     (∫ g : Fin p → ℝ, (u ⬝ᵥ g) ^ 4 ∂(stdGauss p)) = 3 * (euclidNormSq u) ^ 2 := by

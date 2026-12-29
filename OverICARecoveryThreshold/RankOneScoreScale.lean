@@ -15,7 +15,7 @@ sharp upper bound on `p * sMax D (u uᵀ)` needed for Lemma 5.1 and **C14**:
    orthogonally invariant measurable event `E(D, u)`, `jointRankOneMeasure p k E` equals
    `atomsMeasure p k {D | (D, e₀) ∈ E}`.
 2. Two-sided chi-square norm concentration (`stdGauss_euclidNormSq_twoSided_tail`):
-   for `0 < δ ≤ 1/2`, `Pr(‖g‖₂² ∉ ((1 - δ)p, (1 + δ)p)) ≤ exp(-δ² p / 8) + exp(-δ² p / 16)`.
+   for `0 < δ ≤ 1/2`, `Pr(‖g‖₂² ∉ ((1 - δ)p, (1 + δ)p)) ≤ 2 exp(-δ² p / 16)`.
 3. Uniform Step 5.1 score bounds (`atomsMeasure_step51_uniform`): over
    `p < k ≤ c₂ p (log p)²`, `z_{i*} = p * sMax D (e₀ e₀ᵀ) ∈ [1.5 log p, 5 log p]` and
    scores are pairwise distinct with uniform probability `1 - o(1)`.
@@ -344,7 +344,7 @@ lemma rawAtomsMeasure_max_coord_lower_tail {p k : ℕ} (hp : 0 < p) {s : ℝ} (h
     _ = Real.exp (-2 * (k : ℝ) * stdGaussTail s) := by
         rw [← Real.exp_nat_mul]; congr 1; ring
 
-/-- Under `rawAtomsMeasure p k`, `Pr(∃ i, s ≤ |X_i 0|) ≤ 2 k exp(-s²/2)`. -/
+/-- For `p ≥ 1` and `s ≥ 0` under `rawAtomsMeasure p k`, `Pr(∃ i, s ≤ |X_i 0|) ≤ 2 k exp(-s²/2)`. -/
 lemma rawAtomsMeasure_max_coord_upper_tail {p k : ℕ} (hp : 0 < p) {s : ℝ} (hs : 0 ≤ s) :
     rawAtomsMeasure p k {X : Fin k → Fin p → ℝ | ∃ i : Fin k, s ≤ |X i ⟨0, hp⟩|} ≤
       ENNReal.ofReal (2 * (k : ℝ) * Real.exp (-s ^ 2 / 2)) := by
@@ -412,7 +412,8 @@ lemma rawAtomsMeasure_all_norms_tail {p k : ℕ} {δ : ℝ} (hδ0 : 0 < δ) (hδ
         rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg k)]
         congr 1; ring
 
-/-- **Step 5.1 uniform score-scale bounds** for `u = e₀`: uniformly over
+/-- **Step 5.1 uniform score-scale bounds** for `u = e₀`. For each `ε > 0`,
+    for all sufficiently large `p` and uniformly over
     `p < k ≤ c₂ p (log p)²`, `p * sMax D (e₀ e₀ᵀ) ∈ [1.5 log p, 5 log p]` and all scores
     are pairwise distinct with probability `≥ 1 - ε`. -/
 theorem atomsMeasure_step51_uniform :
@@ -522,7 +523,7 @@ theorem atomsMeasure_step51_uniform :
   have hlogk_le : Real.log (k : ℝ) ≤ 2 * Real.log (p : ℝ) := by
     have h1 : Real.log (k : ℝ) ≤ Real.log ((p : ℝ) ^ 2) := Real.log_le_log (by linarith) hk_le_p2
     rwa [Real.log_pow, Nat.cast_ofNat] at h1
-  -- Distinct scores under `atomsMeasure p k` with `u = e₀` have measure `0`
+  -- Under `atomsMeasure p k` with `u = e₀`, a tie between distinct indices has measure zero.
   have hdist_null : atomsMeasure p k {D : Fin k → Fin p → ℝ | ¬ ∀ i j : Fin k, i ≠ j →
       atomScore D (rankOneMat (Pi.single ⟨0, hp0⟩ 1)) i ≠
         atomScore D (rankOneMat (Pi.single ⟨0, hp0⟩ 1)) j} = 0 := by

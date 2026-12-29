@@ -15,7 +15,7 @@ classification:
   msc2020: ["90C22", "60B20", "62H25", "52A20"]
 
 sources:
-  - title: "Recovery threshold orders refute the quadratic conjecture for the OverICA semidefinite program"
+  - title: "Atom recovery thresholds for the population OverICA semidefinite program"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25536806"
@@ -35,9 +35,9 @@ sources:
     id: "https://arxiv.org/abs/1901.08334"
     type: paper
     location: "arXiv:1901.08334v1 (AISTATS 2019, PMLR 89:2583-2592), Section 2.4.1, Program (13), Figure 1, Theorem 2.1, Appendix D.1.1."
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Originating paper posing the quadratic recovery conjecture k <= p^2/4 (abstract: k < p^2/4) for Program (13) and proving, for each fixed eps > 0, unique recovery for k < (2 - eps) p log p under rank-one scoring with probability tending to one as p tends to infinity."
+    note: "For independent uniform unit directions and an independent uniform unit vector defining the rank-one objective, C3 and C4 extend the rank-one unique-recovery range of Theorem 2.1 for fixed 0 < eps < 2 from 1 <= k < (2 - eps) p log p to 1 <= k <= 10^(-5) p (log p)^2 with probability tending to one as p tends to infinity. C8 compares the endpoints. The paper also poses the quadratic conjecture for Program (13). C7 refutes both versions (k <= p^2/4 and k < p^2/4) under independent uniform unit directions and either independent objective law."
   - title: "Near-optimal fitting of ellipsoids to random points"
     authors:
       - "Aaron Potechin"
@@ -214,6 +214,6 @@ alignment:
     - name: "dual_rankOne_projection_fails"
       informal: "For any fixed eps > 0 and sequence k(p) eventually satisfying (1 + eps) p log p <= k(p) <= c_2 p (log p)^2 under the rank-one law, lambda_max(Pi_W(u u^T)) > s_max holds with probability tending to 1."
     - name: "example_p5_k6"
-      informal: "At p = 5, k = 6 < 25/4, with d_i = e_i (i <= 5), d_6 = j/sqrt(5), u = (-1,-1,-1,1,1)^T/sqrt(5), and G = u u^T, the six atoms are linearly independent, B = (6 I_5 - j j^T)/25 satisfies B in K and B > 0, and <G, B> = 29/125 > 1/5 = s_max, so Program (13) does not recover an atom."
+      informal: "At p = 5, k = 6 < 25/4, with d_i = e_i (1 <= i <= 5), d_6 = j/sqrt(5), u = (-1,-1,-1,1,1)^T/sqrt(5), and G = u u^T, the six matrices d_i d_i^T are linearly independent, B = (6 I_5 - j j^T)/25 satisfies B in K and B > 0, and <G, B> = 29/125 > 1/5 = s_max, so Program (13) does not recover an atom."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

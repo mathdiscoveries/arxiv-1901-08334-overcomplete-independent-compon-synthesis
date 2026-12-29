@@ -12,12 +12,13 @@ public import OverICARecoveryThreshold.GaussianSphere
 
 Proves:
 - `spectrahedron_isCompact`: compactness of `𝒦` for any atoms `D`.
-- **C2** (`program13_setting`): feasibility of every unit atom, symmetrization
+- **C2** (`program13_setting`) for `k ≥ 1` unit directions and any real `p × p` objective
+  gives feasibility of every atom, symmetrization
   invariance `⟨G, B⟩ = ⟨G_sym, B⟩` on `𝒦`, score identity `s_i = ⟨G, A_i⟩`,
   attainment of `OPT(D, G)`, `OPT(D, G) = OPT(D, G_sym)`, `s_max ≤ OPT(D, G)`,
   and `RecoversAnAtom D G ↔ OPT(D, G) = s_max`.
-- `frobProj_spec` & `frobProj_unique`: existence, uniqueness, and symmetry of
-  the Frobenius orthogonal projection `Π_W(X)`.
+- `frobProj_spec`, `isFrobProjection_unique` and `frobProj_isHermitian` establish existence,
+  uniqueness and symmetry of the Frobenius orthogonal projection `Π_W(X)`.
 - **C13** (`minNorm_scoreMatch`): for symmetric `G`, `Π_W(G)` is the unique
   minimum Frobenius norm score match.
 -/

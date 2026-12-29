@@ -29,10 +29,11 @@ Establishes the foundational deterministic and probabilistic machinery for
    and Weyl's perturbation inequalities.
 3. Explicit Gaussian density for `stdGauss p`, `O(p)` orthogonal invariance of
    `stdGauss p` and `sphereMeasure p`, and probability measure instances.
-4. Scaling-derivative radial-angular factorization
-   `𝔼[‖g‖₂^{2m} f(g / ‖g‖₂)] = (∏_{r < m} (p + 2r)) · 𝔼[f(d)]`, exact
-   chi-squared and 1D Gaussian moments, and **Lemma 2.1** (exact spherical
-   moments and `𝔼[(X + 1)^m] ≤ 2^m m!`).
+4. For bounded measurable `f` on `ℝ^p` and natural `m`, the radial-angular identity is
+   `𝔼[‖g‖₂^{2m} f(unitNormalize g)] = (∏_{r < m} (p + 2r)) · 𝔼[f(d)]`
+   for `g ~ stdGauss p` and `d ~ sphereMeasure p`. The module also gives Gaussian,
+   chi-squared and spherical moments, including `𝔼[(X + 1)^m] ≤ 2^m m!`
+   for `p ≥ 1`, unit `v`, `X = p (v · d)²` and `m ≥ 2`.
 5. Gaussian linear and quadratic MGFs, 1D Gaussian tail bounds, and
    **Lemma 4.1(1)** (`Pr(‖g‖₂² ≤ p / 2) ≤ e^{-0.09 p}`).
 -/

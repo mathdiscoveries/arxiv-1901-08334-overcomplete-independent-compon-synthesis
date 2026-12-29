@@ -11,9 +11,9 @@ public import Mathlib.Topology.Instances.Matrix
 # Part 2 bridge: an open strict-witness set and Fubini slice bounds
 
 Deterministic and measure-theoretic glue for Part 2 (C6):
-- `strictSet Gm`: an open set of configurations `(D, y)` admitting a matrix
+- For continuous `Gm`, `strictSet Gm` is the open set of configurations `(D, y)` admitting a matrix
   `A = ∑ cᵢ dᵢdᵢᵀ` with `λ_min(A) > 0`, `tr A > 0` and `sᵢ · tr A < ⟨G, A⟩` for every
-  atom score `sᵢ`. Every point of it has `StrictPDBeatsAtoms`, hence no recovered atom.
+  atom score `sᵢ`. For `k ≥ 1` every point of it has `StrictPDBeatsAtoms`, hence no recovered atom.
 - `lawBounds_of_raw_bound`: a bound on the raw-coordinate measure of the complement of
   `strictSet` yields both conclusions of C6.
 - `prod_le_of_slice_snd` / `prod_le_of_slice_fst`: Fubini slice bounds for measurable sets.
@@ -321,9 +321,8 @@ lemma prod_le_of_slice_fst {α β : Type*} [MeasurableSpace α] [MeasurableSpace
 
 /-! ### Deterministic score reduction (Section 6) -/
 
-/-- If the witness `A = ∑ cᵢ xᵢxᵢᵀ` satisfies `λ_min(A) > 0`, `tr A ≤ 2p`,
-`⟨H, A⟩ ≥ 3t/4` where `traceFreePart G = F • H`, and every centred atom score is small,
-then the configuration lies in the strict-witness set. -/
+/-- Converts a strict witness built from raw rows into one for the normalized configuration.
+    The centered score bound ensures strict improvement after trace normalization. -/
 lemma mem_strictSet_of_witness {p k : ℕ} (hp : 0 < p) {Y : Type*}
     {Gm : Y → Matrix (Fin p) (Fin p) ℝ} (X : Fin k → Fin p → ℝ) (y : Y) (c : Fin k → ℝ)
     {H : Matrix (Fin p) (Fin p) ℝ} {F t : ℝ}

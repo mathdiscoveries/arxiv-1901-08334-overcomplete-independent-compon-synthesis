@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": "CITATION.cff",
@@ -12,12 +12,12 @@
     },
     {
       "path": "Challenge.lean",
-      "source_sha256": "f3184fde2e51f28bb09d2f24b050c24ed91a92b1d328752724b4ec30deb6458b",
-      "source_lines": 450,
-      "reader_sha256": "f3184fde2e51f28bb09d2f24b050c24ed91a92b1d328752724b4ec30deb6458b",
-      "reader_lines": 450,
+      "source_sha256": "c9e6c9519cb4126eef1c25d51feb149b2054057304ffa061e918386e4cdd6f1c",
+      "source_lines": 451,
+      "reader_sha256": "c9e6c9519cb4126eef1c25d51feb149b2054057304ffa061e918386e4cdd6f1c",
+      "reader_lines": 451,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "fc9e4fd27bc86de3d0b6663fcb17309e47205db18b5093ac9f93e1f8ebf99a80",
+      "dossier_sha256": "f3184fde2e51f28bb09d2f24b050c24ed91a92b1d328752724b4ec30deb6458b",
       "dossier_code_sha256": "b3b07228c075a74668f92db8178cea8091268e6ba2a2219f99bf3b3aefa78b36",
       "dossier_doc_slots": [
         [
@@ -353,13 +353,175 @@
       ]
     },
     {
-      "path": "OverICARecoveryThreshold/Concentration.lean",
-      "source_sha256": "bed9e119f6ddcb47eeb7a1f3cdbecbc1d6f593e65cd08134eabf19b90e1fa567",
-      "source_lines": 1555,
-      "reader_sha256": "bed9e119f6ddcb47eeb7a1f3cdbecbc1d6f593e65cd08134eabf19b90e1fa567",
-      "reader_lines": 1555,
+      "path": "OverICARecoveryThreshold/BulkBridge.lean",
+      "source_sha256": "5f4396b9695d8c3a0679ee5accc6ce0d972fb6d9d8ea3cfbb9baec5c037343b9",
+      "source_lines": 978,
+      "reader_sha256": "5f4396b9695d8c3a0679ee5accc6ce0d972fb6d9d8ea3cfbb9baec5c037343b9",
+      "reader_lines": 978,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "61e936e53fe62033c20aba816641c98e3b39b0e3fb247fcd5901950774dfea93",
+      "dossier_sha256": "c54b75c983db7aa02b17c7f0e7a38a3fae8d991752c8664b6870041fe453349a",
+      "dossier_code_sha256": "146c8f0b75e8c42cbe2fa803af1ef3bdc344e34f339f9f742e43fafa4c9a5d90",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "mod_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          392,
+          false,
+          "mod_doc"
+        ],
+        [
+          392,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "mod_doc"
+        ],
+        [
+          582,
+          false,
+          "decl_doc"
+        ],
+        [
+          672,
+          false,
+          "mod_doc"
+        ],
+        [
+          672,
+          false,
+          "decl_doc"
+        ],
+        [
+          688,
+          false,
+          "decl_doc"
+        ],
+        [
+          694,
+          false,
+          "decl_doc"
+        ],
+        [
+          721,
+          false,
+          "decl_doc"
+        ],
+        [
+          776,
+          false,
+          "decl_doc"
+        ],
+        [
+          830,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/Concentration.lean",
+      "source_sha256": "294b16e77d17fe201c71119315d85105aa10b3db6d61b0d12a86df05086e9d26",
+      "source_lines": 1556,
+      "reader_sha256": "294b16e77d17fe201c71119315d85105aa10b3db6d61b0d12a86df05086e9d26",
+      "reader_lines": 1556,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "bed9e119f6ddcb47eeb7a1f3cdbecbc1d6f593e65cd08134eabf19b90e1fa567",
       "dossier_code_sha256": "fdbf48471d149b55e0929dd7c6025a094997c188ea6ed6d79bd619b10af199e7",
       "dossier_doc_slots": [
         [
@@ -440,13 +602,372 @@
       ]
     },
     {
-      "path": "OverICARecoveryThreshold/DualCertificate.lean",
-      "source_sha256": "5867edaa89397c4c65a2010cb6dc188507866638e1439481f4985c1bd9462d65",
-      "source_lines": 400,
-      "reader_sha256": "5867edaa89397c4c65a2010cb6dc188507866638e1439481f4985c1bd9462d65",
-      "reader_lines": 400,
+      "path": "OverICARecoveryThreshold/Corollaries.lean",
+      "source_sha256": "937c75f8fdc1fd43f4caac68e0e01690982ed2e60c9f9c71a00e6961e31f2926",
+      "source_lines": 308,
+      "reader_sha256": "937c75f8fdc1fd43f4caac68e0e01690982ed2e60c9f9c71a00e6961e31f2926",
+      "reader_lines": 308,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "2abf04be9b05e8384db3eb5db906506b6afcd76af6e17443e54ed5223c442871",
+      "dossier_sha256": "11da66da1d2dd2d97bc8cf5328848d18446dca17caf7efae558047f78087ffc1",
+      "dossier_code_sha256": "f0ce45fae84c809a405c40ab05324ddd41d508a258c6f12bab1cb4c64672c4fb",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/Defs.lean",
+      "source_sha256": "b7a5079b25c4cf70d12c589045b54bed8ffa093b0cbd51cc7232b39b1678d97c",
+      "source_lines": 297,
+      "reader_sha256": "b7a5079b25c4cf70d12c589045b54bed8ffa093b0cbd51cc7232b39b1678d97c",
+      "reader_lines": 297,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "1f9b1875fa73efe1fb18743ea69d98e4bf26c2192017cbeb95952b43d08b0497",
+      "dossier_code_sha256": "4b489f957752dff4e80a9c136998ebaca87a03f60c3e093ea389779d5212dcce",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "mod_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "mod_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "mod_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "mod_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/DualCertificate.lean",
+      "source_sha256": "d162bbff06fbb1e67493667eebd181b324457fe4e56579f878e8534baed5357a",
+      "source_lines": 401,
+      "reader_sha256": "d162bbff06fbb1e67493667eebd181b324457fe4e56579f878e8534baed5357a",
+      "reader_lines": 401,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5867edaa89397c4c65a2010cb6dc188507866638e1439481f4985c1bd9462d65",
       "dossier_code_sha256": "cc8528c717e701524c54b9b2a7108a90dd00d10944fa0bf2e27400bc86919000",
       "dossier_doc_slots": [
         [
@@ -477,13 +998,117 @@
       ]
     },
     {
+      "path": "OverICARecoveryThreshold/Example.lean",
+      "source_sha256": "2bfb84cc4a36e05ae8d28b5051889b19a7b5500e5914933b291bc80655515958",
+      "source_lines": 205,
+      "reader_sha256": "2bfb84cc4a36e05ae8d28b5051889b19a7b5500e5914933b291bc80655515958",
+      "reader_lines": 205,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2afee8928a6ae6871c6efe2ce976f4456c6b125e4690f38937ce5bc4a732b97c",
+      "dossier_code_sha256": "14341d61a47574893d677a75a028da43ce8b7fa716b542dda656bb301caeea77",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/FailureBridge.lean",
+      "source_sha256": "5ca27a2e5c18551875dae0f5f20626e26583ac929af13cd92274079bd24f9b6b",
+      "source_lines": 370,
+      "reader_sha256": "5ca27a2e5c18551875dae0f5f20626e26583ac929af13cd92274079bd24f9b6b",
+      "reader_lines": 370,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "11fc7be254d2190d8b62b0379038a914d3d9a9c47475a496fe6f99876aed9b7f",
+      "dossier_code_sha256": "064bb2c93309b1de4587e5f56c4afe7efe52d91aea5ed5f654be3b0bdd6b89d2",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "mod_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "mod_doc"
+        ],
+        [
+          254,
+          false,
+          "mod_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "OverICARecoveryThreshold/FailureStep61.lean",
-      "source_sha256": "29b3b89440536d5d17ef00ae74cf3142d9fdcfe612f9837a338a15a20f0e0181",
+      "source_sha256": "394b5a53863f0f2e20faa76e1a1033f5905120cd6bfc8a2d6f9f32c33bc3538f",
       "source_lines": 1956,
-      "reader_sha256": "29b3b89440536d5d17ef00ae74cf3142d9fdcfe612f9837a338a15a20f0e0181",
+      "reader_sha256": "394b5a53863f0f2e20faa76e1a1033f5905120cd6bfc8a2d6f9f32c33bc3538f",
       "reader_lines": 1956,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "7d2be2199cab93242214e910d7cb6dfa6b9617fe7c892c80d6bb03840d47216e",
+      "dossier_sha256": "29b3b89440536d5d17ef00ae74cf3142d9fdcfe612f9837a338a15a20f0e0181",
       "dossier_code_sha256": "64d3878d91b303d9109f2f7f1686067d4abdedfb7bb5b7225c2574593c0cf2f0",
       "dossier_doc_slots": [
         [
@@ -584,13 +1209,349 @@
       ]
     },
     {
-      "path": "OverICARecoveryThreshold/GaussianScoreScale.lean",
-      "source_sha256": "e20ecb6cf9f0c976fd2d7ffdf7a53838e5181dcdc4739f765375bdb3f1a9470f",
-      "source_lines": 2779,
-      "reader_sha256": "e20ecb6cf9f0c976fd2d7ffdf7a53838e5181dcdc4739f765375bdb3f1a9470f",
-      "reader_lines": 2779,
+      "path": "OverICARecoveryThreshold/GaussianBulkSlice.lean",
+      "source_sha256": "05d9d991d0de84e55e5c4dc5bb072f7e3985b7a4c4c5c3914191f820423b6618",
+      "source_lines": 1037,
+      "reader_sha256": "05d9d991d0de84e55e5c4dc5bb072f7e3985b7a4c4c5c3914191f820423b6618",
+      "reader_lines": 1037,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "dca180153040b723edfc7286aa51917abfc2c2240e673c87a2319c84dbb2a4b9",
+      "dossier_sha256": "97cb9d64a8c7a0cd5b8343b5fd735e214917c467c4b9b7430bec7cbd35d5e788",
+      "dossier_code_sha256": "db7e922c3dbd6200ad05555194fac03a80961370d010531cc5a42309e2e07bee",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "mod_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "mod_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          697,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/GaussianMoments.lean",
+      "source_sha256": "17b605e2d9c01d4af840196e1ce326a80f746ec6259d737a0678858e95aadb84",
+      "source_lines": 2324,
+      "reader_sha256": "17b605e2d9c01d4af840196e1ce326a80f746ec6259d737a0678858e95aadb84",
+      "reader_lines": 2324,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "0495ebae3cc53afcf92f7f80a3f7e88df19c74b6144886ee4239186719767d0e",
+      "dossier_code_sha256": "fd24f42b2186718ce230122470ccbd16859da1c2700f448dcbeee095b6a2d445",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          734,
+          false,
+          "decl_doc"
+        ],
+        [
+          885,
+          false,
+          "decl_doc"
+        ],
+        [
+          928,
+          false,
+          "mod_doc"
+        ],
+        [
+          1062,
+          false,
+          "decl_doc"
+        ],
+        [
+          1069,
+          false,
+          "decl_doc"
+        ],
+        [
+          1074,
+          false,
+          "decl_doc"
+        ],
+        [
+          1094,
+          false,
+          "decl_doc"
+        ],
+        [
+          1097,
+          false,
+          "decl_doc"
+        ],
+        [
+          1127,
+          false,
+          "decl_doc"
+        ],
+        [
+          1167,
+          false,
+          "decl_doc"
+        ],
+        [
+          1248,
+          false,
+          "mod_doc"
+        ],
+        [
+          1248,
+          false,
+          "decl_doc"
+        ],
+        [
+          1353,
+          false,
+          "decl_doc"
+        ],
+        [
+          1380,
+          false,
+          "decl_doc"
+        ],
+        [
+          1417,
+          false,
+          "decl_doc"
+        ],
+        [
+          1507,
+          false,
+          "decl_doc"
+        ],
+        [
+          2118,
+          false,
+          "decl_doc"
+        ],
+        [
+          2184,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/GaussianRecovery.lean",
+      "source_sha256": "cacb18d2ecd60a0236721aecf7cec257b79d940537206f4ab7023e124f69305c",
+      "source_lines": 3363,
+      "reader_sha256": "cacb18d2ecd60a0236721aecf7cec257b79d940537206f4ab7023e124f69305c",
+      "reader_lines": 3363,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "93ffb1f5b255e235c940cb16869ca314bf85fa10b98dc9d70390fd172134435b",
+      "dossier_code_sha256": "ea804a4b4cd96ed8a2ec8db86a2f5d16758bb7f0db6a5b29c390068eb6d129aa",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "mod_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          1228,
+          false,
+          "decl_doc"
+        ],
+        [
+          1647,
+          false,
+          "decl_doc"
+        ],
+        [
+          2106,
+          false,
+          "mod_doc"
+        ],
+        [
+          2106,
+          false,
+          "decl_doc"
+        ],
+        [
+          2126,
+          false,
+          "decl_doc"
+        ],
+        [
+          2291,
+          false,
+          "decl_doc"
+        ],
+        [
+          2324,
+          false,
+          "mod_doc"
+        ],
+        [
+          2324,
+          false,
+          "decl_doc"
+        ],
+        [
+          2596,
+          false,
+          "decl_doc"
+        ],
+        [
+          2694,
+          false,
+          "decl_doc"
+        ],
+        [
+          3072,
+          false,
+          "decl_doc"
+        ],
+        [
+          3176,
+          false,
+          "decl_doc"
+        ],
+        [
+          3202,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/GaussianScoreScale.lean",
+      "source_sha256": "ba01e5bec5fbcf59d852dfb174bafb0da4422a9f44d87349bd4006a0f60c9fc1",
+      "source_lines": 2780,
+      "reader_sha256": "ba01e5bec5fbcf59d852dfb174bafb0da4422a9f44d87349bd4006a0f60c9fc1",
+      "reader_lines": 2780,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e20ecb6cf9f0c976fd2d7ffdf7a53838e5181dcdc4739f765375bdb3f1a9470f",
       "dossier_code_sha256": "31e54bcadb7300e9e9b75582cfacb8c1f3d12464670f354d5010a33e863b4ab8",
       "dossier_doc_slots": [
         [
@@ -731,13 +1692,791 @@
       ]
     },
     {
-      "path": "OverICARecoveryThreshold/RankOneRecovery.lean",
-      "source_sha256": "ccee0bc61abf94949a3d21d8fd2e9b24357baee8af1dc16c1e37532bdf7e6a2b",
-      "source_lines": 3656,
-      "reader_sha256": "ccee0bc61abf94949a3d21d8fd2e9b24357baee8af1dc16c1e37532bdf7e6a2b",
-      "reader_lines": 3656,
+      "path": "OverICARecoveryThreshold/GaussianSphere.lean",
+      "source_sha256": "499aff119af9866ae0f7b9e67a4aad402ad71134600cedb225e3381f34500c06",
+      "source_lines": 2121,
+      "reader_sha256": "499aff119af9866ae0f7b9e67a4aad402ad71134600cedb225e3381f34500c06",
+      "reader_lines": 2121,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "7de90b5c255d5171697e9079e90d4d43e7e585527a6b82d3e42499b0986f320d",
+      "dossier_sha256": "6692e430816c29852ca19af084299ef55058b0c43a4eb8791ce8c054e1b1b126",
+      "dossier_code_sha256": "b7a8e5379b8d67c14de7474a9dbd7f1d4031989c015b0e2201a4574d270b4d26",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          371,
+          false,
+          "mod_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          780,
+          false,
+          "mod_doc"
+        ],
+        [
+          780,
+          false,
+          "decl_doc"
+        ],
+        [
+          795,
+          false,
+          "decl_doc"
+        ],
+        [
+          1025,
+          false,
+          "decl_doc"
+        ],
+        [
+          1091,
+          false,
+          "mod_doc"
+        ],
+        [
+          1151,
+          false,
+          "decl_doc"
+        ],
+        [
+          1179,
+          false,
+          "decl_doc"
+        ],
+        [
+          1214,
+          false,
+          "decl_doc"
+        ],
+        [
+          1318,
+          false,
+          "decl_doc"
+        ],
+        [
+          1355,
+          false,
+          "decl_doc"
+        ],
+        [
+          1361,
+          false,
+          "decl_doc"
+        ],
+        [
+          1478,
+          false,
+          "decl_doc"
+        ],
+        [
+          1551,
+          false,
+          "decl_doc"
+        ],
+        [
+          1596,
+          false,
+          "decl_doc"
+        ],
+        [
+          1704,
+          false,
+          "mod_doc"
+        ],
+        [
+          1704,
+          false,
+          "decl_doc"
+        ],
+        [
+          1726,
+          false,
+          "decl_doc"
+        ],
+        [
+          1744,
+          false,
+          "decl_doc"
+        ],
+        [
+          1780,
+          false,
+          "decl_doc"
+        ],
+        [
+          1813,
+          false,
+          "decl_doc"
+        ],
+        [
+          1838,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/GramSquaredCore.lean",
+      "source_sha256": "379e6dca201b34f3d7fe80e96848ea5d4a0d51ff1222c47e56bae2367aaf35cd",
+      "source_lines": 987,
+      "reader_sha256": "379e6dca201b34f3d7fe80e96848ea5d4a0d51ff1222c47e56bae2367aaf35cd",
+      "reader_lines": 987,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "9456bd49e03b185a649f8ad34a8934ca16b3300e697c63db6969796ef60852d4",
+      "dossier_code_sha256": "1a1405981c945a792ae16aecfd1afc542c1fe68124861e508e21df2c0116d9db",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "mod_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          271,
+          false,
+          "decl_doc"
+        ],
+        [
+          358,
+          false,
+          "mod_doc"
+        ],
+        [
+          358,
+          false,
+          "decl_doc"
+        ],
+        [
+          367,
+          false,
+          "mod_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          616,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/GramSquaredOpNorm.lean",
+      "source_sha256": "fec0b2ba728ebeb9205a984e2a81f33646fe873f02fdcf55e7864da29b932672",
+      "source_lines": 2089,
+      "reader_sha256": "fec0b2ba728ebeb9205a984e2a81f33646fe873f02fdcf55e7864da29b932672",
+      "reader_lines": 2089,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e7543c907bb994b0d42651621a5de0498813e90930c0860fd573a89b7aaae28e",
+      "dossier_code_sha256": "ad258cc61f4568a0c0fbc8998838d09a1eac06b7f5e7254bec2d7d0b67884976",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "mod_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          647,
+          false,
+          "mod_doc"
+        ],
+        [
+          647,
+          false,
+          "decl_doc"
+        ],
+        [
+          840,
+          false,
+          "decl_doc"
+        ],
+        [
+          921,
+          false,
+          "decl_doc"
+        ],
+        [
+          1171,
+          false,
+          "decl_doc"
+        ],
+        [
+          1704,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/InverseGramFit.lean",
+      "source_sha256": "3d7c348bf65e004895770afdcdedf605ca48caabf6580c005b751e2011ec6d38",
+      "source_lines": 668,
+      "reader_sha256": "3d7c348bf65e004895770afdcdedf605ca48caabf6580c005b751e2011ec6d38",
+      "reader_lines": 668,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2da747d065a7f0a689fd9e00d1abc1cefd2f53506dd0a29a4b753d9832a41ad7",
+      "dossier_code_sha256": "b18ded9201f4ba781445ad05d80eb419f933e481b42ad0fd90bbd463ca2f5046",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "mod_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/MeasurableOrth.lean",
+      "source_sha256": "f25e4027f39b9950efad254fe0d509ba40ac1f4419dff3629fb2bd1cf001d93a",
+      "source_lines": 1157,
+      "reader_sha256": "f25e4027f39b9950efad254fe0d509ba40ac1f4419dff3629fb2bd1cf001d93a",
+      "reader_lines": 1157,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "55e6cc95126f960ad9f63f1e42505929ffc357cd37b50710786d1502eadfa793",
+      "dossier_code_sha256": "116bc4dbbff20e3e103018a99ed21d2cf9b92a6be59fa1612a094bc1a91e8c84",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "mod_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "mod_doc"
+        ],
+        [
+          477,
+          false,
+          "decl_doc"
+        ],
+        [
+          661,
+          false,
+          "decl_doc"
+        ],
+        [
+          827,
+          false,
+          "decl_doc"
+        ],
+        [
+          843,
+          false,
+          "mod_doc"
+        ],
+        [
+          843,
+          false,
+          "decl_doc"
+        ],
+        [
+          968,
+          false,
+          "decl_doc"
+        ],
+        [
+          974,
+          false,
+          "decl_doc"
+        ],
+        [
+          992,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/PolyNull.lean",
+      "source_sha256": "554569ca9c2dcf9b5bd152d58155e445c00a8871c2f06f575d41336ea55798cf",
+      "source_lines": 238,
+      "reader_sha256": "554569ca9c2dcf9b5bd152d58155e445c00a8871c2f06f575d41336ea55798cf",
+      "reader_lines": 238,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f2d4b2922783c72487c7994b266a96f50c5f46512e1d6193113c7f3316fa04f3",
+      "dossier_code_sha256": "b0eecd37ba534a84b756643d0386135e2f8c2a72472105aea40307430ea20f13",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/Program.lean",
+      "source_sha256": "1836c3e1e6396c451c697cfd8081fd09366d913e9af7acbd2828874f6f948023",
+      "source_lines": 340,
+      "reader_sha256": "1836c3e1e6396c451c697cfd8081fd09366d913e9af7acbd2828874f6f948023",
+      "reader_lines": 340,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e285570e3ffdd0fd6759884785ac411676fe92e03743c967baa6d46264fb75c8",
+      "dossier_code_sha256": "d1024278a4a626c43c7896b06f527d562bdc1151f4a59bd24465d743de76c23a",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "mod_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/RankOneBulkSlice.lean",
+      "source_sha256": "3f6dfb81541b931a919524ecf81a2d1f26f8b44a164c54d5b867f7d1e19ce599",
+      "source_lines": 1149,
+      "reader_sha256": "3f6dfb81541b931a919524ecf81a2d1f26f8b44a164c54d5b867f7d1e19ce599",
+      "reader_lines": 1149,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6a12b1bbde98d0f952bc8608ef45cfa756c6f8342888b491b4e7a28bdae90669",
+      "dossier_code_sha256": "7559d7838dc4f43758a64d017a7579d9c255606801db769ec66ea12955c1d2e2",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "mod_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "mod_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          809,
+          false,
+          "decl_doc"
+        ],
+        [
+          963,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/RankOneProjection.lean",
+      "source_sha256": "056ed0431ff9b6c89d3c12541e64b55d703f97fe2a56ed3104fe3c7f556f3607",
+      "source_lines": 798,
+      "reader_sha256": "056ed0431ff9b6c89d3c12541e64b55d703f97fe2a56ed3104fe3c7f556f3607",
+      "reader_lines": 798,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "8a7265c0151e85f294d0d63c35403b983d83bc3b0646b5447feae9feacc66f39",
+      "dossier_code_sha256": "862064744c3f2e4957baf2d3651529b39324a686adc408a425191864935d8fba",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "mod_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "mod_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/RankOneRecovery.lean",
+      "source_sha256": "278818b8aafe8d5aa6446926a6adec589e528414b75f17c6747ff2184f687099",
+      "source_lines": 3660,
+      "reader_sha256": "278818b8aafe8d5aa6446926a6adec589e528414b75f17c6747ff2184f687099",
+      "reader_lines": 3660,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ccee0bc61abf94949a3d21d8fd2e9b24357baee8af1dc16c1e37532bdf7e6a2b",
       "dossier_code_sha256": "a830d3543cb18bb2f29c72be5f4f8feea5d0efa4f89bab619efb468daa814a6e",
       "dossier_doc_slots": [
         [
@@ -863,13 +2602,264 @@
       ]
     },
     {
-      "path": "OverICARecoveryThreshold/WeightedConcentration.lean",
-      "source_sha256": "7c68b7ac4cdf28e029213d6dc812a56c261bcae2e8aba0c0ffbaf0e15f0eba22",
-      "source_lines": 884,
-      "reader_sha256": "7c68b7ac4cdf28e029213d6dc812a56c261bcae2e8aba0c0ffbaf0e15f0eba22",
-      "reader_lines": 884,
+      "path": "OverICARecoveryThreshold/RankOneScoreScale.lean",
+      "source_sha256": "3410db922d20ee366d38e681769502c4a5474be3d4ec0a8929f576c3d13740c0",
+      "source_lines": 1026,
+      "reader_sha256": "3410db922d20ee366d38e681769502c4a5474be3d4ec0a8929f576c3d13740c0",
+      "reader_lines": 1026,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "c67c28cd16f48a8b7117790347073e3198c36f16ea1d4863b62ae3aa3b0f53d9",
+      "dossier_sha256": "b3750a1a21063cb1f9c3addbede3ea9cb9d4b264ac278e3f777a41e6540d0ac0",
+      "dossier_code_sha256": "b92a2ba9020b0d370b343db6c4cb29c59ae26f5c025c046f725e0e6132eeaf10",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "mod_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          739,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/SimplexAndBoundary.lean",
+      "source_sha256": "a3c17ce7fe369299d4e03155ea96a2d560bfcdc011ee50cf3a3860b88f751d9f",
+      "source_lines": 1270,
+      "reader_sha256": "a3c17ce7fe369299d4e03155ea96a2d560bfcdc011ee50cf3a3860b88f751d9f",
+      "reader_lines": 1270,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "3c7d732dd3ecb028b5075e810d3ed081f5be19141485ef16b1d73becda622ae8",
+      "dossier_code_sha256": "7d9ac65cd8c8b23e1f2b22887a5551a05fadb0e09651d74b7e50ecc946c4b816",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          46,
+          false,
+          "mod_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "mod_doc"
+        ],
+        [
+          757,
+          false,
+          "decl_doc"
+        ],
+        [
+          790,
+          false,
+          "mod_doc"
+        ],
+        [
+          1038,
+          false,
+          "decl_doc"
+        ],
+        [
+          1042,
+          false,
+          "decl_doc"
+        ],
+        [
+          1078,
+          false,
+          "decl_doc"
+        ],
+        [
+          1123,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/SphereMoments.lean",
+      "source_sha256": "64a0931a0404b15dec1ba2221d051e20be4420c8738e3cc96f968ea024695305",
+      "source_lines": 798,
+      "reader_sha256": "64a0931a0404b15dec1ba2221d051e20be4420c8738e3cc96f968ea024695305",
+      "reader_lines": 798,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "0d1998cb524ec35c5c69c82608f1d59b463430dda5fe7a5ee7aab5cd4d45deae",
+      "dossier_code_sha256": "3fc59bf746db97293734f5982a045bcd4f4e88218b01b8d608ac7b20d9fd0122",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "mod_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "mod_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          341,
+          false,
+          "mod_doc"
+        ],
+        [
+          341,
+          false,
+          "decl_doc"
+        ],
+        [
+          409,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          476,
+          false,
+          "decl_doc"
+        ],
+        [
+          500,
+          false,
+          "decl_doc"
+        ],
+        [
+          505,
+          false,
+          "decl_doc"
+        ],
+        [
+          528,
+          false,
+          "decl_doc"
+        ],
+        [
+          596,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OverICARecoveryThreshold/WeightedConcentration.lean",
+      "source_sha256": "3c9b69a93b1b1052b0bd871ccdff05f9bd1e5feaeebcf04c8b222be93846f8de",
+      "source_lines": 886,
+      "reader_sha256": "3c9b69a93b1b1052b0bd871ccdff05f9bd1e5feaeebcf04c8b222be93846f8de",
+      "reader_lines": 886,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7c68b7ac4cdf28e029213d6dc812a56c261bcae2e8aba0c0ffbaf0e15f0eba22",
       "dossier_code_sha256": "363ce527969db3f3c1d4b2652fbf090090c5a8a09c5eab5ddafc2d63c58c923b",
       "dossier_doc_slots": [
         [
@@ -976,41 +2966,41 @@
     },
     {
       "path": "OverICARecoveryThreshold/fidelity-packet-record.json",
-      "source_sha256": "8217f4739cf4f8da457b4adc45692de262472558236397502fa9a331114741ff",
+      "source_sha256": "eb6c4481fd8edbdf3dce73eb58f7f136782a5a057e117a4700f49d55514dd93e",
       "source_lines": 298,
-      "reader_sha256": "af616755cf432a25abb67caec0b89ae3827164fe28783317a492085c71269a08",
+      "reader_sha256": "996f9c4bfa2ef1bdb68ecce668b1f55c343dd4f16abd175413f6436d3cb50fe2",
       "reader_lines": 293,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "OverICARecoveryThreshold/fidelity.json",
-      "source_sha256": "ae60b5adb05af79f70a0bae1822047c40d526b77b45c7f70dd2ab26bddb3f6bf",
-      "source_lines": 880,
-      "reader_sha256": "bb30de947642e4795055b46a1bee74bfaf605aeb6a91b16ac60e141d2dda949f",
-      "reader_lines": 846,
-      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+      "source_sha256": "cc69f1eacb5ee371eddcdb32542a268d59bc4aa1e3761efe1a1e1b3f6ce3a29e",
+      "source_lines": 894,
+      "reader_sha256": "af4ede94e35475bd35a76d254ab21b31260c3ef832acea976e458d1a38b09706",
+      "reader_lines": 876,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "OverICARecoveryThreshold/receipt.json",
-      "source_sha256": "1c1c5b0458d0a10da725d0d29c690858744abefc12eb16570deb0cc4e5abfe17",
-      "source_lines": 6909,
-      "reader_sha256": "ffd4615bb99a6f27b1c007c088fe95e5435ca3631de82ac5848bbf5b7242139d",
+      "source_sha256": "184413910538ec14fb8ffdf196c5984851a9b0ab803e76faf3f6988c1c4a90ce",
+      "source_lines": 6982,
+      "reader_sha256": "d7fac56f08a277822ef3dd21bb74df6317ffdccfb4d650d65ac73edb54efddd2",
       "reader_lines": 6364,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "71c5122cec20646bf39b69f428ab29f17ebd558bbcb9e824836ea56f976beede",
+      "source_sha256": "4a3de8ce5671e2f3d54dbe83250425efbdb33f677b28ca195768a5f3a167704c",
       "source_lines": 51,
-      "reader_sha256": "351d12c419363cf2559b87abb6a82b274123829293b034847910cc53ac2ca47b",
+      "reader_sha256": "41a6d56d12ac712c60a4df668638b2da6aee43dae8eacd73025cfbfd4f1ecb82",
       "reader_lines": 53,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "7159e21873a74769afaa5506b25c9125455d294e86838cc4aa6b06aefd870d88",
+      "source_sha256": "655b617fcedfe2d1fa6e0bb4ec0167e96ebb483dbe7cac70e32d6532a5e4c1f0",
       "source_lines": 219,
-      "reader_sha256": "1284388f24afce0de5f09abc8735a1c409bd448087e86b614b02636a73501f52",
+      "reader_sha256": "d0687b3289ee942e39aa0101e9d444165ee853071cc2a68774d94600f1d8720b",
       "reader_lines": 219,
       "summary": "standalone reader metadata export"
     }

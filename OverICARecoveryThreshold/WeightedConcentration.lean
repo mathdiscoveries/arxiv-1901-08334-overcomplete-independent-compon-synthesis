@@ -13,7 +13,8 @@ Conditioned sphere law `ℙ_cond = ℙ_unif(· | 𝓕)`, the projected unit vect
 `‖W‖_op ≤ (3/2) max_{v ∈ 𝒩} |vᵀ W v|`, and the weighted matrix concentration bound
 `weighted_matrix_concentration`: under `2 ≤ q ≤ p`, `1 ≤ n`, orthonormal `Q`,
 measurable `𝓕` with `1 - ℙ_unif(𝓕) ≤ 1/2`, measurable weights `|w| ≤ θ_*` and
-`|w| ≤ g` on `𝓕` with `𝔼_unif[g⁴] ≤ M₄ / c⁴` (`M₄, c > 0`), and
+`|w| ≤ g` on `𝓕` with measurable `g ≥ 0` everywhere, integrable `g⁴` and
+`𝔼_unif[g⁴] ≤ M₄ / c⁴` (`M₄, c > 0`), and
 `n ≤ (θ_*² / √M₄) q c²`, `Pr_cond(‖W‖_op ≥ 1/2) ≤ 2 e^{-q/4}`.
 -/
 
@@ -520,9 +521,10 @@ lemma weightedW_isHermitian {p q n : ℕ} (Q : Matrix (Fin p) (Fin q) ℝ)
 
 /-- **Lemma 3.4 (Unified Weighted Matrix Concentration under Conditioned Laws).**
 Let `q ≥ 2`, `n ≥ 1`, `M₄ > 0`, `c_* > 0`, let `Q` have orthonormal columns (`QᵀQ = I_q`, so
-`q ≤ p`), and let `d_1, …, d_n` be i.i.d. from `ℙ_cond = ℙ_unif(· | 𝓕)` with
-`p_τ = 1 - ℙ_unif(𝓕) ≤ 1/2`. If `|w| ≤ θ_*` on `𝓕`, `|w| ≤ g` on `𝓕` for a measurable
-`g ≥ 0` with `𝔼_unif[g⁴] ≤ M₄ / c_*⁴`, and `n ≤ θ_*² / √M₄ · q · c_*²`, then
+`q ≤ p`), and let `d_1, …, d_n` be i.i.d. from `ℙ_cond = ℙ_unif(· | 𝓕)` for measurable `𝓕` with
+`p_τ = 1 - ℙ_unif(𝓕) ≤ 1/2`. If measurable `w` satisfies `|w| ≤ θ_*` and `|w| ≤ g` on `𝓕`
+for a measurable `g` nonnegative everywhere with integrable `g⁴` and `𝔼_unif[g⁴] ≤ M₄ / c_*⁴`,
+and `n ≤ θ_*² / √M₄ · q · c_*²`, then
 `Pr_cond(‖W‖_op ≥ 1/2) ≤ 2 e^{-q/4}`. -/
 theorem weighted_matrix_concentration {p q n : ℕ} (hq : 2 ≤ q) (hqp : q ≤ p) (_hn : 1 ≤ n)
     {M4 c : ℝ} (hM4 : 0 < M4) (hc : 0 < c)

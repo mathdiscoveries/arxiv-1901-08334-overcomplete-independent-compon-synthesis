@@ -206,8 +206,7 @@ lemma sphereMeasure_mul_cond_sub_unif {p : ℕ} {F : Set (Fin p → ℝ)} (hF : 
   rw [mul_sub, sphereMeasure_mul_integral_cond hpτ]
   linarith
 
-/-- Indicator `L²` integral equals complement measure:
-    `∫ (1_{A})² dℙ_unif = ℙ_unif(A)`. -/
+/-- The squared indicator integrates to the measure of the measurable set `A`. -/
 lemma integral_indicator_sq_sphere {p : ℕ} {A : Set (Fin p → ℝ)} (hA : MeasurableSet A) :
     Integrable (fun d => (A.indicator (fun _ => (1 : ℝ)) d) ^ 2) (sphereMeasure p) ∧
     (∫ d, (A.indicator (fun _ => (1 : ℝ)) d) ^ 2 ∂(sphereMeasure p)) =
@@ -292,9 +291,8 @@ lemma abs_integral_cond_sub_unif_le {p : ℕ} {F : Set (Fin p → ℝ)} (hF : Me
 
 /-! ## 3. Projected unit-vector moments and Pythagorean quadratic identity -/
 
-/-- Exact eighth moment (fourth moment of `(v · ŷ)²`) of projected unit vectors:
-    `∫ ((v · projUnit Q d)²)⁴ dℙ_unif ≤ 105 / q⁴` and
-    `∫ (v · projUnit Q d)⁴ dℙ_unif ≤ 3 / q²`. -/
+/-- Upper bounds on the eighth and fourth moments of a projected coordinate
+    for use in the conditional moment estimates. -/
 lemma projUnit_moments {p q : ℕ} (hq : 1 ≤ q) (hqp : q ≤ p)
     {Q : Matrix (Fin p) (Fin q) ℝ} (hQ : Qᵀ * Q = 1)
     {v : Fin q → ℝ} (hv : v ∈ unitSphere q) :
@@ -432,8 +430,7 @@ lemma projUnit_centered_fourth_moment {p q : ℕ} (hq : 2 ≤ q) (hqp : q ≤ p)
         refine div_le_div_of_nonneg_left (by norm_num) (by positivity) ?_
         nlinarith
 
-/-- Pythagorean projection identity for `Q = orthComplementCols p q (perpProjMat Dpos)`:
-    `(v · ŷ)² - ((Q v) · d)² = (v · ŷ)² · ‖P_top d‖₂²` for unit `d` with `Qᵀ d ≠ 0`. -/
+/-- The Pythagorean identity isolates the effect of renormalizing a projected direction. -/
 lemma projUnit_sq_sub_dot_sq_eq {p m q : ℕ} (hmq : m + q = p)
     {Dpos : Fin m → Fin p → ℝ} (hdet : IsUnit (gramMat Dpos).det)
     (v : Fin q → ℝ) {d : Fin p → ℝ} (hd : d ∈ unitSphere p)
@@ -458,9 +455,7 @@ lemma projUnit_sq_sub_dot_sq_eq {p m q : ℕ} (hmq : m + q = p)
 
 /-! ## 4. Empirical-mean Chebyshev and binomial Markov bounds -/
 
-/-- Chebyshev inequality for the empirical average of `n ≥ 1` i.i.d. draws from a probability
-    measure `ν`:
-    `ν^n({D | t ≤ |n⁻¹ ∑ X(D_j) - 𝔼 X|}) ≤ ofReal ((∫ X² dν) / (n t²))`. -/
+/-- Chebyshev bound for a sample mean using the uncentered second moment. -/
 theorem pi_mean_chebyshev {α : Type*} [MeasurableSpace α] {ν : Measure α}
     [IsProbabilityMeasure ν] {n : ℕ} (hn : 1 ≤ n)
     {X : α → ℝ} (hX : Measurable X) (hX2 : Integrable (fun x => X x ^ 2) ν)
@@ -870,7 +865,7 @@ lemma topSlackOn_quadForm_bounds {p k : ℕ} {D : Fin k → Fin p → ℝ}
         mul_le_mul_of_nonneg_left hbd hcStar.le
     _ = (4 / 3 : ℝ) * cStar * euclidNormSq ((topProjMat Dpos).mulVec v) := by ring
 
-/-- Assembles Lemma 2.2(a)+(b) with `orthComplementCols`: if `‖D_+ D_+ᵀ - I_m‖_op ≤ 1/4`,
+/-- Assembles Lemma 2.2(a)+(b) with `orthComplementCols`. For unit directions, if `‖D_+ D_+ᵀ - I_m‖_op ≤ 1/4`,
     `m + q = p`, `i* ∈ S` is the strict score maximizer for `G`, `γ > 0`, `R_bulk ≻ 0`, and
     `R_bulk` fits all bulk gaps, then `S_mat = S_top + γ Q_⊥ R_bulk Q_⊥ᵀ` yields both
     `UniquelyRecoversTop D G` and `IsDualCertificate D G (s_{i*} I - S_mat)`. -/

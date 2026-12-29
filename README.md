@@ -1,6 +1,6 @@
 # OverICARecoveryThreshold
 
-Pure-kernel Lean 4 formalization of two-sided recovery threshold orders for the population OverICA semidefinite program (Program (13) of Podosinnikova et al., `arXiv:1901.08334v1`), refuting the quadratic recovery conjecture $k \le p^2/4$ (abstract: $k < p^2/4$) and establishing the threshold orders $\Theta(p \log p)$ for i.i.d. standard Gaussian objectives ($a = 1$) and $\Theta(p (\log p)^2)$ for independent random rank-one objectives $G = u u^\top$ ($a = 2$).
+For population Program (13) of Podosinnikova et al. (`arXiv:1901.08334v1`), take $k$ independent uniform directions on $S^{p-1}$ with $p\ge 2$. Independently of these directions, draw $G$ with i.i.d. standard Gaussian entries ($a=1$) or set $G=uu^\top$ with $u$ uniform on the same sphere ($a=2$). Under either law this pure-kernel Lean 4 formalization refutes the quadratic recovery conjecture in both forms, $k\le p^2/4$ and $k<p^2/4$. The threshold orders are $\Theta(p\log p)$ for $a=1$ and $\Theta(p(\log p)^2)$ for $a=2$.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -10,16 +10,16 @@ All 15 compared theorems declared in `Challenge.lean` (which intentionally holds
 
 | Claim | Lean theorem (`OverICARecoveryThreshold.*`) | Summary |
 |---|---|---|
-| C1 | `atoms_linearIndependent_ae` | For $p \ge 2$ and $1 \le k \le p(p+1)/2$, the $k$ rank-one atoms $d_i d_i^\top$ are linearly independent almost surely. |
-| C2 | `program13_setting` | Atom feasibility, symmetrization invariance, attainment of $\operatorname{OPT}(D, G) \ge s_{\max}$, and equivalence `RecoversAnAtom D G ↔ OPT(D, G) = s_max`. |
+| C1 | `atoms_linearIndependent_ae` | For $p \ge 2$ and $1 \le k \le p(p+1)/2$, $k$ independent uniform unit directions $d_i$ give linearly independent matrices $d_i d_i^\top$ almost surely. |
+| C2 | `program13_setting` | For $k \ge 1$ unit directions and any real $p \times p$ objective, the atoms are feasible, symmetrization preserves the objective on the feasible set, the optimum is attained and at least $s_{\max}$, and recovery allowing ties is equivalent to $\operatorname{OPT}=s_{\max}$. |
 | C3 | `part1_unique_recovery` | Part 1: uniform unique top-atom recovery $\inf_{p < k \le 10^{-5} p (\log p)^a} U_a(p, k) \to 1$ as $p \to \infty$ (with nonempty range for $p \ge p_0(a)$). |
-| C4 | `finite_simplex_case` | For $p \ge 2$ and $1 \le k \le p$, $\mathcal{K}$ is almost surely the atom simplex and $U_a(p, k) = 1$ under either law. |
+| C4 | `finite_simplex_case` | For $p\ge 2$ and $1\le k\le p$, with independent uniform unit directions, $\mathcal K$ is almost surely the atom simplex and $U_a(p,k)=1$ under either independent objective law. |
 | C5 | `boundary_k_eq_p_add_one` | For every $p \ge 2$ at $k = p + 1$, $R_a(p, p + 1) < 1$ under either law. |
 | C6 | `part2_failure` | Part 2: for $p \ge 2^{64}$ and $2^{44} p (\log p)^a \le k \le p(p+1)/2$, a strictly positive definite feasible $B \succ 0$ beats $s_{\max}$ with probability $\ge 1 - 1/p$ and $R_a(p, k) \le 1/p$. |
 | C7 | `corollary1_quadratic_regime` | For every $0 < \alpha < 1/2$, $R_a(p, \lfloor \alpha p^2 \rfloor) \le 1/p$ eventually; failure probability $\ge 1 - 2^{-m}$ at $p = 2^m$, $k = p^2/8$ ($m \ge 64$); refutes both $k \le p^2/4$ and $k < p^2/4$. |
 | C8 | `corollary2_threshold_orders` | Two-sided threshold orders $p \log p$ and $p (\log p)^2$ with constants $10^{-5}$ and $2^{44}$, and exact comparison against the $(2 - \varepsilon) p \log p$ benchmark of Theorem 2.1 of `arXiv:1901.08334v1`. |
 | C9 | `corollary3_separation` | For $\log p \ge C_1/c_2 + 1$, $[C_1 p \log p, c_2 p (\log p)^2]$ contains an integer and separates Gaussian failure ($R_1 \le 1/p$) from rank-one unique recovery ($U_2 \to 1$). |
-| C10 | `dual_certificate_exists` | High-probability existence of a dual certificate $T = \Pi_W(G_{\mathrm{sym}}) + Y$ ($Y \in W^\perp$ symmetric) with top eigenspace $\mathbb{R} d_{i^*}$, measurable for $a = 1$. |
+| C10 | `dual_certificate_exists` | Under either sampling law above, along integer sequences $k=k(p)$ eventually satisfying $p<k\le 10^{-5}p(\log p)^a$, a dual certificate $T=\Pi_W(G_{\mathrm{sym}})+Y$ with symmetric $Y\in W^\perp$, top eigenvalue $s_{\max}$ and eigenspace $\mathbb R d_{i^*}$ for a top index $i^*$ exists with probability tending to one. For $a=1$ the choice can be measurable. |
 | C11 | `dual_gaussian_gap_ratio` | For $p<k$ eventually in the Gaussian recovery range, the Gaussian gap ratio $\Delta^2 / (\sigma^2 \cdot 2 \log k) \to 1$ in probability. |
 | C12 | `dual_rankOne_estimates` | Along sequences eventually satisfying $p < k \le 10^{-5} p (\log p)^2$, the rank-one projection estimate $p u^\top \Pi_W(u u^\top) u = 2k/p + k/(p+k) + o_{\Pr}(1)$ and a measurable matrix $T(D,u)$ that is a dual certificate with probability tending to one and satisfies $u^\top T u = o_{\Pr}((\log p)/p)$. |
 | C13 | `minNorm_scoreMatch` | For symmetric $G$, $\Pi_W(G)$ is the unique minimum Frobenius norm score match. |
@@ -50,4 +50,4 @@ lake env lean OverICARecoveryThreshold/Sanity.lean
 
 Apache-2.0 (see `LICENSE`).
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

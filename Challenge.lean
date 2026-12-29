@@ -50,14 +50,14 @@ noncomputable def euclidNorm {p : ℕ} (v : Fin p → ℝ) : ℝ :=
 def unitSphere (p : ℕ) : Set (Fin p → ℝ) :=
   {v : Fin p → ℝ | euclidNorm v = 1}
 
-/-- Normalization map `g ↦ g / ‖g‖₂` onto `S^{p-1}` (sending `0` to `e_0` when `p > 0`). -/
+/-- Normalize nonzero vectors to unit length. Zero maps to `e₀` for `p > 0` and to zero for `p = 0`. -/
 noncomputable def unitNormalize {p : ℕ} (g : Fin p → ℝ) : Fin p → ℝ :=
   if euclidNorm g = 0 then
     if hp : 0 < p then Pi.single ⟨0, hp⟩ 1 else 0
   else
     (euclidNorm g)⁻¹ • g
 
-/-- Rank-one symmetric matrix `d dᵀ` associated to `d ∈ ℝ^p`. -/
+/-- Symmetric outer product `d dᵀ`, of rank one when `d ≠ 0`. -/
 def rankOneMat {p : ℕ} (d : Fin p → ℝ) : Matrix (Fin p) (Fin p) ℝ :=
   Matrix.of fun a b => d a * d b
 
@@ -69,8 +69,8 @@ def frobInner {p : ℕ} (A B : Matrix (Fin p) (Fin p) ℝ) : ℝ :=
 def frobNormSq {p : ℕ} (A : Matrix (Fin p) (Fin p) ℝ) : ℝ :=
   frobInner A A
 
-/-- Largest Rayleigh quotient `λ_max(B) = sup_{v ∈ S^{p-1}} vᵀ B v`; for symmetric `B` this is
-    the largest eigenvalue. -/
+/-- Supremum of `vᵀ B v` over unit vectors, equal to the largest eigenvalue for
+    symmetric `B` in positive dimension. -/
 noncomputable def lambdaMax {p : ℕ} (B : Matrix (Fin p) (Fin p) ℝ) : ℝ :=
   sSup {r : ℝ | ∃ v ∈ unitSphere p, r = v ⬝ᵥ B.mulVec v}
 
@@ -105,8 +105,8 @@ noncomputable def programOpt {p k : ℕ} (D : Fin k → Fin p → ℝ)
     (G : Matrix (Fin p) (Fin p) ℝ) : ℝ :=
   sSup ((fun B => frobInner G B) '' spectrahedron D)
 
-/-- Program (13) recovers an atom (ties permitted): some atom `A_j = d_j d_jᵀ` is a maximizer
-    of `⟨G, B⟩` over `𝒦`. -/
+/-- Some atom scores at least as highly as every feasible matrix.
+    For unit directions this means an atom maximizes the objective, allowing ties. -/
 def RecoversAnAtom {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fin p) (Fin p) ℝ) : Prop :=
   ∃ j : Fin k, ∀ B ∈ spectrahedron D, frobInner G B ≤ frobInner G (rankOneMat (D j))
 
@@ -145,15 +145,15 @@ noncomputable def frobProj {p k : ℕ} (D : Fin k → Fin p → ℝ) (X : Matrix
 def IsScoreMatch {p k : ℕ} (D : Fin k → Fin p → ℝ) (G T : Matrix (Fin p) (Fin p) ℝ) : Prop :=
   T.IsHermitian ∧ ∀ i : Fin k, D i ⬝ᵥ T.mulVec (D i) = atomScore D G i
 
-/-- `T` has largest eigenvalue `s` with eigenspace `ℝ d`: every Rayleigh quotient is at most `s`,
-    and `T v = s v` holds exactly for the multiples `v = c d`. -/
+/-- Every Rayleigh quotient is at most `s` and the solutions to `T v = s v` form `ℝ d`.
+    For symmetric `T` and nonzero `d` this makes `s` the largest eigenvalue. -/
 def HasTopEigenspace {p : ℕ} (T : Matrix (Fin p) (Fin p) ℝ) (s : ℝ) (d : Fin p → ℝ) : Prop :=
   (∀ v : Fin p → ℝ, v ⬝ᵥ T.mulVec v ≤ s * (v ⬝ᵥ v)) ∧
     ∀ v : Fin p → ℝ, T.mulVec v = s • v ↔ ∃ c : ℝ, v = c • d
 
-/-- `T` is a dual certificate for `(D, G)`: for a top index `i*` (`s_{i*} = s_max`), there is a
-    symmetric `Y ∈ W^⊥` with `T = Π_W(G_sym) + Y`, and `T` has largest eigenvalue `s_max` with
-    eigenspace `ℝ d_{i*}`. -/
+/-- For some top index `i*`, `T = Π_W(G_sym) + Y` with symmetric `Y ∈ W^⊥` and
+    `HasTopEigenspace T s_max (D i*)`. For unit directions this gives largest eigenvalue
+    `s_max` with eigenspace `ℝ d_{i*}`. -/
 def IsDualCertificate {p k : ℕ} (D : Fin k → Fin p → ℝ) (G T : Matrix (Fin p) (Fin p) ℝ) :
     Prop :=
   ∃ i : Fin k, atomScore D G i = sMax D G ∧
@@ -172,8 +172,8 @@ def HasDualCertificate {p k : ℕ} (D : Fin k → Fin p → ℝ) (G : Matrix (Fi
 noncomputable def stdGauss (p : ℕ) : Measure (Fin p → ℝ) :=
   Measure.pi (fun _ : Fin p => gaussianReal 0 1)
 
-/-- Uniform probability measure on `S^{p-1}`: the pushforward of `𝒩(0, I_p)` under the radial
-    normalization `g ↦ g / ‖g‖₂` (the default sampling rule of Appendix D.1.1). -/
+/-- Pushforward of `stdGauss p` by `unitNormalize`. For `p > 0` this is the uniform
+    probability measure on `S^{p-1}` used in Appendix D.1.1. -/
 noncomputable def sphereMeasure (p : ℕ) : Measure (Fin p → ℝ) :=
   (stdGauss p).map unitNormalize
 
@@ -244,7 +244,7 @@ def TendstoZeroInProb {Ω : ℕ → Type*} [∀ p, MeasurableSpace (Ω p)] (μ :
 
 /-! ## The exact `p = 5`, `k = 6` illustration -/
 
-/-- Atoms `d_i = e_i` (`i < 5`) and `d_6 = j / √5` in `ℝ⁵`. -/
+/-- In zero-based indexing the directions in `ℝ⁵` are `d_i = e_i` for `0 ≤ i < 5` and `d_5 = j / √5`. -/
 noncomputable def exAtoms : Fin 6 → Fin 5 → ℝ :=
   fun i r => if (i : ℕ) < 5 then (if (r : ℕ) = (i : ℕ) then 1 else 0) else 1 / Real.sqrt 5
 
@@ -434,8 +434,9 @@ theorem dual_rankOne_projection_fails (ε : ℝ) (hε : 0 < ε) (kseq : ℕ → 
   sorry
 
 /-- **C15** (Exact finite-dimensional illustration). At `p = 5`, `k = 6 < 25/4`, with
-    `d_i = e_i` (`i ≤ 5`), `d_6 = j/√5`, `u = (-1,-1,-1,1,1)ᵀ/√5` and `G = uuᵀ`: the atoms and `u`
-    are unit vectors, the six atoms are linearly independent, `B = (6 I₅ - j jᵀ)/25` satisfies
+    `d_i = e_i` (`1 ≤ i ≤ 5`), `d_6 = j/√5`, `u = (-1,-1,-1,1,1)ᵀ/√5` and `G = uuᵀ`,
+    the six directions and `u` are unit vectors, the six matrices `d_i d_iᵀ` are linearly independent,
+    `B = (6 I₅ - j jᵀ)/25` satisfies
     `B ∈ 𝒦` and `B ≻ 0`, `⟨G, B⟩ = 29/125 > 1/5 = max_i d_iᵀ G d_i`, and hence Program (13) does
     not recover an atom. -/
 theorem example_p5_k6 :

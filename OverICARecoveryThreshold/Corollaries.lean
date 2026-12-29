@@ -11,7 +11,7 @@ public import OverICARecoveryThreshold.GaussianMoments
 
 Proves:
 - `probU_le_one` and `probU_nonneg`: basic bounds `0 ≤ U_a(p, k) ≤ 1`.
-- `recoveryRange_nonempty_eventually`: `p + 1 ∈ recoveryRange law p` eventually.
+- `recoveryRange_nonempty_eventually` proves eventual nonemptiness using `p + 1` as the witness.
 - `part1_of_uniform_bound`: derives all three clauses of **C3** (`part1_unique_recovery`)
   from a uniform recovery lower bound `∀ ε > 0, ∃ p₀, ∀ p ≥ p₀, ∀ k ∈ recoveryRange law p,
   1 - ε ≤ probU law p k`.

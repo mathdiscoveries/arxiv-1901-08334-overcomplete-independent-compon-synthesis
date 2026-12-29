@@ -15,15 +15,16 @@ Proves the concentration machinery for `OverICARecoveryThreshold`:
 
 1. Volume-packing existence of a `1/4`-net `𝒩 ⊂ S^{p-1}` with `|𝒩| ≤ 9^p ≤ e^{2.2 p}`
    and symmetric operator-norm reduction `‖E‖_op ≤ 2 max_{v ∈ 𝒩} |vᵀ E v|`.
-2. **Lemma 2.2** (`uniform_opNorm_concentration`): uniform operator-norm
-   concentration `Pr(‖A - 𝔼[A]‖_op ≥ 40 √(p/k)) ≤ 2 e^{-2.8 p}` via Bernstein's
-   MGF bound and union bound over `𝒩`.
+2. For `p ≥ 2`, `k ≥ 100p`, independent uniform unit directions and measurable `a`
+   with `|a| ≤ 2` everywhere, `uniform_opNorm_concentration` treats
+   `A = (p/k) ∑ a(dᵢ) dᵢdᵢᵀ`. It gives `Pr(‖A - 𝔼[A]‖_op ≥ 40 √(p/k)) ≤ 2 exp(−2.8p)`.
 3. **Hoeffding's inequality** (`hoeffding_bounded_symm`) for bounded i.i.d.
    variables `w_i ∈ [-1, 1]` on `atomsMeasure p k`.
-4. **Lemma 4.1(2–3)** (`spherical_quadForm_tail`) and supporting
-   **Theorem 2, Part 2 max-atom bound** (`theorem2_part2_max_atom_upper_bound`,
-   not a Comparator target): universal maximum-atom upper bound
-   `8 √(3 log p) + 48 (μ(Ĝ) / p) log p`.
+4. For `p ≥ 4` and fixed `G` with nonscalar symmetric part, `spherical_quadForm_tail`
+   bounds the upper tail of one normalized score under the uniform sphere law.
+   For `1 ≤ k ≤ p(p+1)/2` independent uniform unit directions,
+   `theorem2_part2_max_atom_upper_bound` bounds all normalized scores by
+   `8 √(3 log p) + 48 (μ(Ĝ) / p) log p` with probability at least `1 − p² exp(−0.09p) − 1/p`.
 -/
 
 @[expose] public section
@@ -1092,7 +1093,7 @@ theorem hoeffding_bounded_symm {p k : ℕ} (hk : 0 < k)
     _ = ENNReal.ofReal (2 * Real.exp (-(k : ℝ) * t ^ 2 / 2)) := by
         rw [← ENNReal.ofReal_add (Real.exp_nonneg _) (Real.exp_nonneg _), two_mul]
 
-/-! ## 4. Lemma 4.1(2–3) and Theorem 2 Part 2 (`C3`) -/
+/-! ## 4. Spherical quadratic-form tail and supporting maximum-atom bound -/
 
 /-- Elementary logarithmic inequality for chi-squared MGF:
     `-(1/2) log(1 - x) - x/2 ≤ x² / (4(1 - |x|))` for all `x ∈ (-1, 1)`. -/
@@ -1184,7 +1185,7 @@ lemma neg_half_log_one_sub_le {x : ℝ} (hx1 : -1 < x) (hx2 : x < 1) :
     exact le_trans h1 h2
 
 /-- **Lemma 4.1, Part 2 (Universal spherical quadratic-form tail):**
-    For `p ≥ 4`, non-scalar `G`, and `t > 0`,
+    For `p ≥ 4`, nonscalar `G_sym`, and `t > 0`,
     `Pr(dᵀ Ĝ d ≥ t) ≤ e^{-0.09 p} + exp(-t² / (8 (1 + 2/p + (μ(Ĝ)/p) t)))`. -/
 theorem spherical_quadForm_tail {p : ℕ} (hp : 4 ≤ p)
     {G : Matrix (Fin p) (Fin p) ℝ} (hG : NonScalarSym G) {t : ℝ} (ht : 0 < t) :

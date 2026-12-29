@@ -10,18 +10,19 @@ public import OverICARecoveryThreshold.GaussianMoments
 # Two-stage strict dual certificate (Lemma 2.2)
 
 Proves:
-- `frobInner_posSemidef_nonneg` and `eq_rankOneMat_of_frobInner_zero`: PSD
-  complementarity `⟨S, B⟩ = 0` with one-dimensional kernel `ℝ d*` forces
-  `B = d* d*ᵀ`.
+- For positive semidefinite `S` and `B`, `frobInner_posSemidef_nonneg` gives `⟨S, B⟩ ≥ 0`.
+  If also `tr B = 1`, `ker S = ℝ d` for a unit vector `d` and `⟨S, B⟩ = 0`,
+  `eq_rankOneMat_of_frobInner_zero` gives `B = d dᵀ`.
 - **Lemma 2.2(a)** (`unique_recovery_and_dual_cert_of_slack`): given unit atoms
   `D i ∈ unitSphere p`, a strictly top-scoring index `i*`
   (`∀ j ≠ i*, s_j < s_{i*}`), and a PSD slack `S` with `ker S = ℝ d_{i*}` and
   `d_iᵀ S d_i = s_{i*} - s_i`, implies both `UniquelyRecoversTop D G` and
   `IsDualCertificate D G (s_{i*} I - S)`.
 - **Lemma 2.2(b)** (`twoStageSlack_props`): given a strictly top-scoring index
-  `i* ∈ I_+` and dual/bulk data with `R_bulk ≻ 0` fitting the bulk gaps, the
-  two-stage construction `S = S_top + γ Q R_bulk Qᵀ` supplies the three slack
-  properties (PSD, `ker S = ℝ d_{i*}`, and exact atom-gap interpolation) used
+  `i* ∈ I_+`, biorthogonal dual rows on `I_+`, an orthonormal basis `Q` of
+  the complement of the top span, `γ > 0` and `R_bulk ≻ 0` solving the scaled
+  bulk gap equations, the two-stage construction `S = S_top + γ Q R_bulk Qᵀ` supplies
+  the three slack properties (PSD, `ker S = ℝ d_{i*}`, and exact atom-gap interpolation) used
   by Lemma 2.2(a).
 
 The orthonormal complement `Q` enters Lemma 2.2(b) as a hypothesis; no

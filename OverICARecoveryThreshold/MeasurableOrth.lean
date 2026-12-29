@@ -13,10 +13,13 @@ public import OverICARecoveryThreshold.Concentration
 # Measurable Orthogonal Complements, Dual Basis Bounds, and Subset-Split Conditioning
 
 Provides the shared deterministic and measure-theoretic plumbing for Sections 4 and 5:
-1. `dualBasisRows` and `topProjMat`: explicit rational formulas for `B_+ = (D_+ D_+ᵀ)⁻¹ D_+`
-   and `P_top = D_+ᵀ (D_+ D_+ᵀ)⁻¹ D_+`, their measurability, biorthogonality, and the
-   exact spectral bound (4.3) `0 ≼ S_top / c_* ≼ (4/3) P_top` whenever `‖D_+ D_+ᵀ - I_m‖_op ≤ 1/4`.
-2. `orthComplementCols`: deterministic measurable Gram–Schmidt applied to the columns of
+1. `dualBasisRows` and `topProjMat` are measurable formulas for `B_+ = (D_+ D_+ᵀ)⁻¹ D_+`
+   and `P_top = D_+ᵀ (D_+ D_+ᵀ)⁻¹ D_+`. Invertibility of the Gram matrix gives biorthogonality.
+   If `‖D_+ D_+ᵀ - I_m‖_op ≤ 1/4`, the weighted sum of squared dual coordinates is at most
+   `(4/3) ‖P_top v‖₂²` for weights at most one. `BulkBridge` uses this for score gaps
+   in `[0,c_*]` with `c_* > 0`.
+2. When `m + q = p` and the top Gram matrix is invertible, `orthComplementCols`
+   applies deterministic measurable Gram–Schmidt to the columns of
    `P_⊥ = I_p - P_top`, yielding a measurable `Q_⊥ : Matrix (Fin p) (Fin q) ℝ` with
    `Q_⊥ᵀ Q_⊥ = I_q`, `Q_⊥ Q_⊥ᵀ = P_⊥`, `Q_⊥ᵀ d_i = 0` on `I_+`, and `ker(Q_⊥ᵀ) = span(I_+)`.
 3. `splitCoordsEquiv` and `atomsMeasure_split_subset_le`: exact measure-preserving splitting
@@ -57,15 +60,17 @@ def rowsMat {p m : ℕ} (Dpos : Fin m → Fin p → ℝ) : Matrix (Fin m) (Fin p
 def gramMat {p m : ℕ} (Dpos : Fin m → Fin p → ℝ) : Matrix (Fin m) (Fin m) ℝ :=
   rowsMat Dpos * (rowsMat Dpos)ᵀ
 
-/-- Dual basis rows `B_+ = (D_+ D_+ᵀ)⁻¹ D_+`. -/
+/-- `B_+ = (D_+ D_+ᵀ)⁻¹ D_+` gives dual rows when the Gram matrix is invertible. -/
 noncomputable def dualBasisRows {p m : ℕ} (Dpos : Fin m → Fin p → ℝ) : Fin m → Fin p → ℝ :=
   fun a r => ((gramMat Dpos)⁻¹ * rowsMat Dpos) a r
 
-/-- Orthogonal projection `P_top = D_+ᵀ (D_+ D_+ᵀ)⁻¹ D_+` onto `span(D_+)`. -/
+/-- `P_top = D_+ᵀ (D_+ D_+ᵀ)⁻¹ D_+` projects orthogonally onto `span(D_+)`
+    when the Gram matrix is invertible. -/
 noncomputable def topProjMat {p m : ℕ} (Dpos : Fin m → Fin p → ℝ) : Matrix (Fin p) (Fin p) ℝ :=
   (rowsMat Dpos)ᵀ * (gramMat Dpos)⁻¹ * rowsMat Dpos
 
-/-- Complementary orthogonal projection `P_⊥ = I_p - P_top`. -/
+/-- `P_⊥ = I_p - P_top` projects onto the orthogonal complement of the top row span
+    when the Gram matrix is invertible. -/
 noncomputable def perpProjMat {p m : ℕ} (Dpos : Fin m → Fin p → ℝ) : Matrix (Fin p) (Fin p) ℝ :=
   1 - topProjMat Dpos
 
@@ -255,8 +260,8 @@ noncomputable def gsRun (p : ℕ) (P : Matrix (Fin p) (Fin p) ℝ) :
   | 0 => (⟨0, Nat.zero_lt_succ p⟩, 0)
   | t + 1 => if ht : t < p then gsStep ⟨t, ht⟩ P (gsRun p P t) else gsRun p P t
 
-/-- Measurable `p × q` matrix whose columns are the first `q` orthonormal vectors returned by
-    deterministic Gram–Schmidt on the columns of `P`. -/
+/-- Measurable `p × q` matrix of the first `q` Gram–Schmidt vectors from the columns
+    of `P`, padded with zero columns if necessary. -/
 noncomputable def orthComplementCols (p q : ℕ) (P : Matrix (Fin p) (Fin p) ℝ) :
     Matrix (Fin p) (Fin q) ℝ :=
   Matrix.of fun a b => if hb : (b : ℕ) < p then (gsRun p P p).2 ⟨(b : ℕ), hb⟩ a else 0

@@ -10,13 +10,20 @@ public import OverICARecoveryThreshold.RankOneScoreScale
 # Section 5.2–5.3: Rank-One Bulk Matrix, Spike Cancellation, and Expectation Bounds
 
 Implements the rank-one two-stage bulk matrix `rankOneRbulk` (`R_bulk = R(α)`) with the
-exact spike-cancellation baseline `R_0 = I_q + α û_⊥ û_⊥ᵀ`:
+leading-order spike-cancellation baseline `R_0 = I_q + α û_⊥ û_⊥ᵀ`:
 1. Threshold `τ₂(p) = (log p) / 100`, exponent `γ₂ = 1 / 250`, bulk set `F_u = {d : p (u·d)² < τ₂}`.
-2. Exact algebraic bulk residual `f_b = w_raw(d_b) + η_b` and exact interpolation `rankOneRbulk_fit`.
-3. Exact Rayleigh-quotient expansion `rankOneRbulk_quadForm_decomp`, giving both:
-   - `rankOneRbulk_quadForm_ge_det` (`1/4 ≤ vᵀ R_bulk v` for Section 5.4 / C3 / C10), and
-   - `rankOneRbulk_uPerp_sub_one_le_det` (`|û_⊥ᵀ R_bulk û_⊥ - 1| ≤ δ` for Lemma 5.1 / C12).
-4. Exact unconditioned spherical moments and leading-order spike cancellation (`rankOne_cancel_opNorm_le`)
+2. Assume `m + q = p`, `q ≥ 1`, an invertible top Gram matrix, the constructed complementary
+   frame `Q`, `c_* > 0` and unit bulk directions with squared top projections below one.
+   If `Qᵀ u ≠ 0` the bulk residual splits as `f_b = w_raw(d_b) + η_b`. When the projected
+   squared Gram matrix is invertible, `rankOneRbulk_fit` gives exact interpolation.
+3. Under the conditions in item 2 with `Qᵀ u ≠ 0`, `q ≥ 2` and no clipping on the sample,
+   `rankOneRbulk_quadForm_decomp` expands the Rayleigh quotient for unit `v`.
+   For `q ≥ 64` the two estimates use separate error bounds.
+   - `rankOneRbulk_quadForm_ge_det` gives `1/4 ≤ vᵀ R_bulk v` under its five error bounds.
+   - For `δ > 0`, `rankOneRbulk_uPerp_sub_one_le_det` gives `|û_⊥ᵀ R_bulk û_⊥ - 1| ≤ δ`
+     when its five errors are each at most `δ/8`.
+4. Exact unconditioned mean and mixed moments, upper bounds for the second and fourth moments,
+   and leading-order spike cancellation (`rankOne_cancel_opNorm_le`)
    plus the Lemma 3.5 mean condition (`rankOne_eh_mean_le`).
 -/
 
@@ -96,8 +103,7 @@ noncomputable def rankOneBulkEta {p m q n : ℕ} (u : Fin p → ℝ)
   pt / (1 - pt) - (2 * (upar ⬝ᵥ db) * (uperp ⬝ᵥ yb) + (upar ⬝ᵥ db) ^ 2 + db ⬝ᵥ Stop.mulVec db) /
     (cStar * (1 - pt))
 
-/-- Exact identity `f_b = w_raw(d_b) + η_b` whenever `d_b ∈ S^{p-1}`, `‖P_top d_b‖₂² < 1`,
-    and `‖Qᵀ u‖₂² > 0`. -/
+/-- Splits the bulk residual into the raw weight and the geometric correction. -/
 lemma rankOneBulkF_eq_wraw_add_eta {p m q n : ℕ} (hmq : m + q = p)
     {Dpos : Fin m → Fin p → ℝ} (hdet : IsUnit (gramMat Dpos).det)
     (u : Fin p → ℝ) (Stop : Matrix (Fin p) (Fin p) ℝ) {cStar : ℝ} (hcStar : cStar ≠ 0)
@@ -456,9 +462,8 @@ lemma rankOneRbulk_uPerp_sub_one_le_det {p m q n : ℕ} (hq : 64 ≤ q) (hmq : m
 
 /-! ## 3. Unconditioned moments, spike cancellation, and Lemma 3.5 mean bound -/
 
-/-- Exact unconditioned moments of `w_raw(d) = -κ ((û_⊥ · ŷ)² - 1/q)` under `sphereMeasure p`:
-    mean `0`, second moment `≤ 2 κ² / q²`, fourth moment `≤ 60 κ⁴ / q⁴`, and exact quadratic
-    covariance `∫ w_raw(d) (v · ŷ)² = -(2 κ / (q (q + 2))) ((v · û_⊥)² - 1/q)`. -/
+/-- Unconditioned moments of `w_raw` for the spike calculation. The mean and mixed moment
+    are exact, with upper bounds for the second and fourth moments. -/
 lemma rankOneWraw_unif_moments {p q n : ℕ} (hq : 2 ≤ q) (hqp : q ≤ p)
     {Q : Matrix (Fin p) (Fin q) ℝ} (hQ : Qᵀ * Q = 1)
     (u : Fin p → ℝ) {cStar : ℝ} (hcStar : 0 < cStar)
@@ -966,7 +971,8 @@ lemma rankOne_cancel_opNorm_le {p q n : ℕ} (hq : 2 ≤ q) (hqp : q ≤ p)
     refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => by ring
   rw [Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec, dotProduct_add, dotProduct_smul,
     dotProduct_smul, smul_eq_mul, smul_eq_mul, quadForm_rankOneMat_comm, hquad_cm]
-  -- Split `∫_cond w (v·ŷ)² = ∫_unif wraw (v·ŷ)² + (∫_cond wraw - ∫_unif wraw) + ∫_cond (w - wraw)`
+  -- With `h = (v · ŷ)²`, split `𝔼_cond[w h]` into `𝔼_unif[w_raw h]`,
+  -- `𝔼_cond[w_raw h] − 𝔼_unif[w_raw h]` and `𝔼_cond[(w − w_raw) h]`.
   obtain ⟨_, _, _, _, hw4_int, hw4_le, hcov_raw, _⟩ :=
     rankOneWraw_unif_moments hq hqp hQ u hcStar hv
   obtain ⟨⟨hy8_int, hy8_le⟩, _⟩ := projUnit_moments hq1 hqp hQ hv
@@ -991,7 +997,7 @@ lemma rankOne_cancel_opNorm_le {p q n : ℕ} (hq : 2 ≤ q) (hqp : q ≤ p)
       rw [hv, projUnit_mem_unitSphere hq0 Q d, mul_one] at hcs
       rw [← sq_abs]; nlinarith [abs_nonneg (v ⬝ᵥ projUnit Q d)]
     exact (mul_le_mul hw_b hv_b (abs_nonneg _) (by unfold thetaStar; norm_num)).trans_eq (mul_one _)
-  -- (A) Exact cancellation of `α (û_⊥ · v)² + r n ∫_unif wraw (v · ŷ)²`
+  -- (A) Bound the residual after leading-order cancellation in `α (û_⊥ · v)² + r n ∫_unif wraw (v · ŷ)²`
   have hcancel_exact : |α * (projUnit Q u ⬝ᵥ v) ^ 2 +
       (r * (n : ℝ)) * ∫ d, wraw d * (v ⬝ᵥ projUnit Q d) ^ 2 ∂(sphereMeasure p)| ≤
       α / ((q : ℝ) - 1) + 2 * (n : ℝ) * α / (((q : ℝ) - 1) * ((q : ℝ) + 2)) +

@@ -13,17 +13,19 @@ identity `sphereScoreVar G = (sigmaG G) ^ 2` (for C11) and the pushforward
 invariance of `sphereMeasure` under orthonormal subspace projection and
 renormalization (`d ↦ unitNormalize (Qᵀ d)`):
 
-1. Coordinate moment double-factorial bound `𝔼[(q (v · d)²)^m] ≤ (2m - 1)!!`
+1. For `q ≥ 1`, unit `v`, `d` uniform on `S^{q-1}` and natural `m`, the coordinate bounds
+   are `𝔼[(q (v · d)²)^m] ≤ (2m - 1)!!`
    and `√((4m - 1)!!) / m! ≤ 4^m`.
-2. MGF comparison `𝔼[exp(λ q (v · d)²)] ≤ (1 - 2λ)^{-1/2}` (`0 ≤ λ < 1/2`)
-   and upper tail `Pr(q (v · d)² ≥ t) ≤ √5 exp(-2t / 5)`.
+2. For the same `q`, `v` and `d`, the MGF comparison is `𝔼[exp(λ q (v · d)²)] ≤ (1 - 2λ)^{-1/2}` (`0 ≤ λ < 1/2`)
+   and the upper tail for `t > 0` is `Pr(q (v · d)² ≥ t) ≤ √5 exp(-2t / 5)`.
 3. Traceless symmetric quadratic-form moments (`0`, `2/(q(q+2)) ‖M‖_F²`,
    `≤ 60/(q²(q+2)²) ‖M‖_F⁴`, polarization `2/(q(q+2)) ⟨M, N⟩`) and
    `sphereScoreVar G = (sigmaG G)²`.
-4. Orthogonal extension of orthonormal-column `Q : ℝ^{p × q}`, Gaussian/spherical
-   projection laws (`Qᵀ g ~ 𝒩(0, I_q)` and `unitNormalize (Qᵀ d) ~ Unif(S^{q-1})`),
-   exact fourth moment `𝔼[‖Qᵀ d‖₂⁴] = m(m+2)/(p(p+2)) ≤ 3 m²/p²`, and subspace
-   projection upper tail `Pr(‖Qᵀ d‖₂² ≥ 4(m + 2t)/p) ≤ exp(-t) + exp(-p/16)`.
+4. For `1 ≤ q ≤ p` and `Q : ℝ^{p × q}` with orthonormal columns, the module gives
+   an orthogonal extension and Gaussian/spherical
+   projection laws (`Qᵀ g ~ 𝒩(0, I_q)` and `unitNormalize (Qᵀ d) ~ Unif(S^{q-1})`).
+   For `q = m < p` it gives the exact fourth moment `𝔼[‖Qᵀ d‖₂⁴] = m(m+2)/(p(p+2)) ≤ 3 m²/p²`, and,
+   for `t > 0`, the subspace projection upper tail `Pr(‖Qᵀ d‖₂² ≥ 4(m + 2t)/p) ≤ exp(-t) + exp(-p/16)`.
 -/
 
 @[expose] public section
@@ -306,8 +308,8 @@ private lemma traceless_single_moments {q : ℕ} (hq : 2 ≤ q)
       rw [← hσ4]
       exact mul_le_mul_of_nonneg_left (le_of_lt hm4) (pow_nonneg (le_of_lt hσ_pos) 4)
 
-/-- **Lemma 3.1(3):** Exact first, second, fourth, and polarized mixed moments for symmetric
-    traceless quadratic forms on `S^{q-1}` (`q ≥ 2`). -/
+/-- **Lemma 3.1(3)** gives exact first, second and polarized mixed moments and a fourth-moment
+    upper bound for symmetric traceless quadratic forms on `S^{q-1}` (`q ≥ 2`). -/
 theorem spherical_traceless_quad_moments {q : ℕ} (hq : 2 ≤ q)
     {M N : Matrix (Fin q) (Fin q) ℝ}
     (hM : M.IsHermitian) (hMtr : M.trace = 0)

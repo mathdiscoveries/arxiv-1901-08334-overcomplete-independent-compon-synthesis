@@ -299,9 +299,8 @@ theorem condAtomsMeasure_E_mul_h_tail {p q n : ℕ} (hp : 64 ≤ p) (hq : 2 ≤ 
     have hm1 : 1 ≤ m := by omega
     let e := piDropCoordEquiv (α := Fin p → ℝ) i
     have hmp := piDropCoordEquiv_measurePreserving (condSphereMeasure p F) i
-    -- Drop `Vgood` measurability issue by taking the measurable superset `{D | dev ≤ |∑ (Z - m)|}` inside each `d₁ ∈ Vgood` slice!
-    -- Specifically, define a measurable set `Sset` using `d₁`-independent condition or `Vgood` indicator on `Sset`:
-    -- Wait: `Vgood` is NOT assumed measurable, so we instead bound on `{D | ∃ ...}` using a measurable set `Sgood` that checks the integral bound!
+    -- `GoodRow` tests whether the absolute centered sum strictly exceeds `dev`.
+    -- The mean bound for projected directions in `Vgood` gives the inclusion below.
     let GoodRow : Set ((Fin p → ℝ) × (Fin m → Fin p → ℝ)) :=
       {x | dev < |∑ j : Fin m, (Z (projUnit Q x.1) (x.2 j) -
         ∫ d, Z (projUnit Q x.1) d ∂(condSphereMeasure p F))|}
