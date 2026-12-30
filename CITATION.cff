@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it as below."
-title: "OverICARecoveryThreshold: Pure-Kernel Lean 4 Formalization of Recovery Threshold Orders for the OverICA Semidefinite Program"
+title: "Recovery threshold orders for OverICA"
 type: software
 authors:
   - family-names: Hughes

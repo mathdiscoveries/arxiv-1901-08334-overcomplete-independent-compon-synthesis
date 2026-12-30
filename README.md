@@ -1,4 +1,4 @@
-# OverICARecoveryThreshold
+# Recovery threshold orders for OverICA
 
 For population Program (13) of Podosinnikova et al. (`arXiv:1901.08334v1`), take $k$ independent uniform directions on $S^{p-1}$ with $p\ge 2$. Independently of these directions, draw $G$ with i.i.d. standard Gaussian entries ($a=1$) or set $G=uu^\top$ with $u$ uniform on the same sphere ($a=2$). Under either law this pure-kernel Lean 4 formalization refutes the quadratic recovery conjecture in both forms, $k\le p^2/4$ and $k<p^2/4$. The threshold orders are $\Theta(p\log p)$ for $a=1$ and $\Theta(p(\log p)^2)$ for $a=2$.
 

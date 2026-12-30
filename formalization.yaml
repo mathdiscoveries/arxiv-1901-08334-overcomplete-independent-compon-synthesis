@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Recovery Threshold Orders for the OverICA Semidefinite Program"
+  name: "Recovery threshold orders for OverICA"
   description: "We prove distinct atom-recovery thresholds for population OverICA program (13) of Podosinnikova and coauthors, refuting the quadratic prediction. Take k independent uniform unit vectors in dimension p >= 2 with an independent standard Gaussian matrix (a = 1) or the outer product of an independent uniform unit vector (a = 2). Unique recovery has probability tending uniformly to one for 1 <= k <= 10^(-5) p (log p)^a. For either law recovery is almost sure for 1 <= k <= p. At p >= 2 and k = p + 1 even recovery allowing ties has probability below one. For p >= 2^64 and 2^44 p (log p)^a <= k <= p(p+1)/2, a positive definite competitor beats all atoms with probability at least 1 - 1/p. We construct measurable dual certificates valid with high probability in the recovery range, derive Gaussian and rank-one spectral estimates and show how the minimum-norm rank-one score match can fail as a certificate. Lean proves all 15 of 15 compared statements. https://mathdiscoveries.org/results/arxiv-1901-08334-overcomplete-independent-compon-synthesis"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["90C22", "60B20", "62H25", "52A20"]
 
 sources:
-  - title: "Atom recovery thresholds for the population OverICA semidefinite program"
+  - title: "Recovery threshold orders for OverICA"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25536806"
